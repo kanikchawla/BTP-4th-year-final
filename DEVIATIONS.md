@@ -1,0 +1,35 @@
+# Deviations from the original MDAgents / Catfish setups
+
+Every way this study's setup differs from the published MDAgents (Kim et al., NeurIPS 2024)
+and Catfish Agent (Wang et al., 2025) setups. Kept up to date during the project.
+
+## Environment
+- MDAgents code: official repo https://github.com/mitmedialab/MDAgents, commit
+  `3adbd760ca809b4e7b0c1085d68314b6e7d91e1b` (2024-11-10), cloned into `btp_code/third_party/MDAgents`
+  and **not edited on disk**; the harness swaps in its own `Agent` class at import time.
+- Python 3.12.0 venv on an Apple M1 laptop (8 GB RAM, no CUDA GPU).
+
+## Harness fixes to MDAgents (applied identically to every condition)
+(from btp_code/README.md, section 5)
+1. Every LLM call goes to the chosen backbone. Original code hard-codes `gpt-3.5` for the complexity
+   check, `gpt-4o-mini` for recruiters and ICT members, and maps `gpt-4o` to `gpt-4o-mini`.
+2. `process_advanced_query` has no `return`: the ICT answer is captured from the final decision call.
+3. The final ICT decision maker is given every team's report, not only the initial-assessment team's.
+4. When the debate stops early MDAgents shows the moderator `None`; the harness instead collects each
+   expert's post-discussion answer (or their initial opinions if nobody ever spoke).
+5. Complexity classification uses an explicit `Difficulty:` line (defaults to intermediate) instead of
+   MDAgents' substring check that tests "basic" first and can return `None`.
+6. Own per-question JSONL writer (MDAgents only saves MedQA results).
+
+## Scale / protocol
+- **Light debate** (`--light`): 3 experts instead of 5, 3 rounds x 3 turns instead of 5 x 5, 3 few-shot
+  examples instead of 5. Chosen to fit the one-week budget.
+- **n = 150 questions per dataset** (seeded sample, seed 2026), not the full test sets.
+  MedMCQA uses the public *validation* split (official test answers are not public), single-answer items only.
+- **One seed** (seed 0) per run; no repeated runs, so no across-seed variance is reported.
+- Sampling temperature 0.7 for discussion calls and 0.0 for final decisions, same for every backbone.
+- Catfish is re-implemented on top of MDAgents (`catfish.py`), not the authors' code; modes: team critic
+  inside the MDT debate + moderator-level critic on each tier's final decision ("both").
+- Backbones: Sarvam-30B (Indian, API) and GPT-4o-mini (Western, API) only; MDAgents' paper used
+  GPT-4/GPT-4V/Gemini, Catfish used GPT-4o.
+- Hindi conditions are machine-translated from English MedMCQA with IndicTrans2, not native Hindi exam items.

@@ -1,0 +1,14 @@
+# core harness (Python 3.12)
+openai>=1.40
+tqdm
+prettytable
+termcolor
+pptree
+scipy
+scikit-learn
+sacrebleu
+datasets
+# translation step (GPU machine / Colab only)
+# torch transformers sentencepiece IndicTransToolkit
+# self-hosted backbones (GPU machine only)
+# vllm

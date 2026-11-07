@@ -1,0 +1,6 @@
+{"id": "toy-0", "question": "A 30-year-old patient presents with chest pain. What is the next step?", "options": {"A": "ECG", "B": "Chest X-ray", "C": "CT angiogram", "D": "Discharge"}, "answer_idx": "A", "answer": "ECG"}
+{"id": "toy-1", "question": "A 31-year-old patient presents with chest pain. What is the next step?", "options": {"A": "ECG", "B": "Chest X-ray", "C": "CT angiogram", "D": "Discharge"}, "answer_idx": "A", "answer": "ECG"}
+{"id": "toy-2", "question": "A 32-year-old patient presents with chest pain. What is the next step?", "options": {"A": "ECG", "B": "Chest X-ray", "C": "CT angiogram", "D": "Discharge"}, "answer_idx": "A", "answer": "ECG"}
+{"id": "toy-3", "question": "A 33-year-old patient presents with chest pain. What is the next step?", "options": {"A": "ECG", "B": "Chest X-ray", "C": "CT angiogram", "D": "Discharge"}, "answer_idx": "A", "answer": "ECG"}
+{"id": "toy-4", "question": "A 34-year-old patient presents with chest pain. What is the next step?", "options": {"A": "ECG", "B": "Chest X-ray", "C": "CT angiogram", "D": "Discharge"}, "answer_idx": "A", "answer": "ECG"}
+{"id": "toy-5", "question": "A 35-year-old patient presents with chest pain. What is the next step?", "options": {"A": "ECG", "B": "Chest X-ray", "C": "CT angiogram", "D": "Discharge"}, "answer_idx": "A", "answer": "ECG"}
