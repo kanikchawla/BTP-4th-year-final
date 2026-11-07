@@ -7,7 +7,13 @@ and Catfish Agent (Wang et al., 2025) setups. Kept up to date during the project
 - MDAgents code: official repo https://github.com/mitmedialab/MDAgents, commit
   `3adbd760ca809b4e7b0c1085d68314b6e7d91e1b` (2024-11-10), cloned into `btp_code/third_party/MDAgents`
   and **not edited on disk**; the harness swaps in its own `Agent` class at import time.
-- Python 3.12.0 venv on an Apple M1 laptop (8 GB RAM, no CUDA GPU).
+- Python 3.12.0 on an Apple M1 laptop (8 GB RAM, no CUDA GPU). Two venvs inside the project:
+  `.venv` = harness (`requirements.txt` + matplotlib for the plot);
+  `.venv-translate` = translation only (torch, `transformers==4.46.3`, sentencepiece, sacrebleu,
+  IndicTransToolkit 1.1.1). transformers is pinned because IndicTransToolkit 1.1.1 fails to import with
+  transformers 5.x; it lives in a separate venv because the pin downgrades huggingface-hub and breaks
+  `datasets` 5.x, which the harness needs. `prepare_data.py` was re-run after the venv rebuild and
+  reproduced byte-identical data files.
 
 ## Harness fixes to MDAgents (applied identically to every condition)
 (from btp_code/README.md, section 5)
@@ -33,3 +39,8 @@ and Catfish Agent (Wang et al., 2025) setups. Kept up to date during the project
 - Backbones: Sarvam-30B (Indian, API) and GPT-4o-mini (Western, API) only; MDAgents' paper used
   GPT-4/GPT-4V/Gemini, Catfish used GPT-4o.
 - Hindi conditions are machine-translated from English MedMCQA with IndicTrans2, not native Hindi exam items.
+
+## Development set (prompt/parser checks only)
+- `data/dev_medqa`: 30 questions from the MedQA-USMLE **train** split, excluding the 100 few-shot items in
+  `data/medqa_en/train.jsonl` and any question text in the test set (`make_dev_set.py --n 30 --seed 2026`).
+  Dev runs go to `results_dev/` and are never reported as results.
