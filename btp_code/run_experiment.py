@@ -135,6 +135,14 @@ for sample in test:
                     md.process_advanced_query(question, args.backbone, md_args)
     except Exception as e:
         error = f"{type(e).__name__}: {e}"
+    if LEDGER.errors:
+        # The backbone stopped answering (quota, rate limit, outage). Recording this question would
+        # score it as wrong and resume would skip it, so stop here WITHOUT writing it.
+        with open(log_path, "a", encoding="utf-8") as f:
+            f.write(f"\n===== {qid} (ABORTED, not recorded: {error}) =====\n{trace.getvalue()}")
+        print(f"[run] ABORTED at {qid}: backbone unavailable ({error}). Nothing recorded for this question; "
+              f"rerun the same command to resume.")
+        sys.exit(3)
     final_text = LEDGER.final_texts[-1] if LEDGER.final_texts else None
     pred = extract_letter(final_text)
     rec = dict(

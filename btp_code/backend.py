@@ -45,7 +45,11 @@ BACKBONES = {
     # GPT-4o-mini is reached through OpenRouter (OpenAI-compatible gateway; no direct OpenAI key).
     # Same model weights as OpenAI's gpt-4o-mini; provider pinned to OpenAI below.
     "gpt-4o-mini": dict(base_url="https://openrouter.ai/api/v1", key_env="OPENROUTER_API_KEY",
-                        model="openai/gpt-4o-mini", openrouter=True),
+                        model="openai/gpt-4o-mini", openrouter="OpenAI"),
+    # Free Western open-weights model (NVIDIA, 550B MoE / 55B active, reasoning on by default) via
+    # OpenRouter's free tier: 20 requests/min and 50 (or 1000 after a $10 purchase) requests/day.
+    "nemotron-3-ultra": dict(base_url="https://openrouter.ai/api/v1", key_env="OPENROUTER_API_KEY",
+                             model="nvidia/nemotron-3-ultra-550b-a55b:free", openrouter="Nvidia"),
     "gpt-4o":      dict(base_url=None, key_env="OPENAI_API_KEY", model="gpt-4o"),
     # Offline fake model for dry runs / debugging (no API key, no cost)
     "mock": dict(mock=True),
@@ -141,6 +145,10 @@ def _merge_roles(messages):
     return out
 
 
+class BackboneUnavailable(RuntimeError):
+    """A call failed after all retries (quota exhausted, rate limit, outage, bad key...)."""
+
+
 _KEYLIKE = re.compile(r"sk[-_][A-Za-z0-9_\-*]{6,}")
 
 
@@ -161,13 +169,15 @@ def complete(messages, temperature):
         LEDGER.prompt_tokens += sum(len(m["content"]) for m in messages) // 4
         LEDGER.completion_tokens += len(reply) // 4
         return reply
+    if LEDGER.errors:   # an earlier call of this question already failed for good: don't burn quota
+        raise BackboneUnavailable("an earlier call for this question failed")
     extra = {}
     effort = os.getenv("SARVAM_REASONING_EFFORT")
     if _SPEC.get("sarvam") and effort:
         extra["extra_body"] = {"reasoning_effort": None if effort.lower() == "none" else effort}
     if _SPEC.get("openrouter"):
-        # Always serve from OpenAI itself, never a fallback provider, so every call is the same model.
-        extra["extra_body"] = {"provider": {"order": ["OpenAI"], "allow_fallbacks": False}}
+        # Always serve from one named provider, never a fallback, so every call is the same deployment.
+        extra["extra_body"] = {"provider": {"order": [_SPEC["openrouter"]], "allow_fallbacks": False}}
     for attempt in range(6):
         try:
             r = _CLIENT.chat.completions.create(
@@ -185,11 +195,14 @@ def complete(messages, temperature):
                 LEDGER.empty_replies += 1
             return text
         except Exception as e:  # rate limits, timeouts, 5xx
+            last = e
             wait = min(60, 2 ** attempt) + random.random()
             print(f"[backend] call failed ({type(e).__name__}: {_redact(str(e))}); retry in {wait:.0f}s")
             time.sleep(wait)
     LEDGER.errors += 1
-    return "Error: no response from backbone."
+    # Do NOT return a fake reply: it would be scored as a wrong answer and, because the question is then
+    # marked done, never retried. run_experiment.py aborts the run instead (rerun the command to resume).
+    raise BackboneUnavailable(f"{type(last).__name__}: {_redact(str(last))[:300]}")
 
 
 # --------------------------------------------------------------------------

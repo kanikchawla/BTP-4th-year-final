@@ -45,7 +45,14 @@ and Catfish Agent (Wang et al., 2025) setups. Kept up to date during the project
 - **GPT-4o-mini is called through OpenRouter** (`openai/gpt-4o-mini`, provider pinned to OpenAI with
   fallbacks disabled), not the OpenAI API directly, because the student has no OpenAI API key. Same model;
   OpenRouter may add its own request handling, so latency/cost figures are OpenRouter's.
-- Backbones: Sarvam-105B (Indian, API) and GPT-4o-mini (Western, API) only; MDAgents' paper used
+- **Western backbone changed from GPT-4o-mini to NVIDIA Nemotron 3 Ultra** (decided by the student on
+  2026-11-13, no budget for paid credits): `nvidia/nemotron-3-ultra-550b-a55b:free` on OpenRouter's free tier,
+  pinned to the NVIDIA provider. It is an open-weights 550B-parameter MoE (55B active) *reasoning* model, far
+  larger than GPT-4o-mini and not a closed API model, so RQ1 compares Sarvam-105B with Nemotron 3 Ultra.
+  Free-tier limits: 20 requests/min and 50 requests/day (1000/day after a one-off $10 credit purchase).
+  `run_grid.sh` takes the Western backbone from `WEST` (default `nemotron-3-ultra`; `WEST=gpt-4o-mini`
+  restores the original plan).
+- Backbones: Sarvam-105B (Indian, API) and one Western model only; MDAgents' paper used
   GPT-4/GPT-4V/Gemini, Catfish used GPT-4o.
 - Hindi conditions are machine-translated from English MedMCQA with IndicTrans2, not native Hindi exam items.
 
@@ -64,3 +71,7 @@ and Catfish Agent (Wang et al., 2025) setups. Kept up to date during the project
    GPT-4o-mini rarely approaches either limit, so the change is not expected to affect it.
 2. **Extra logging, no behaviour change:** each question record now has `reasoning_tokens`,
    `length_cutoffs` (calls ending with finish_reason=length) and `empty_replies`.
+3. **Runs stop on API failure instead of recording a fake answer.** Before, a call that failed after
+   6 retries returned the text "Error: no response from backbone.", the question was scored as wrong, and
+   resume skipped it forever. Now the run exits (code 3) without writing that question; rerunning the same
+   command resumes. Needed because free-tier daily caps and prepaid credit exhaustion are expected.
