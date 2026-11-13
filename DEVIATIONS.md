@@ -108,3 +108,11 @@ The planned 22-run `week` grid (11 runs x 150 questions per backbone) did not fi
 
 ## Code freeze
 All main runs use commit `8cd78f3e5dcba267ea87c65dfc79ef035bd082ba` (2026-11-13). No harness code changes after this commit.
+
+## Known harness bug kept in the main runs (student decision 2026-11-14: option B)
+MDAgents' intermediate tier crashes (IndexError, utils.py:302-303 / parse_hierarchy) when the recruiter's
+reply contains a line not in the form 'N. Role - Description - Hierarchy: ...'. The crashed question is
+recorded with `error` set and no answer (scored wrong). Frozen-code main runs, Sarvam-105B MedQA:
+adaptive 1/40 crashed, adaptive+Catfish 6/40 crashed. A fix (branch `recruiter-fix`, keep only well-formed
+recruiter lines) passed a 6-question dev check (0 crashes) but was NOT applied: rerunning would exceed the
+budget. All crashes are counted as wrong and reported; the crash rate is reported as a finding.
