@@ -1,2 +1,237 @@
 
 ===== medqa-train-2876 =====
+
+===== medqa-train-2305 =====
+
+===== medqa-train-9285 =====
+
+===== medqa-train-6072 =====
+
+===== medqa-train-4862 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (🧑‍⚕️ 1. Maternal): Fetal Medicine Specialist
+Agent 2 (👨🏽‍⚕️ 2. Hematologist): Focuses on blood disorders, transfusion medicine, and the immunology of red blood cell antigens like the Rh(D) antigen. Expert in quantitative methods of fetal
+Agent 3 (🧑🏿‍⚕️ 3. Neonatologist): Medical doctor specializing in the intensive care of newborn infants, particularly the management and prevention of Hemolytic Disease of the Fetus and Newborn (HDFN).
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+             moderator (👨‍⚖️)                                           
+        ┌────────────┴────────────┬─────────────────────────┐           
+ Maternal (🧑‍⚕️)        Neonatologist (🧑🏿‍⚕️)      Hematologist (👨🏽‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (🧑‍⚕️ maternal): 🤐
+ Agent 2 (👨🏽‍⚕️ hematologist): 🤐
+ Agent 3 (🧑🏿‍⚕️ neonatologist) -> Agent 2 (👨🏽‍⚕️ hematologist) : As the neonatologist on this team, my expertise lies in the prevention and management of HDFN, where maternal alloimmunization is the root cause of the neonatal disease I treat.
+
+I confidently concur with the recommendation to perform a Kleihauer-Betke test.
+
+The reason is that without this quantitative data, we cannot calculate the necessary supplemental anti-D dose to prevent maternal sensitization. Preventing that future alloimmunization is our only real chance to avert a subsequent case of HDFN.
+|_Turn 2
+ Agent 1 (🧑‍⚕️ maternal): 🤐
+ Agent 2 (👨🏽‍⚕️ hematologist): 🤐
+ Agent 3 (🧑🏿‍⚕️ neonatologist) -> Agent 2 (👨🏽‍⚕️ hematologist) : As the neonatologist on this team, my focus is the prevention and management of HDFN, which is fundamentally caused by maternal alloimmunization.
+
+To the hematologist, I am confident in this course. The Kleihauer-Betke test is essential; it provides the only quantitative measure we need to confirm the adequacy of prophylaxis and calculate any supplemental anti-D required for complete prevention of maternal sensitization.
+|_Turn 3
+ Agent 1 (🧑‍⚕️ maternal): 🤐
+ Agent 2 (👨🏽‍⚕️ hematologist): 🤐
+ Agent 3 (🧑🏿‍⚕️ neonatologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (🧑‍⚕️) | Agent 2 (👨🏽‍⚕️) | Agent 3 (🧑🏿‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (🧑‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 2 (👨🏽‍⚕️) |              |              |  ✋ (2<-3)   |
+|              |              |              |              |
+| Agent 3 (🧑🏿‍⚕️) |              |  ✋ (3->2)   |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: "Answer: (C) Perform Kleihauer-Betke test\n\nThe final decision is based on a unanimous consensus among the three specialists. A classic high-risk delivery (manual removal of a retained placenta) creates a significant likelihood of a large, undetected fetal-maternal hemorrhage (FMH) exceeding the coverage of a standard 300 µg anti-D dose. All experts agree that the critical next step is a quantitative assessment of FMH to guide prophylactic treatment and ensure the mother's future pregnancies are protected.\n\n(maternal): My MFM perspective focuses on the immediate postpartum risk of maternal alloimmunization. The clinical event of a manual placental removal is a major risk factor for a large FMH. To confirm whether the standard anti-D dose is sufficient, a quantitative method is required, and the Kleihauer-Betke test is the gold-standard next step.\n\n(hematologist): From a transfusion medicine standpoint, preventing sensitization is the priority. The clinical context mandates quantifying the likely FMH. The Kleihauer-Betke test is the gold-standard method for this quantitative dose calculation, allowing for administration of supplemental anti-D if needed. The other options are less suitable: flow cytometry has limited availability; the rosette test is only qualitative; and the Coombs test is for diagnosing sensitization after prophylaxis has failed.\n\n(neonatologist): My primary concern is preventing future Hemolytic Disease of the Fetus and Newborn (HDFN), which is caused by maternal alloimmunization. To achieve this, we must ensure our prophylactic measures are adequate for this high-risk clinical scenario. The team's conclusion is correct: the Kleihauer-Betke test is the most appropriate next step to quantify FMH and determine if a supplemental anti-D dose is necessary to protect the mother for future pregnancies."}
+
+
+===== medqa-train-5453 =====
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+Agent 1 (👩🏻‍⚕️ 1. Rheumatologist): Specializes in the diagnosis and treatment of diseases affecting the joints (arthritis), muscles (myositis), and connective tissue (lupus).
+Agent 2 (👨🏿‍⚕️ 2. Infectious Disease Specialist): Focuses on the diagnosis and treatment of complex infections, including those that trigger autoimmune phenomena.
+Agent 3 (👨‍⚕️ 3. Clinical Geneticist): Specializes in the diagnosis and management of genetic conditions and hereditary diseases.
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                     moderator (👨‍⚖️)                                                                 
+            ┌────────────────┴───────────────┬────────────────────────────────────┐                   
+  Rheumatologist (👩🏻‍⚕️)         Clinical Geneticist (👨‍⚕️)     Infectious Disease Specialist (👨🏿‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+== Round 1 ==
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+|_Turn 1
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+ Agent 1 (👩🏻‍⚕️ rheumatologist): 🤐
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+ Agent 2 (👨🏿‍⚕️ infectious disease specialist): 🤐
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+ Agent 3 (👨‍⚕️ clinical geneticist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👩🏻‍⚕️) | Agent 2 (👨🏿‍⚕️) | Agent 3 (👨‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👩🏻‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 2 (👨🏿‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👨‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Error: no response from backbone.'}
+
+
+===== medqa-train-6159 =====
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+
+===== medqa-train-256 =====
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+
+===== medqa-train-1077 =====
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s

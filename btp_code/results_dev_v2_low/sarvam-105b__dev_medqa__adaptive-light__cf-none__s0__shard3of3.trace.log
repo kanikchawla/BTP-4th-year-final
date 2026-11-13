@@ -2,3 +2,282 @@
 ===== medqa-train-4227 =====
 
 ===== medqa-train-2588 =====
+
+===== medqa-train-300 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏽‍⚕️ 1. Urologist): Specializes in diseases of the urinary tract and male reproductive organs, including BPH.
+Agent 2 (👨🏿‍⚕️ 2. Cardiologist): Specializes in heart and blood vessel conditions, relevant given the patient's history of hypotension and syncope.
+Agent 3 (👨‍⚕️ 3. Clinical Pharmacologist): Specializes in medication management, interactions, and side effects, important for this patient's multi
+Agent 4 (👩🏼‍⚕️ 4. Geriatrician): Specializes in healthcare for older adults, relevant for this 72
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                                       moderator (👨‍⚖️)                                                    
+         ┌───────────────────────┬────────────┴────────────┬──────────────────────────────┐                
+ Urologist (👨🏽‍⚕️)      Cardiologist (👨🏿‍⚕️)      Geriatrician (👩🏼‍⚕️)      Clinical Pharmacologist (👨‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏽‍⚕️ urologist): 🤐
+ Agent 2 (👨🏿‍⚕️ cardiologist) -> Agent 2 (👨🏿‍⚕️ cardiologist) : As a cardiologist specializing in heart and vascular conditions, particularly with an interest in managing patients who experience symptomatic hypotension and syncope.
+
+I agree completely with the consensus.
+
+The most critical factor in this patient's management is the striking history of symptomatic hypotension and syncope. Agents like tamsulosin and tadalafil, while effective for BPH, have direct vasodilatory effects that can dangerously lower blood pressure, especially orthostatic blood pressure, and are therefore contraindicated.
+
+Finasteride is the only reasonable choice here. It works by reducing prostate size over a longer term without any acute hemodynamic effect, thereby preserving the patient's cardiovascular stability and minimizing the risk of another life-threatening syncopal event. I would discuss this immediately with the primary care physician to initiate therapy and ensure close monitoring of his condition.
+ Agent 2 (👨🏿‍⚕️ cardiologist) -> Agent 3 (👨‍⚕️ clinical pharmacologist) : As a cardiologist who specializes in managing cardiovascular risk, particularly in patients with a history of symptomatic hypotension and syncope.
+
+I fully agree with the recommendation to start Finasteride. The choice is dictated by the patient's prohibitive cardiologic history. An alpha-blocker or tadalafil carries a high, unacceptable risk of inducing orthostatic hypotension and syncope, undermining any benefit. Finasteride's mechanism of action is hormonal and not hemodynamically active, making it the only pharmacologically prudent and safe first-line option for this patient.
+ Agent 2 (👨🏿‍⚕️ cardiologist) -> Agent 4 (👩🏼‍⚕️ geriatrician) : As a cardiologist who specializes in managing cardiovascular risk, particularly in patients with a history of symptomatic hypotension and syncope.
+
+I concur with the plan. Finasteride is the most prudent choice because it will improve the patient's BPH symptoms *without* jeopardizing cardiovascular stability and increasing his profound fall risk. It is the only option that aligns with the paramount geriatric principle of 'first, do no harm' in this complex patient.
+ Agent 3 (👨‍⚕️ clinical pharmacologist): 🤐
+ Agent 4 (👩🏼‍⚕️ geriatrician): 🤐
+|_Turn 2
+ Agent 1 (👨🏽‍⚕️ urologist): 🤐
+ Agent 2 (👨🏿‍⚕️ cardiologist): 🤐
+ Agent 3 (👨‍⚕️ clinical pharmacologist): 🤐
+ Agent 4 (👩🏼‍⚕️ geriatrician): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏽‍⚕️) | Agent 2 (👨🏿‍⚕️) | Agent 3 (👨‍⚕️) | Agent 4 (👩🏼‍⚕️) |
++--------------+--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏽‍⚕️) |              |              |              |              |
+|              |              |              |              |              |
+| Agent 2 (👨🏿‍⚕️) |              |              |  ✋ (2->3)   |  ✋ (2->4)   |
+|              |              |              |              |              |
+| Agent 3 (👨‍⚕️) |              |  ✋ (3<-2)   |              |              |
+|              |              |              |              |              |
+| Agent 4 (👩🏼‍⚕️) |              |  ✋ (4<-2)   |              |              |
++--------------+--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Answer: (B) Finasteride'}
+
+
+===== medqa-train-3831 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (🧑🏿‍⚕️ 1.  **Internal Medicine Specialist): Specializes in ** diagnosing and managing complex, multi
+Agent 2 (👨🏿‍⚕️ 2.  **Gastroenterologist): Focuses on the diagnosis and treatment of disorders of the digestive system, crucial for interpreting the peptic ulcers, foul
+Agent 3 (🧑🏽‍⚕️ 3.  **Nephrologist): Specializes in kidney function and disease, essential for analyzing the ultrasound findings of a kidney stone and its potential underlying metabolic causes.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                                     moderator (👨‍⚖️)                                                     
+                    ┌────────────────────────┴─────────────┬──────────────────────────────┐               
+  **Internal Medicine Specialist (🧑🏿‍⚕️)         **Nephrologist (🧑🏽‍⚕️)      **Gastroenterologist (👨🏿‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (🧑🏿‍⚕️ **internal medicine specialist): 🤐
+ Agent 2 (👨🏿‍⚕️ **gastroenterologist) -> Agent 1 (🧑🏿‍⚕️ **internal medicine specialist) : As the treating gastroenterologist, my expertise centers on diagnosing systemic diseases that manifest in the digestive tract.
+
+To the Internal Medicine Specialist:
+I am confident that this patient's refractory peptic ulcer disease, foul-smelling diarrhea, and skeletal symptoms, when combined with her acute nephrolithiasis, paint a classic picture of severe hypercalcemia—most likely secondary to primary hyperparathyroidism. Rather than viewing these as separate GI, renal, and articular issues, we must recognize them as a cohesive syndrome. My strong recommendation is to prioritize urgent diagnosis of the underlying metabolic state by ordering a serum calcium level and intact PTH immediately. This will guide all subsequent management and prevent unnecessary invasive procedures.
+ Agent 2 (👨🏿‍⚕️ **gastroenterologist) -> Agent 2 (👨🏿‍⚕️ **gastroenterologist) : As a **gastroenterologist**, my expertise lies in the diagnosis and treatment of disorders like peptic ulcer disease and malabsorption.
+
+I am confident that this patient's refractory peptic ulcer disease and foul-smelling diarrhea are not a primary GI pathology in isolation. In the context of her severe obstructive nephrolithiasis and arthralgias, these symptoms are classic manifestations of severe hypercalcemia, most likely secondary to primary hyperparathyroidism. Our focus must immediately shift to investigating and treating this systemic metabolic disorder, as it is the root cause of all her manifestations.
+ Agent 2 (👨🏿‍⚕️ **gastroenterologist) -> Agent 3 (🧑🏽‍⚕️ **nephrologist) : As a **gastroenterologist**, my expertise lies in diagnosing systemic conditions that manifest as refractory acid-peptic disease and malabsorption.
+
+I am confident that the patient's severe obstructive nephrolithiasis and her refractory peptic ulcers/diarrhea are not separate issues but concurrent and critical findings of severe hypercalcemia. This hypercalcemia is the direct, underlying cause of both her renal crisis and her gastrointestinal pathology, making its immediate identification and management paramount to resolving her acute presentation.
+ Agent 3 (🧑🏽‍⚕️ **nephrologist) -> Agent 1 (🧑🏿‍⚕️ **internal medicine specialist) : Greetings. As the nephrologist on this case, my focus is on the kidney stone's cause and its systemic metabolic implications.
+
+**My Opinion:** I am confident that the unifying diagnosis is **hypercalcemia**.
+
+**My rationale for you, Agent 1:** Hypercalcemia is the single metabolic condition that elegantly connects her seemingly disparate symptoms. It directly leads to the **nephrolithiasis** we see on ultrasound. Critically, it also explains the **refractory peptic ulcers and epigastric pain** by stimulating gastrin secretion and increasing gastric acid. Her reported **fatigue and arthralgias** are classic constitutional signs of hypercalcemia as well.
+
+A comprehensive workup to determine the etiology of the hypercalcemia is our next crucial step, and I believe coordinating this evaluation with you is the most logical path forward.
+ Agent 3 (🧑🏽‍⚕️ **nephrologist) -> Agent 2 (👨🏿‍⚕️ **gastroenterologist) : Greetings. As the nephrologist, my diagnosis is **hypercalcemia**.
+
+This unifying diagnosis directly explains your patient's refractory peptic ulcer disease and epigastric pain, as hypercalcemia is a potent stimulator of gastrin release and gastric acid secretion, thus driving ulcer formation. The right flank pain and ultrasound findings are a direct consequence of the same metabolic derangement on the kidneys.
+|_Turn 2
+ Agent 1 (🧑🏿‍⚕️ **internal medicine specialist): 🤐
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+ Agent 2 (👨🏿‍⚕️ **gastroenterologist): 🤐
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+ Agent 3 (🧑🏽‍⚕️ **nephrologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (🧑🏿‍⚕️) | Agent 2 (👨🏿‍⚕️) | Agent 3 (🧑🏽‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (🧑🏿‍⚕️) |              |  ✋ (1<-2)   |  ✋ (1<-3)   |
+|              |              |              |              |
+| Agent 2 (👨🏿‍⚕️) |  ✋ (2->1)   |              |  ✋ (2<->3)  |
+|              |              |              |              |
+| Agent 3 (🧑🏽‍⚕️) |  ✋ (3->1)   |  ✋ (3<->2)  |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Error: no response from backbone.'}
+
+
+===== medqa-train-1482 =====
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+
+===== medqa-train-2997 =====
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+
+===== medqa-train-8635 =====
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+
+===== medqa-train-7017 =====
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+
+===== medqa-train-3437 =====
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+
+===== medqa-train-5308 =====
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s

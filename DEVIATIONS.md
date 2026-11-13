@@ -75,3 +75,15 @@ and Catfish Agent (Wang et al., 2025) setups. Kept up to date during the project
    6 retries returned the text "Error: no response from backbone.", the question was scored as wrong, and
    resume skipped it forever. Now the run exits (code 3) without writing that question; rerunning the same
    command resumes. Needed because free-tier daily caps and prepaid credit exhaustion are expected.
+
+## Dev run 2 (after change 1), stopped early - 2026-11-13
+- `results_dev_v2/` (sarvam-105b, default reasoning) and `results_dev_v2_low/` (`SARVAM_REASONING_EFFORT=low`),
+  3 shards each. These processes were started **before** change 3 was committed, so they ran the old code.
+- Sarvam's free credit (Rs 100) ran out during the run (every call: `402 No credits available`). Because of the
+  old code, 15 questions in each folder were recorded with `api_errors > 0` and a fake wrong answer. These rows
+  are invalid and are excluded from every dev statistic (filter `api_errors == 0`); the files were not edited.
+  The runs were stopped by hand. Clean questions: 14 (default) and 11 (low) of 30, not 30.
+- Clean dev numbers (cost at Rs 15/M input, Rs 60/M output):
+  default: 2/14 unparsed (one empty final reply after a max_tokens cutoff; one MDAgents recruiter-format
+  `IndexError`), basic Rs 0.76/q, MDT Rs 4.51/q; low: 0/11 unparsed, basic Rs 0.69/q, MDT Rs 6.62/q.
+- Nemotron-3-Ultra (free): 5/30 questions before OpenRouter's 50-requests/day free cap (0 unparsed).

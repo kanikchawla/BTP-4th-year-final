@@ -1,0 +1,11 @@
+[run] sarvam-105b__dev_medqa__adaptive-light__cf-none__s0__shard3of3: 10 questions, 0 already done -> results_dev_v2_low/sarvam-105b__dev_medqa__adaptive-light__cf-none__s0__shard3of3.jsonl
+[medqa-train-4227] basic        pred=B gold=B calls=6 tok=12320 
+[medqa-train-2588] basic        pred=A gold=A calls=6 tok=14368 
+[medqa-train-300] intermediate pred=B gold=B calls=34 tok=179533 
+[medqa-train-3831] intermediate pred=None gold=C calls=32 tok=140247 
+[medqa-train-1482] intermediate pred=None gold=D calls=3 tok=0 ERR IndexError: list index out of range
+[medqa-train-2997] intermediate pred=None gold=C calls=3 tok=0 ERR IndexError: list index out of range
+[medqa-train-8635] intermediate pred=None gold=A calls=3 tok=0 ERR IndexError: list index out of range
+[medqa-train-7017] intermediate pred=None gold=D calls=3 tok=0 ERR IndexError: list index out of range
+[medqa-train-3437] intermediate pred=None gold=D calls=3 tok=0 ERR IndexError: list index out of range
+[medqa-train-5308] intermediate pred=None gold=B calls=3 tok=0 ERR IndexError: list index out of range

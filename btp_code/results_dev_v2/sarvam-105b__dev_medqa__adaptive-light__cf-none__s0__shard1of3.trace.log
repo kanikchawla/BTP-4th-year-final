@@ -2,3 +2,117 @@
 ===== medqa-train-2876 =====
 
 ===== medqa-train-2305 =====
+
+===== medqa-train-9285 =====
+
+===== medqa-train-6072 =====
+
+===== medqa-train-4862 =====
+
+===== medqa-train-5453 =====
+[INFO] Step 1. Expert Recruitment
+
+===== medqa-train-6159 =====
+
+===== medqa-train-256 =====
+
+===== medqa-train-1077 =====
+
+===== medqa-train-4772 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👩🏼‍⚕️ 1. Hematologist): Oncologist
+Agent 2 (👨🏽‍⚕️ 2. Endocrinologist): Expert in diagnosing and managing endocrine disorders, critical here for rapid control of life
+Agent 3 (👨🏽‍⚕️ 3. Nephrologist): Specializes in the management of kidney disease, essential for addressing the patient's significant renal insufficiency secondary to likely light chain deposition.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                   moderator (👨‍⚖️)                                             
+           ┌───────────────┴────────────┬──────────────────────────┐            
+  Hematologist (👩🏼‍⚕️)         Nephrologist (👨🏽‍⚕️)     Endocrinologist (👨🏽‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👩🏼‍⚕️ hematologist) -> Agent 2 (👨🏽‍⚕️ endocrinologist) : As a hematologist-oncologist, my expertise lies in the diagnosis and management of hematologic malignancies, with a particular focus on plasma cell disorders like Multiple Myeloma. I lead the strategic assessment and treatment planning for these conditions.
+
+To the endocrinologist:
+
+My opinion is that this patient has Multiple Myeloma. The most urgent issue we need to conquer together is the severe hypercalcemia, which is a direct consequence of the underlying bone-destroying process and is life-threatening. I need your expertise in the most effective and rapid method to control his serum calcium safely.
+ Agent 1 (👩🏼‍⚕️ hematologist) -> Agent 3 (👨🏽‍⚕️ nephrologist) : As a hematologist-oncologist, my expertise is in diagnosing and treating hematologic malignancies like Multiple Myeloma.
+
+I need your expert input on managing this patient's hypercalcemia. His creatinine of 2.4 makes standard high-dose hydration and bisphosphonates risky. I am confident we need to use a kidney-sparing strategy, and I need your expertise to guide the safest and most effective fluid regimen and the optimal agent, like denosumab, to control his calcium without further harming his kidneys.
+ Agent 2 (👨🏽‍⚕️ endocrinologist): 🤐
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+ Agent 3 (👨🏽‍⚕️ nephrologist): 🤐
+|_Turn 2
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+ Agent 1 (👩🏼‍⚕️ hematologist): 🤐
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+ Agent 2 (👨🏽‍⚕️ endocrinologist): 🤐
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+ Agent 3 (👨🏽‍⚕️ nephrologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👩🏼‍⚕️) | Agent 2 (👨🏽‍⚕️) | Agent 3 (👨🏽‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👩🏼‍⚕️) |              |  ✋ (1->2)   |  ✋ (1->3)   |
+|              |              |              |              |
+| Agent 2 (👨🏽‍⚕️) |  ✋ (2<-1)   |              |              |
+|              |              |              |              |
+| Agent 3 (👨🏽‍⚕️) |  ✋ (3<-1)   |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Error: no response from backbone.'}
+

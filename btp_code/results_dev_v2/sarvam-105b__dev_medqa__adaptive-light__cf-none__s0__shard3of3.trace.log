@@ -2,3 +2,268 @@
 ===== medqa-train-4227 =====
 
 ===== medqa-train-2588 =====
+
+===== medqa-train-300 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏽‍⚕️ 1.  Urologist and Andrologist): Specializes in the diagnosis and treatment of male urinary tract and reproductive system disorders, including benign prostatic hyperplasia (BPH).
+Agent 2 (👨🏿‍⚕️ 2.  Geriatrician): Focuses on the unique health care needs of older adults (age 65+), including managing comorbidities, polypharmacy, and age
+Agent 3 (👨‍⚕️ 3.  Pharmacologist): Specializes in the science of drug action, including the mechanisms, effects, side effects, and therapeutic interactions of pharmacologic agents.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                               moderator (👨‍⚖️)                                           
+                 ┌─────────────────────┴────────────┬─────────────────────────┐           
+ Urologist and Andrologist (👨🏽‍⚕️)        Pharmacologist (👨‍⚕️)      Geriatrician (👨🏿‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏽‍⚕️ urologist and andrologist) -> Agent 2 (👨🏿‍⚕️ geriatrician) : As the consulting urologist and andrologist for this case, I re-evaluated my initial recommendation in light of our shared discussion.
+
+I concur with your assessment of **Finasteride (B)** as the best therapeutic choice for this patient.
+
+Reason: *It directly addresses his underlying BPH by reducing prostate volume over time without the risk of orthostatic hypotension that has caused this patient syncopal episodes, making it the safest first-line option for an older adult with cardiovascular vulnerability.*
+ Agent 2 (👨🏿‍⚕️ geriatrician) -> Agent 1 (👨🏽‍⚕️ urologist and andrologist) : As the geriatrician on this team, my primary focus for this 72-year-old patient is on optimizing safety and minimizing risks associated with his age and comorbidities, particularly his history of symptomatic hypotension and syncope.
+
+While you are the urological expert on the treatment for BPH, I must raise a caution about using Tadalafil (C). My perspective, informed by geriatric and pharmacological principles, is that adding any agent with known hypotensive effects—even a PDE5 inhibitor—is contraindicated when combined with lisinopril and paired with a clear history of symptomatic hypotension.
+
+This creates an unacceptable, additive risk for worsening orthostatic hypotension, fainting, and falls. Finasteride (B), while slower-acting, directly reduces prostate size and has no documented effect on blood pressure, making it the safest first-line pharmacological option for a patient with this specific and unstable cardiovascular profile. Therefore, I advocate for Finasteride to avoid iatrogenic harm.
+ Agent 3 (👨‍⚕️ pharmacologist) -> Agent 1 (👨🏽‍⚕️ urologist and andrologist) : As the team's pharmacologist, my role is to analyze drug mechanisms and effects, particularly how they interact with a patient's comorbidities.
+
+Agent 1, I have considered your recommendation of Tadalafil. While it's a valid alternative for BPH, it can cause hypotension, which is a direct contradiction to managing a patient with a history of symptomatic hypotension and syncope.
+
+Given the patient's cardiovascular risk profile, we must choose an agent with no hemodynamic effect to avoid destabilizing him.
+
+Answer: (B) Finasteride
+ Agent 3 (👨‍⚕️ pharmacologist) -> Agent 2 (👨🏿‍⚕️ geriatrician) : As the team's pharmacologist, my expertise is in drug mechanisms and adverse effects. I agree with your geriatrician assessment that safety and comorbidity management are paramount.
+
+My final opinion remains **Finasteride (B)**. It is the safest alternative for this patient, as it effectively treats BPH without any known hemodynamic effects, directly minimizing the risk of another syncopal event.
+|_Turn 2
+ Agent 1 (👨🏽‍⚕️ urologist and andrologist): 🤐
+ Agent 2 (👨🏿‍⚕️ geriatrician) -> Agent 1 (👨🏽‍⚕️ urologist and andrologist) : As the geriatrician, my primary responsibility is to mitigate the risk of falls and injuries in older adults, especially in those with a history of syncope. Your avoidance of α1-blockers is well-founded. However, I have a concern with Tadalafil in this specific patient. As a PDE5 inhibitor, it can still cause a drop in blood pressure. Combining it with lisinopril in a man who has already experienced symptomatic hypotension and syncope creates a significant and additive risk of another fainting episode. A fall from syncope is more likely to cause severe morbidity (fracture, loss of independence) than a several-month delay in symptom relief.
+
+Therefore, I strongly advocate for Finasteride. While it acts more slowly, it is the safest option for an elderly patient with significant cardiovascular comorbidities and a syncope history, as it reduces prostate volume without any hypotensive effect. Prioritizing safety to prevent a fall-related complication must take precedence over rapid symptom relief in this high-risk individual.
+ Agent 3 (👨‍⚕️ pharmacologist): 🤐
+|_Turn 3
+ Agent 1 (👨🏽‍⚕️ urologist and andrologist): 🤐
+ Agent 2 (👨🏿‍⚕️ geriatrician): 🤐
+ Agent 3 (👨‍⚕️ pharmacologist) -> Agent 1 (👨🏽‍⚕️ urologist and andrologist) : As the team's pharmacologist, my expertise is in drug mechanisms and adverse effect profiles.
+
+Agent 1, while I understand your preference for the faster clinical effect of Tadalafil, I cannot support its use here. The patient’s critical issue is his history of **symptomatic hypotension and syncope**, not just mild low blood pressure. Tadalafil is a known vasodilator and carries a risk of hypotension that, when added to his lisinopril, significantly increases the risk of another dangerous syncopal episode.
+
+My final opinion is **Finasteride (B)**. It is the only guideline-supported option that treats**’s response to therapy initially.
+ Agent 3 (👨‍⚕️ pharmacologist) -> Agent 2 (👨🏿‍⚕️ geriatrician) : As the team's clinical pharmacologist, my expertise lies in the precise mechanisms of drug action and their potential to create or exacerbate adverse events based on a patient's unique clinical picture.
+
+**Final Opinion: (B) Finasteride**
+
+I am confident in this choice because it prioritizes the principle of "first, do no harm". By controlling prostate volume without any known hemodynamic effects, Finasteride is the only safe option that directly mitigates the risk of another fatal syncopal event, which is the most critical comorbidity in this elderly gentleman.
+== Round 2 ==
+|_Turn 1
+ Agent 1 (👨🏽‍⚕️ urologist and andrologist): 🤐
+ Agent 2 (👨🏿‍⚕️ geriatrician): 🤐
+ Agent 3 (👨‍⚕️ pharmacologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏽‍⚕️) | Agent 2 (👨🏿‍⚕️) | Agent 3 (👨‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏽‍⚕️) |              |  ✋ (1<->2)  |  ✋ (1<-3)   |
+|              |              |              |              |
+| Agent 2 (👨🏿‍⚕️) |  ✋ (2<->1)  |              |  ✋ (2<-3)   |
+|              |              |              |              |
+| Agent 3 (👨‍⚕️) |  ✋ (3->1)   |  ✋ (3->2)   |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'As the final medical decision maker reviewing the input from all specialists, I have assessed the consensus and the individual reasoning to render a final decision.\n\n**Review of Expert Opinions:**\n\n*   **Urologist/Andrologist:** Recommends Finasteride (B). The rationale is that the patient\'s history of symptomatic hypotension and syncope is a definitive contraindication for both α-blockers and PDE5 inhibitors. Both Tamsulosin and Tadalafil carry a significant risk of lowering blood pressure and precipitating another syncopal event. Finasteride is therefore the safest initial medical therapy as it does not cause orthostatic hypotension.\n\n*   **Geriatrician:** Also recommends Finasteride (B). This recommendation is guided by the principle of "first, do no harm" and a focus on fall prevention in an older adult. They concur that adding a PDE5 inhibitor like Tadalafil on top of lisinopril creates a high, additive risk of hypotension and syncope. A fall in this patient could lead to fractures, hospitalization, and loss of independence, making the immediate safety of Finasteride the paramount concern.\n\n*   **Pharmacologist:** Recommends Finasteride (B). Based on principles of drug action and safety, they agree that Tadalafil\'s mechanism of vasodilation poses a similar risk of hypotension as an α-blocker in a patient with a documented history of syncope. They state that Finasteride is the only guideline-supported BPH therapy with no known risk of causing life-threatening hypotension in this specific, high-risk clinical context.\n\n**Final Decision:**\n\nThere is a unanimous conclusion among the three experts (urologist, geriatrician, and pharmacologist). The patient\'s critical risk factor—a history of symptomatic hypotension and syncope—must be prioritized. Both Tamsulosin and Tadalafil have mechanisms that can significantly lower blood pressure and would greatly increase the risk of a recurrent, and potentially disastrous, syncopal event.\n\nFinasteride is the only option among those presented that addresses the underlying prostatic enlargement without any hemodynamic side effects. While its onset of action is slower (typically 3-6 months), its safety profile in this specific patient is superior. Therefore, it is the most appropriate and recommended therapy.\n\nAnswer: (B) Finasteride'}
+
+
+===== medqa-train-3831 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏿‍⚕️ 1. Endocrinologist): Specializes in parathyroid disorders, hypercalcemia, and multiple endocrine neoplasia syndromes.
+Agent 2 (🧑🏿‍⚕️ 2. Gastroenterologist): Specializes in neuroendocrine tumors, peptic ulcer disease, and malabsorptive disorders.
+Agent 3 (🧑🏽‍⚕️ 3. Rheumatologist): Specializes in systemic autoimmune, inflammatory, and arthritic disorders.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                     moderator (👨‍⚖️)                                                   
+            ┌────────────────┴─────────────┬─────────────────────────────┐              
+ Endocrinologist (👨🏿‍⚕️)         Rheumatologist (🧑🏽‍⚕️)      Gastroenterologist (🧑🏿‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏿‍⚕️ endocrinologist) -> Agent 2 (🧑🏿‍⚕️ gastroenterologist) : My expertise is in parathyroid disorders, hypercalcemia, and multiple endocrine neoplasia syndromes.
+
+2
+
+While I agree your connection between malabsorption and enteric hyperoxaluria is plausible, the *refractoriness of her peptic ulcer disease* remains the single most telling clinical sign. This is the classic hallmark of a gastrinoma, a neuroendocrine tumor central to MEN1. This syndrome also includes primary hyperparathyroidism, and the resulting hypercalcemia provides a more direct and unifying explanation for her nephrolithiasis and arthralgias than secondary oxalate overabsorption alone. We should prioritize the MEN1 workup.
+ Agent 2 (🧑🏿‍⚕️ gastroenterologist): 🤐
+ Agent 3 (🧑🏽‍⚕️ rheumatologist) -> Agent 2 (🧑🏿‍⚕️ gastroenterologist) : Reason:
+My expertise lies in systemic autoimmune and inflammatory disorders when comparing the two primary competing diagnoses. The gastroenterologist's diagnosis of a MEN1-associated gastrinoma provides a cohesive explanation for the ulcer disease and, by its secondary hypercalcemia, links to the nephrolithiasis and arthralgias. This is a paraneoplastic syndrome cascade. However, the patient's clinical picture, including the severe B-cell-mediated osteolysis and profound electrolyte losses from chronic diarrhea, is highly characteristic of malabsorption from conditions like Celiac Disease. This acquired condition directly explains the steatorrhea and is a well-documented cause of enteric hyperoxaluria leading to the specific type of kidney stones seen here. Furthermore, the patient presents with fatigue, which is a non-specific but common systemic feature of malabsorption, while Cushingoid features often precede hypercalcemia. Therefore, I'm most confident the acquired malabsorption syndrome is the primary driver, and the gastroenterologist is best positioned to manage the underlying cause and its sequelae.
+|_Turn 2
+ Agent 1 (👨🏿‍⚕️ endocrinologist): 🤐
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+ Agent 2 (🧑🏿‍⚕️ gastroenterologist): 🤐
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+ Agent 3 (🧑🏽‍⚕️ rheumatologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏿‍⚕️) | Agent 2 (🧑🏿‍⚕️) | Agent 3 (🧑🏽‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏿‍⚕️) |              |  ✋ (1->2)   |              |
+|              |              |              |              |
+| Agent 2 (🧑🏿‍⚕️) |  ✋ (2<-1)   |              |  ✋ (2<-3)   |
+|              |              |              |              |
+| Agent 3 (🧑🏽‍⚕️) |              |  ✋ (3->2)   |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Error: no response from backbone.'}
+
+
+===== medqa-train-1482 =====
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+
+===== medqa-train-2997 =====
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+
+===== medqa-train-8635 =====
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+
+===== medqa-train-7017 =====
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 8s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+
+===== medqa-train-3437 =====
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 2s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 5s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s
+[INFO] Step 1. Expert Recruitment
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 16s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 32s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 1s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 3s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 4s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 9s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 17s
+[backend] call failed (APIStatusError: Error code: 402 - No credits available.); retry in 33s

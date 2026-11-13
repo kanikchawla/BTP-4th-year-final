@@ -1,0 +1,7 @@
+[run] nemotron-3-ultra__dev_medqa__adaptive-light__cf-none__s0: 30 questions, 0 already done -> results_dev_v2/nemotron-3-ultra__dev_medqa__adaptive-light__cf-none__s0.jsonl
+[medqa-train-2876] basic        pred=B gold=B calls=6 tok=6792 
+[medqa-train-9240] intermediate pred=B gold=B calls=19 tok=34776 
+[medqa-train-4227] basic        pred=B gold=B calls=6 tok=5934 
+[medqa-train-2305] basic        pred=D gold=D calls=6 tok=5438 
+[medqa-train-5521] basic        pred=D gold=B calls=6 tok=16159 
+[run] ABORTED at medqa-train-2588: backbone unavailable (BackboneUnavailable: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit). Nothing recorded for this question; rerun the same command to resume.
