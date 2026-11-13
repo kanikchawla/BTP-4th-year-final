@@ -3,7 +3,7 @@
 #   bash run_grid.sh phase1 | xargs -P 4 -I{} sh -c "{}"
 # Every run is resumable: re-running a command continues where it stopped.
 R="python run_experiment.py"
-WEST="${WEST:-nemotron-3-ultra}"   # Western backbone for the week grid (free via OpenRouter); WEST=gpt-4o-mini to switch back
+WEST="${WEST:-gpt-4o-mini}"   # Western backbone for week/reduced grids (paid, via OpenRouter); nemotron-3-ultra = free but capped
 IND="sarvam-105b krutrim-2"
 ALL="sarvam-105b krutrim-2 mistral-nemo-12b gpt-4o-mini"
 
@@ -44,5 +44,16 @@ week)    # 1-WEEK MINIMAL GRID (n=150, light debate), in PRIORITY order: if time
     echo "$R --backbone $b --data data/medmcqa_en --mode adaptive $W"
     echo "$R --backbone $b --data data/medmcqa_en --mode adaptive --catfish both $W"
   done ;;
-*) echo "usage: bash run_grid.sh phase0|phase1|phase2|phase3|phase4|week" ;;
+reduced) # 2-DAY / ~Rs 700 GRID (student-approved 2026-11-13): the first 6 'week' runs per backbone.
+         # Sarvam adaptive runs use only the FIRST 40 questions (cost/time), with reasoning_effort=low (dev set).
+  for b in sarvam-105b $WEST; do
+    if [ "$b" = sarvam-105b ]; then E="SARVAM_REASONING_EFFORT=low "; NH=40; else E=""; NH=150; fi
+    echo "$E$R --backbone $b --data data/medqa_en --mode zeroshot --n 150 --light"
+    echo "$E$R --backbone $b --data data/medqa_en --mode adaptive --n $NH --light"
+    echo "$E$R --backbone $b --data data/medqa_en --mode adaptive --catfish both --n $NH --light"
+    echo "$E$R --backbone $b --data data/medmcqa_hi_native --mode zeroshot --n 150 --light --respond_in_english"
+    echo "$E$R --backbone $b --data data/medmcqa_hi_tt --mode zeroshot --n 150 --light"
+    echo "$E$R --backbone $b --data data/medmcqa_hi_tt --mode adaptive --catfish both --n $NH --light"
+  done ;;
+*) echo "usage: bash run_grid.sh phase0|phase1|phase2|phase3|phase4|week|reduced" ;;
 esac

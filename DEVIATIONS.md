@@ -87,3 +87,21 @@ and Catfish Agent (Wang et al., 2025) setups. Kept up to date during the project
   default: 2/14 unparsed (one empty final reply after a max_tokens cutoff; one MDAgents recruiter-format
   `IndexError`), basic Rs 0.76/q, MDT Rs 4.51/q; low: 0/11 unparsed, basic Rs 0.69/q, MDT Rs 6.62/q.
 - Nemotron-3-Ultra (free): 5/30 questions before OpenRouter's 50-requests/day free cap (0 unparsed).
+
+## Main-run design actually used (student decision, 2026-11-13: deadline 2 days, budget ~Rs 600-700)
+The planned 22-run `week` grid (11 runs x 150 questions per backbone) did not fit the deadline or budget
+(dev cost: Sarvam MDT questions Rs 4.5-6.6 each and 1-1.7 h each). Grid used: `bash run_grid.sh reduced`.
+- Only the first 6 runs of the priority list, per backbone: MedQA-EN zero-shot, adaptive, adaptive+Catfish;
+  MedMCQA Hindi-native zero-shot; Hindi translate-test zero-shot; Hindi translate-test adaptive+Catfish.
+- **Not run:** Hindi-native adaptive, Hindi translate-test adaptive (without Catfish), and all three
+  MedMCQA-English runs. So RQ2 (native vs translate-test) is compared at zero-shot level only, and RQ4 uses
+  the translate-test runs only (no English MedMCQA reference run).
+- **Sarvam-105B adaptive runs use only the first 40 test questions** (same items for both backbones, so
+  paired McNemar tests use those 40). Zero-shot runs and all GPT-4o-mini runs use 150.
+- **Sarvam reasoning effort = low** for every Sarvam main run (env `SARVAM_REASONING_EFFORT=low`), chosen on the
+  dev set by parse rate: 0/11 unparsed (low) vs 2/14 (default). max_tokens stays 8192.
+- **Western backbone = GPT-4o-mini** (paid, via OpenRouter pinned to OpenAI), back to the original plan:
+  Nemotron-3-Ultra's free cap (about 6 questions/day) could not finish in time. GPT-4o-mini got no dev run
+  under the final code before the freeze (run after credit is added; reported here).
+- Dev run 2 was stopped at 14/11 clean questions instead of 30 (credit, deadline).
+- Shards run in parallel via `run_sharded.sh` (aborted shards retried; resume skips finished questions).
