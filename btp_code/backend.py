@@ -42,7 +42,10 @@ BACKBONES = {
     "mistral-nemo-12b": dict(base_url_env="VLLM_URL", base_url="http://localhost:8000/v1",
                              key_env=None, model="mistralai/Mistral-Nemo-Instruct-2407"),
     # Western API backbones
-    "gpt-4o-mini": dict(base_url=None, key_env="OPENAI_API_KEY", model="gpt-4o-mini"),
+    # GPT-4o-mini is reached through OpenRouter (OpenAI-compatible gateway; no direct OpenAI key).
+    # Same model weights as OpenAI's gpt-4o-mini; provider pinned to OpenAI below.
+    "gpt-4o-mini": dict(base_url="https://openrouter.ai/api/v1", key_env="OPENROUTER_API_KEY",
+                        model="openai/gpt-4o-mini", openrouter=True),
     "gpt-4o":      dict(base_url=None, key_env="OPENAI_API_KEY", model="gpt-4o"),
     # Offline fake model for dry runs / debugging (no API key, no cost)
     "mock": dict(mock=True),
@@ -133,6 +136,18 @@ def _merge_roles(messages):
     return out
 
 
+_KEYLIKE = re.compile(r"sk[-_][A-Za-z0-9_\-*]{6,}")
+
+
+def _redact(msg):
+    """Error messages end up in *.trace.log; never let (partial) API keys in."""
+    for env in ("SARVAM_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY"):
+        k = os.environ.get(env)
+        if k:
+            msg = msg.replace(k, "<redacted>")
+    return _KEYLIKE.sub("<redacted>", msg)
+
+
 def complete(messages, temperature):
     """Single chat-completion call with retries; returns cleaned text."""
     LEDGER.calls += 1
@@ -144,7 +159,10 @@ def complete(messages, temperature):
     extra = {}
     effort = os.getenv("SARVAM_REASONING_EFFORT")
     if _SPEC.get("sarvam") and effort:
-        extra["extra_body"] = {"reasoning_effort": effort}
+        extra["extra_body"] = {"reasoning_effort": None if effort.lower() == "none" else effort}
+    if _SPEC.get("openrouter"):
+        # Always serve from OpenAI itself, never a fallback provider, so every call is the same model.
+        extra["extra_body"] = {"provider": {"order": ["OpenAI"], "allow_fallbacks": False}}
     for attempt in range(6):
         try:
             r = _CLIENT.chat.completions.create(
@@ -156,7 +174,7 @@ def complete(messages, temperature):
             return _clean(r.choices[0].message.content)
         except Exception as e:  # rate limits, timeouts, 5xx
             wait = min(60, 2 ** attempt) + random.random()
-            print(f"[backend] call failed ({type(e).__name__}: {e}); retry in {wait:.0f}s")
+            print(f"[backend] call failed ({type(e).__name__}: {_redact(str(e))}); retry in {wait:.0f}s")
             time.sleep(wait)
     LEDGER.errors += 1
     return "Error: no response from backbone."
