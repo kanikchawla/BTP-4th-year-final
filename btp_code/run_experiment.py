@@ -143,6 +143,8 @@ for sample in test:
         catfish=args.catfish, seed=args.seed,
         calls=LEDGER.calls, prompt_tokens=LEDGER.prompt_tokens, completion_tokens=LEDGER.completion_tokens,
         seconds=round(time.time() - t0, 1), api_errors=LEDGER.errors, error=error,
+        reasoning_tokens=LEDGER.reasoning_tokens, length_cutoffs=LEDGER.length_cutoffs,
+        empty_replies=LEDGER.empty_replies,
         silent=silent_agreement(), silent_first_poll=silent_first_poll(),
         n_polls=len(LEDGER.participation), initial_opinions=LEDGER.initial_opinions,
         agent_finals=LEDGER.agent_finals, catfish_events=LEDGER.catfish_events,

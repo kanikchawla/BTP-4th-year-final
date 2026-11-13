@@ -1,0 +1,125 @@
+
+===== medqa-train-2876 =====
+
+===== medqa-train-2305 =====
+
+===== medqa-train-9285 =====
+[STEP 1] Recruitment
+
+===== medqa-train-6072 =====
+
+===== medqa-train-4862 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (🧑‍⚕️ 1.  Maternal): Fetal Medicine Specialist
+Agent 2 (👨🏽‍⚕️ 2.  Hematologist): Specializes in blood disorders, coagulation, and transfusion medicine, providing critical expertise on the interpretation of fetal
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+              moderator (👨‍⚖️)                   
+        ┌────────────┴───────────────┐           
+ Maternal (🧑‍⚕️)            Hematologist (👨🏽‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (🧑‍⚕️ maternal): 🤐
+ Agent 2 (👨🏽‍⚕️ hematologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+
+|              | Agent 1 (🧑‍⚕️) | Agent 2 (👨🏽‍⚕️) |
++--------------+--------------+--------------+
+| Agent 1 (🧑‍⚕️) |              |              |
+|              |              |              |
+| Agent 2 (👨🏽‍⚕️) |              |              |
++--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: ''}
+
+
+===== medqa-train-5453 =====
+[INFO] Step 1. Expert Recruitment
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+moderator (👨‍⚖️)
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+
+Interaction Log
++--+
+|  |
++--+
++--+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: ''}
+
+
+===== medqa-train-6159 =====
+[INFO] Step 1. Expert Recruitment
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+moderator (👨‍⚖️)
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+
+Interaction Log
++--+
+|  |
++--+
++--+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Answer: B) Metformin'}
+
+
+===== medqa-train-256 =====
+
+===== medqa-train-1077 =====
+[INFO] Step 1. Expert Recruitment
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+moderator (👨‍⚖️)
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+
+Interaction Log
++--+
+|  |
++--+
++--+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Answer: C) Muscle weakness'}
+
+
+===== medqa-train-4772 =====
+[INFO] Step 1. Expert Recruitment
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+moderator (👨‍⚖️)
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+
+Interaction Log
++--+
+|  |
++--+
++--+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: ''}
+

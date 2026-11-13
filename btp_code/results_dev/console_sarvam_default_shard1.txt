@@ -1,0 +1,11 @@
+[run] sarvam-105b__dev_medqa__adaptive-light__cf-none__s0__shard1of3: 10 questions, 0 already done -> results_dev/sarvam-105b__dev_medqa__adaptive-light__cf-none__s0__shard1of3.jsonl
+[medqa-train-2876] basic        pred=B gold=B calls=6 tok=9704 
+[medqa-train-2305] basic        pred=D gold=D calls=6 tok=14159 
+[medqa-train-9285] advanced     pred=D gold=D calls=5 tok=9252 
+[medqa-train-6072] basic        pred=None gold=B calls=6 tok=13950 
+[medqa-train-4862] intermediate pred=None gold=B calls=16 tok=48160 
+[medqa-train-5453] intermediate pred=None gold=D calls=10 tok=27153 
+[medqa-train-6159] intermediate pred=B gold=B calls=10 tok=23875 
+[medqa-train-256] basic        pred=B gold=B calls=6 tok=12105 
+[medqa-train-1077] intermediate pred=C gold=C calls=10 tok=21169 
+[medqa-train-4772] intermediate pred=None gold=A calls=10 tok=26572 

@@ -53,3 +53,14 @@ and Catfish Agent (Wang et al., 2025) setups. Kept up to date during the project
 - `data/dev_medqa`: 30 questions from the MedQA-USMLE **train** split, excluding the 100 few-shot items in
   `data/medqa_en/train.jsonl` and any question text in the test set (`make_dev_set.py --n 30 --seed 2026`).
   Dev runs go to `results_dev/` and are never reported as results.
+
+## Changes made on the dev set (before the code freeze)
+1. **`max_tokens` raised from 2048 to 8192 for every backbone** (`backend.Config.max_tokens`).
+   Dev run 1 (sarvam-105b, default reasoning, `results_dev/`): 14/30 answers unparsed (46.7%), 13 of them
+   with an empty final text, and 14/17 MDT questions in which no debate took place. A probe showed the
+   cause: sarvam-105b's hidden reasoning tokens count against `max_tokens`; when they use it up the call
+   ends with `finish_reason=length` and empty content (observed with `reasoning_effort=low`, max 2048:
+   2047 reasoning tokens, 0 characters of answer). Sarvam accepts max_tokens up to 16384 on this account.
+   GPT-4o-mini rarely approaches either limit, so the change is not expected to affect it.
+2. **Extra logging, no behaviour change:** each question record now has `reasoning_tokens`,
+   `length_cutoffs` (calls ending with finish_reason=length) and `empty_replies`.

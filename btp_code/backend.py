@@ -57,7 +57,9 @@ class Config:
     catfish = "none"            # none | moderator | team | both
     chat_temperature = 0.7      # same for every backbone (provider defaults differ!)
     final_temperature = 0.0     # used for the final decision, as in MDAgents
-    max_tokens = 2048
+    # 8192 (was 2048): sarvam-105b reasons by default and its hidden reasoning counts against
+    # max_tokens; at 2048 many calls ended with finish_reason=length and EMPTY content (dev set).
+    max_tokens = 8192
     system_suffix = ""          # e.g. language/format instructions
     fix_silent_none = True      # see BackboneAgent.temp_responses
     fix_advanced_reports = True
@@ -100,6 +102,9 @@ class Ledger:
         self.prompt_tokens = 0
         self.completion_tokens = 0
         self.errors = 0
+        self.reasoning_tokens = 0   # hidden reasoning tokens (subset of completion_tokens)
+        self.length_cutoffs = 0     # calls that stopped with finish_reason == "length"
+        self.empty_replies = 0      # calls whose visible content was empty
         self.participation = []     # (role, said_yes)
         self.initial_opinions = []  # (role, letter)
         self.agent_finals = []      # (role, letter)
@@ -171,7 +176,14 @@ def complete(messages, temperature):
             if r.usage is not None:
                 LEDGER.prompt_tokens += r.usage.prompt_tokens or 0
                 LEDGER.completion_tokens += r.usage.completion_tokens or 0
-            return _clean(r.choices[0].message.content)
+                det = getattr(r.usage, "completion_tokens_details", None)
+                LEDGER.reasoning_tokens += (getattr(det, "reasoning_tokens", 0) or 0) if det else 0
+            if r.choices[0].finish_reason == "length":
+                LEDGER.length_cutoffs += 1
+            text = _clean(r.choices[0].message.content)
+            if not text:
+                LEDGER.empty_replies += 1
+            return text
         except Exception as e:  # rate limits, timeouts, 5xx
             wait = min(60, 2 ** attempt) + random.random()
             print(f"[backend] call failed ({type(e).__name__}: {_redact(str(e))}); retry in {wait:.0f}s")
