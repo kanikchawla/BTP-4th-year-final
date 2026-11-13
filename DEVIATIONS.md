@@ -105,3 +105,6 @@ The planned 22-run `week` grid (11 runs x 150 questions per backbone) did not fi
   under the final code before the freeze (run after credit is added; reported here).
 - Dev run 2 was stopped at 14/11 clean questions instead of 30 (credit, deadline).
 - Shards run in parallel via `run_sharded.sh` (aborted shards retried; resume skips finished questions).
+
+## Code freeze
+All main runs use commit `8cd78f3e5dcba267ea87c65dfc79ef035bd082ba` (2026-11-13). No harness code changes after this commit.
