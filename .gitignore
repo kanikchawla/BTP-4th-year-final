@@ -1,4 +1,5 @@
 .venv/
+.venv-translate/
 __pycache__/
 *.pyc
 .env

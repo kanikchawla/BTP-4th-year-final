@@ -36,7 +36,12 @@ and Catfish Agent (Wang et al., 2025) setups. Kept up to date during the project
 - Sampling temperature 0.7 for discussion calls and 0.0 for final decisions, same for every backbone.
 - Catfish is re-implemented on top of MDAgents (`catfish.py`), not the authors' code; modes: team critic
   inside the MDT debate + moderator-level critic on each tier's final decision ("both").
-- Backbones: Sarvam-30B (Indian, API) and GPT-4o-mini (Western, API) only; MDAgents' paper used
+- **Indian backbone changed from Sarvam-30B to Sarvam-105B** (decided by the student on 2026-11-13,
+  before any API call). Reason: as of 2026-11-07 Sarvam's docs mark `sarvam-30b` as deprecated, and the
+  `/v1/chat/completions` reference says the endpoint serves only `sarvam-105b` and
+  `sarvam-105b-conversations`. `run_grid.sh` now uses `sarvam-105b`. The report's RQ1 is therefore about
+  Sarvam-105B vs GPT-4o-mini, which also differ much more in size than the original plan.
+- Backbones: Sarvam-105B (Indian, API) and GPT-4o-mini (Western, API) only; MDAgents' paper used
   GPT-4/GPT-4V/Gemini, Catfish used GPT-4o.
 - Hindi conditions are machine-translated from English MedMCQA with IndicTrans2, not native Hindi exam items.
 

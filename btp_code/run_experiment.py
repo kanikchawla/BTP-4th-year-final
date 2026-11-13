@@ -3,7 +3,7 @@ run_experiment.py - run ONE cell of the factorial design and write one JSON line
 per question (resumable: re-running the same command skips finished questions).
 
 Example
-  python run_experiment.py --backbone sarvam-30b --data data/medmcqa_hi_tt \
+  python run_experiment.py --backbone sarvam-105b --data data/medmcqa_hi_tt \
       --mode adaptive --catfish both --n 300 --seed 0
 
 --mode  zeroshot    one call, direct answer (cheapest anchor)

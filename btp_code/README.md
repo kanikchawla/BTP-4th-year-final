@@ -78,7 +78,7 @@ with the published MDAgents numbers is honest.
 bash run_grid.sh week | xargs -P 6 -I{} sh -c "{}"
 
 # speed up one slow run by splitting it into shards that run in parallel
-for k in 1 2 3 4; do python run_experiment.py --backbone sarvam-30b --data data/medqa_en \
+for k in 1 2 3 4; do python run_experiment.py --backbone sarvam-105b --data data/medqa_en \
   --mode adaptive --catfish both --n 150 --light --shard $k/4 & done; wait
 
 python evaluate.py summary results/          # per-run numbers (shards merged automatically)

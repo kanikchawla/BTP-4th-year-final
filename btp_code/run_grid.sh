@@ -3,8 +3,8 @@
 #   bash run_grid.sh phase1 | xargs -P 4 -I{} sh -c "{}"
 # Every run is resumable: re-running a command continues where it stopped.
 R="python run_experiment.py"
-IND="sarvam-30b krutrim-2"
-ALL="sarvam-30b krutrim-2 mistral-nemo-12b gpt-4o-mini"
+IND="sarvam-105b krutrim-2"
+ALL="sarvam-105b krutrim-2 mistral-nemo-12b gpt-4o-mini"
 
 case "$1" in
 phase0)  # smoke test: 20 questions per backbone, check unparsed answers + calls/tokens
@@ -22,13 +22,13 @@ phase3)  # RQ2 + RQ4 language: Hindi-native vs translate-test (English medmcqa_e
     echo "$R --backbone $b --data data/medmcqa_hi_tt --mode $m --n 300"; done
     echo "$R --backbone $b --data data/medmcqa_hi_tt --mode adaptive --catfish both --n 300"; done ;;
 phase4)  # robustness: two extra seeds for the headline cells
-  for s in 1 2; do for b in sarvam-30b gpt-4o-mini; do
+  for s in 1 2; do for b in sarvam-105b gpt-4o-mini; do
     echo "$R --backbone $b --data data/medqa_en --mode adaptive --catfish both --n 300 --seed $s"
     echo "$R --backbone $b --data data/medqa_en --mode adaptive --n 300 --seed $s"; done; done ;;
 week)    # 1-WEEK MINIMAL GRID (n=150, light debate), in PRIORITY order: if time runs out, the top
          # lines alone already give a complete results chapter. Heavy = adaptive runs.
   W="--n 150 --light"
-  for b in sarvam-30b gpt-4o-mini; do
+  for b in sarvam-105b gpt-4o-mini; do
     echo "$R --backbone $b --data data/medqa_en --mode zeroshot $W"
     echo "$R --backbone $b --data data/medqa_en --mode adaptive $W"
     echo "$R --backbone $b --data data/medqa_en --mode adaptive --catfish both $W"
@@ -36,7 +36,7 @@ week)    # 1-WEEK MINIMAL GRID (n=150, light debate), in PRIORITY order: if time
     echo "$R --backbone $b --data data/medmcqa_hi_tt --mode zeroshot $W"
     echo "$R --backbone $b --data data/medmcqa_hi_tt --mode adaptive --catfish both $W"
   done
-  for b in sarvam-30b gpt-4o-mini; do
+  for b in sarvam-105b gpt-4o-mini; do
     echo "$R --backbone $b --data data/medmcqa_hi_native --mode adaptive $W --respond_in_english"
     echo "$R --backbone $b --data data/medmcqa_hi_tt --mode adaptive $W"
     echo "$R --backbone $b --data data/medmcqa_en --mode zeroshot $W"
