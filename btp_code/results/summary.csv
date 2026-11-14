@@ -1,0 +1,13 @@
+run,n,acc,ci_lo,ci_hi,macro_f1,acc_basic,acc_intermediate,acc_advanced,n_basic,n_intermediate,n_advanced,calls,tokens,silent_rate,failure_attr,chi2_p,cf_join_rate,cf_helpful,cf_harmful,unparsed,errors
+claude-haiku-5-5__medmcqa_hi_native__zeroshot-light__cf-none__s0,150,79.33,72.16,85.04,77.71,nan,nan,nan,0,0,0,1.0,705.36,,,,,,,0,0
+claude-haiku-5-5__medmcqa_hi_tt__adaptive-light__cf-both__s0,150,71.33,63.63,77.97,70.18,71.43,66.67,nan,147,3,0,8.94,25659.03,100.0,100.0,nan,10.67,0,3,2,0
+claude-haiku-5-5__medmcqa_hi_tt__zeroshot-light__cf-none__s0,150,74.67,67.15,80.95,73.07,nan,nan,nan,0,0,0,1.0,603.18,,,,,,,0,0
+claude-haiku-5-5__medqa_en__adaptive-light__cf-both__s0,150,82.67,75.81,87.89,84.74,87.96,70.73,0.0,108,41,1,29.79,291800.49,22.86,0.0,0.35,27.59,1,2,6,5
+claude-haiku-5-5__medqa_en__adaptive-light__cf-none__s0,150,84.0,77.3,89.01,85.6,89.72,73.17,0.0,107,41,2,10.59,28087.58,59.46,28.57,0.16,,,,6,5
+claude-haiku-5-5__medqa_en__zeroshot-light__cf-none__s0,150,86.67,80.3,91.2,87.17,nan,nan,nan,0,0,0,1.0,951.88,,,,,,,1,0
+sarvam-105b__medmcqa_hi_native__zeroshot-light__cf-none__s0,150,59.33,51.33,66.87,63.38,nan,nan,nan,0,0,0,1.0,1752.47,,,,,,,22,0
+sarvam-105b__medmcqa_hi_tt__adaptive-light__cf-both__s0,40,47.5,32.94,62.5,45.24,47.22,50.0,nan,36,4,0,10.65,36783.6,33.33,0.0,1.0,23.08,1,2,2,1
+sarvam-105b__medmcqa_hi_tt__zeroshot-light__cf-none__s0,150,66.0,58.1,73.1,66.99,nan,nan,nan,0,0,0,1.0,1570.29,,,,,,,7,0
+sarvam-105b__medqa_en__adaptive-light__cf-both__s0,40,65.0,49.51,77.87,70.96,90.91,33.33,nan,22,18,0,23.9,139419.7,8.33,16.67,1.0,32.35,2,1,6,6
+sarvam-105b__medqa_en__adaptive-light__cf-none__s0,40,82.5,68.05,91.25,81.25,89.66,63.64,nan,29,11,0,13.22,60857.95,20.0,0.0,0.86,,,,2,1
+sarvam-105b__medqa_en__zeroshot-light__cf-none__s0,150,88.67,82.6,92.8,88.66,nan,nan,nan,0,0,0,1.0,1277.89,,,,,,,0,0

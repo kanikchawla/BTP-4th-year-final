@@ -123,6 +123,11 @@ def main():
             ours = get(bb, data_ours, "adaptive", "both")
             if not (zs or mda or ours):
                 continue
+            # Bug fix (2026-11-14): runs can have different n (e.g. 150 zero-shot vs 40 adaptive); the table
+            # promises identical questions, so keep only ids answered by every system in this row.
+            present = [r for r in (zs, mda, ours) if r]
+            common = set.intersection(*[{x["id"] for x in r} for r in present])
+            zs, mda, ours = [[x for x in r if x["id"] in common] if r else r for r in (zs, mda, ours)]
             sz, sm, so = acc(zs), acc(mda), acc(ours)
             n, _, _, p = mcnemar(corr(mda), corr(ours)) if (mda and ours) else (None, 0, 0, None)
             delta = so["acc"] - sm["acc"] if (so and sm) else None
