@@ -1,0 +1,22 @@
+id,gold,pred,routed_tier,round_trip_chrF,label,justification
+medmcqa-3b2ef8ce-ddbe-4e5f-845f-f0085dc98bf7,C,D,basic,57.6,translation error,'anxiolysis' became 'Angiolysis' and 'continuum' became 'continuation'; the model reasoned about an escalation step and chose general anaesthesia.
+medmcqa-51bdbdd1-de3d-45e7-8bfb-dbd36e1ae434,D,,intermediate,57.1,parsing,"MDAgents recruiter-format crash (IndexError, utils.py:302); no answer was produced."
+medmcqa-f57bea78-7373-4f7e-b8fc-0c338a5b1fef,B,A,basic,52.3,missing medical knowledge,Translation is faithful; the model does not know the instrument-formula convention (2nd digit omitted).
+medmcqa-5266b717-91e2-4c9f-94aa-2be119379a81,D,C,basic,39.3,translation error,'Vision 2020' became 'DISHTHA 2020' and option A was filled with garbage underscores; model guessed 2000.
+medmcqa-efa0e92a-b11b-4c1c-a97d-8b4409430caa,B,C,basic,37.3,translation error,Question became 'I. O. P. A. The resolution is about' and units were left half in Hindi ('l. पी./मिमी'); model guessed 28.
+medmcqa-425262d7-1238-4195-a713-1cb8befefd2d,D,A,basic,89.8,parsing,"Final text ends '**Answer:** (D) Scleroderma' (correct), but the frozen parser read an earlier '(A)'."
+medmcqa-d4f6fc8c-f415-4619-9831-8da71140bbac,B,A,basic,69.3,translation error,"'described by' (an author) became 'described as follows' and option D became 'Hugs are found', so the question no longer asks for a person."
+medmcqa-38810794-2735-4239-b36f-d9a509a2997f,B,C,basic,72.2,missing medical knowledge,Translation garbled the WHO name but kept the thresholds; model applied the older >90 dB cut-off instead of WHO's >81 dB.
+medmcqa-68dbef49-f5dd-4ac7-9e00-4afd8d357f70,C,,basic,46.8,translation error,Ratio '3:1' became '1:1'; the model correctly said no option fits and gave no letter.
+medmcqa-1fc80d00-8929-4d18-9f07-25d005ceec59,A,B,intermediate,55.6,reasoning error,MDT debate took place (18 polls); the ENT expert first chose the correct A but the team converged on B.
+medmcqa-4f2d9080-e4cc-48f7-a4d1-b06e0a207a76,B,C,basic,78.5,parsing,Final text argues for ASO (option B) but mislabels letters and gives no explicit 'Answer: X'; the parser extracted C.
+medmcqa-59020852-ed4d-4f44-932b-98da5cd0f47b,C,A,basic,50.0,missing medical knowledge,"'Safety' became 'Security', but the model's error is substantive: it lists several aims and picks safety, while the key is dose."
+medmcqa-edb0ef61-a009-4fe9-811e-5b9d6ea40435,B,C,basic,61.0,missing medical knowledge,Minor translation drift; the model attributes ankylosis to socket preparation instead of surgical extraction trauma.
+medmcqa-276c90f1-588a-4be0-a288-352e63ebf824,B,C,basic,42.3,missing medical knowledge,Faithful translation ('Nolla' -> 'nola'); model places eruption at stage 7 instead of 6.
+medmcqa-f40c0c62-826b-4dee-831d-2dcd9eacedf4,A,D,basic,54.9,translation error,'Among anteriors' became 'in the inner parts' and option D became 'central artery'; the model picked the corrupted option D.
+medmcqa-a18ed47e-dc72-48d2-b763-abea2564e574,C,B,basic,60.5,Catfish made it worse,Draft answer C was correct; after the Catfish critique the model switched to B.
+medmcqa-743b8121-1201-4592-a552-25cad3198d07,A,C,basic,53.2,missing medical knowledge,Faithful translation; model treats 'materia alba' as an outdated term and picks plaque.
+medmcqa-a1ce62e7-bc2f-4bd3-96b3-610e839b227b,A,C,basic,79.2,reasoning error,"Draft D was already wrong; the Catfish critique moved it to C, still wrong (wrong -> wrong)."
+medmcqa-dc4743ee-bf49-4474-a05e-b8363f4089e6,A,C,basic,61.8,translation error,'Caries status' became 'state of atrophy'; the model had to guess what was being asked and picked sugar intake.
+medmcqa-5db315ce-ffe3-4f63-9071-d9168619ce60,D,B,basic,78.5,Catfish made it worse,Draft answer D (sodium bicarbonate) was correct; after the Catfish critique the final answer became B.
+medmcqa-7a6a550d-e730-40ac-8d5e-25a7212d4f23,A,D,basic,84.8,missing medical knowledge,Faithful translation; model believes two canals are rare (5-15%) in mandibular incisors.

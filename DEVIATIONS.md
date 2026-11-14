@@ -126,3 +126,14 @@ budget. All crashes are counted as wrong and reported; the crash rate is reporte
   So both backbones are reasoning models, unlike the GPT-4/GPT-4o backbones of MDAgents/Catfish.
 - Dev check (`results_dev_haiku/`, 30 questions): 1/30 unparsed (the same MDAgents recruiter `IndexError`),
   0 API errors, 12 calls / 27k prompt / 6.5k completion tokens / 42 s per question.
+
+## Analysis-stage notes (2026-11-14)
+- `make_tables.py` bug fixed: Table 1 claimed "identical questions" but mixed 150-question zero-shot runs with
+  40-question Sarvam adaptive runs and printed n=150. Each row now uses only ids answered by all its systems.
+- **Hindi answer format (post-hoc, not used for official scores):** Sarvam-105B ignored the 'answer in English'
+  instruction in 15 of its 22 unparsed Hindi-native answers ('जवाब: B', 'उत्तर: डी', 'Uttar: D'), which the frozen
+  parser cannot read. Official Hindi-native accuracy stays 59.3%; read with a Hindi-aware pattern
+  (`sensitivity_hindi_parser.py`) it would be 68.0% (13 of the 15 correct), McNemar vs translate-test p=0.74.
+- Error analysis covers all 21 wrong answers of the Sarvam adaptive+Catfish Hindi translate-test run (40 questions),
+  not 30: the run has only 21 wrong answers.
+- One parser miss in that run: '**Answer:** (D)' was read as an earlier '(A)' (counted wrong, as frozen).
