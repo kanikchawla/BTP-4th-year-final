@@ -1,0 +1,12 @@
+% Compile this file to get the Results chapter as its own PDF (needs XeLaTeX or LuaLaTeX for Devanagari).
+\documentclass[11pt]{report}
+\usepackage{fontspec}
+\setmainfont{Noto Serif}
+\newfontfamily\devanagarifont{Noto Serif Devanagari}
+\usepackage{booktabs,graphicx,amsmath}
+\usepackage[margin=1in]{geometry}
+\newcommand{\sectionref}{}
+\begin{document}
+\section*{}\label{sec:deviations}% placeholder target: points to the Deviations section in the full report
+\input{results_chapter.tex}
+\end{document}

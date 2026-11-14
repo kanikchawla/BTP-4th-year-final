@@ -1,0 +1,114 @@
+% Results and Discussion chapter. Every number comes from btp_code/results/*.jsonl via evaluate.py,
+% make_tables.py and sensitivity_hindi_parser.py (frozen code 8cd78f3e; Western backbone added in b8d3d953).
+\chapter{Results and Discussion}\label{ch:results}
+
+\section{What was run}
+We ran the reduced grid described in Section~\ref{sec:deviations}: for each backbone, zero-shot,
+the MDAgents complexity-adaptive pipeline (``MDAgents'') and the adaptive pipeline with the Catfish
+dissent check (``Ours'') on 150 MedQA (English) test questions, plus zero-shot on MedMCQA in Hindi
+(native and IndicTrans2 translate-test) and Ours on Hindi translate-test. The Indian backbone is
+Sarvam-105B (reasoning effort \emph{low}); the Western backbone is Claude Haiku~5.5. Because of the
+budget, Sarvam's adaptive runs cover only the \textbf{first 40} questions of each test set; every
+comparison below is paired on identical questions, and $p$ is an exact McNemar test. All runs
+used one seed. With $n=40$ a test can only detect very large differences, so ``not significant''
+must be read as ``no evidence either way'', not as ``no effect''.
+
+\input{../report_tables/tables.tex}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.8\linewidth]{../report_tables/acc_vs_cost.pdf}
+\caption{Accuracy against tokens per question (log scale). Circles: zero-shot; squares: adaptive
+pipeline; red: with Catfish. Sarvam adaptive points use 40 questions, all others 150.}
+\label{fig:acccost}\end{figure}
+
+\section{RQ1: Does the adaptive multi-agent pipeline transfer to an Indian backbone?}
+On English MedQA, the two backbones are equally strong as single models: zero-shot accuracy is
+88.7\% for Sarvam-105B and 86.7\% for Claude Haiku~5.5 ($n=150$, $p=0.63$). The multi-agent
+pipeline did \textbf{not} improve on zero-shot for either backbone. For Claude Haiku~5.5, MDAgents
+scored 84.0\% against 86.7\% zero-shot ($p=0.42$). For Sarvam-105B, on the same 40 questions,
+MDAgents scored 82.5\% against 95.0\% zero-shot ($p=0.125$, not significant); Ours scored 65.0\%,
+which is significantly below zero-shot ($p<0.001$). Sarvam and Haiku did not differ significantly
+under MDAgents (82.5\% vs 85.0\%, $n=40$, $p=1.0$).
+
+The pipeline is also far more expensive (Figure~\ref{fig:acccost}): MDAgents used about 61k tokens
+per question with Sarvam and 28k with Haiku, against 1.0--1.3k for zero-shot, i.e.\ 20--60 times the
+cost for no gain. One reason the published MDAgents gains do not reappear is that both backbones are
+\emph{reasoning models} that already think step by step in a single call, whereas MDAgents was
+evaluated on GPT-4 without hidden reasoning.
+
+A transfer problem specific to the pipeline is \textbf{output-format fragility}. MDAgents parses the
+recruiter's team list line by line without error handling; when the backbone adds a stray line, the
+whole question crashes and is scored wrong. This happened in 1 of 40 (MDAgents) and 6 of 40 (Ours)
+Sarvam MedQA questions and in 5 of 150 for Haiku in each MedQA adaptive run. A fix passed a
+6-question dev check but was not applied for budget reasons (Section~\ref{sec:deviations}).
+
+\section{RQ2: Hindi input --- native vs translate-test}
+On MedMCQA in Hindi (zero-shot, $n=150$), Claude Haiku~5.5 was clearly better than Sarvam-105B in
+both conditions: 79.3\% vs 59.3\% native ($p<0.001$) and 74.7\% vs 66.0\% translate-test ($p=0.029$).
+Translating to English first did \textbf{not} significantly help either model. Haiku was 4.7 points
+better reading Hindi directly (79.3\% vs 74.7\%, $p=0.28$). Sarvam's official scores favour
+translate-test (66.0\% vs 59.3\%, $p=0.13$), but this gap is largely a parsing artefact: in 15 of
+Sarvam's 22 unparsed native answers it wrote the answer in Hindi (``जवाब: B'', ``उत्तर: डी'') despite
+the instruction to answer in English. Reading those formats post hoc gives 68.0\% for native Hindi
+(McNemar vs translate-test $p=0.74$). The official number stays 59.3\%; the post-hoc figure is reported
+only to show that the direction of this comparison is not reliable.
+
+\section{RQ3: Does the Catfish dissent check help?}
+No. With Claude Haiku~5.5 on MedQA, adding Catfish changed accuracy from 84.0\% to 82.7\%
+($n=150$, $p=0.80$). With Sarvam-105B it fell from 82.5\% to 65.0\% ($n=40$, $p=0.092$, not
+significant); 5 of the 7 extra wrong answers are recruiter crashes, which the Catfish run hit more
+often (6 vs 1), so the drop is partly a pipeline artefact rather than a reasoning effect. On Hindi
+translate-test, Ours did not beat zero-shot either (Haiku 71.3\% vs 74.7\%, $p=0.36$; Sarvam 47.5\% vs
+60.0\% on 40 questions, $p=0.18$).
+
+Catfish did change the \emph{process}: with Haiku, the share of team-discussion (MDT) questions in
+which no expert ever spoke fell from 59.5\% to 22.9\% (Table~\ref{tab:catfish}). But breaking silent
+agreement did not translate into accuracy, and Catfish interventions produced about as many harmful
+flips (right$\to$wrong) as helpful ones (Haiku 1 helpful / 2 harmful; Sarvam 2 / 1 on MedQA). Most
+questions were routed to the single-agent (basic) tier (Haiku: 107--108 of 150 on MedQA, 147 of 150 on
+Hindi translate-test), where Catfish acts only as a moderator critique, which limits how much it can
+help.
+
+\section{RQ4: Does per-item translation quality predict errors?}
+Yes, modestly. Round-trip chrF++ (mean 65.3 over the 150 items) is positively correlated with
+answering correctly on translate-test input: point-biserial $r=0.24$ ($p=0.003$) for Sarvam zero-shot,
+$r=0.28$ ($p<0.001$) for Haiku zero-shot, $r=0.31$ ($p<0.001$) for Haiku with Ours, and $r=0.43$
+($p=0.006$, $n=40$) for Sarvam with Ours. For Haiku reading native Hindi the correlation is not
+significant ($r=0.08$, $p=0.32$), which is expected: round-trip chrF++ measures the back-translation
+the translate-test agents read, not the Hindi text. We did not run English MedMCQA, so we cannot
+compute how many items were answered correctly in English and lost in Hindi.
+
+\section{Error analysis}
+We labelled all 21 wrong answers of Sarvam-105B with Ours on Hindi translate-test (40 questions;
+\texttt{error\_analysis.csv}):
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lr@{}}\toprule
+Label & Count\\\midrule
+Translation error (meaning changed by IndicTrans2) & 7\\
+Missing medical knowledge & 7\\
+Parsing (harness or MDAgents format) & 3\\
+Reasoning error & 2\\
+Catfish made it worse (correct draft changed) & 2\\
+Silent agreement & 0\\\midrule
+Total & 21\\\bottomrule
+\end{tabular}
+\caption{Error categories, Sarvam-105B, adaptive + Catfish, Hindi translate-test.}\label{tab:errors}
+\end{table}
+
+Translation errors are as frequent as knowledge gaps. Typical cases: ``anxiolysis'' became
+``angiolysis'', a 3:1 ratio became 1:1, ``caries status'' became ``state of atrophy'', and an option
+``central incisor'' became ``central artery''. Silent agreement caused no errors here because 36 of
+the 40 questions were routed to the single-agent tier.
+
+\section{Summary of findings}
+\begin{itemize}
+\item The adaptive multi-agent pipeline never beat a single zero-shot call, on either backbone, at
+20--60 times the token cost.
+\item The Catfish dissent check reduced silent agreement but did not improve accuracy; with Sarvam it
+was associated with more pipeline crashes.
+\item Sarvam-105B matches Claude Haiku~5.5 in English but is significantly weaker in Hindi; translate-test
+did not reliably help either model.
+\item Lower translation quality predicts more errors, and translation errors account for a third of the
+analysed failures.
+\end{itemize}
