@@ -46,7 +46,7 @@ PUBLISHED = [
 ]
 
 PRETTY_BB = {"sarvam-30b": "Sarvam-30B", "sarvam-105b": "Sarvam-105B", "krutrim-2": "Krutrim-2-12B",
-             "mistral-nemo-12b": "Mistral-NeMo-12B", "nemotron-3-ultra": "Nemotron-3-Ultra", "gpt-4o-mini": "GPT-4o-mini", "gpt-4o": "GPT-4o", "mock": "MOCK"}
+             "mistral-nemo-12b": "Mistral-NeMo-12B", "nemotron-3-ultra": "Nemotron-3-Ultra", "claude-haiku-5-5": "Claude-Haiku-5.5", "gpt-4o-mini": "GPT-4o-mini", "gpt-4o": "GPT-4o", "mock": "MOCK"}
 PRETTY_DATA = {"medqa_en": "MedQA (En)", "medmcqa_en": "MedMCQA (En)",
                "medmcqa_hi_native": "MedMCQA (Hi, native)", "medmcqa_hi_tt": "MedMCQA (Hi, translate-test)"}
 

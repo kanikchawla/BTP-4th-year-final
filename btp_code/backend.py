@@ -33,6 +33,9 @@ BACKBONES = {
                         model="sarvam-30b", sarvam=True),
     "sarvam-105b": dict(base_url="https://api.sarvam.ai/v1", key_env="SARVAM_API_KEY",
                         model="sarvam-105b", sarvam=True),
+    # Western backbone used in the main runs (Anthropic API, official SDK). Haiku 5.5 rejects
+    # non-default temperature, so temperature is not sent; thinking stays at the API default.
+    "claude-haiku-5-5": dict(key_env="ANTHROPIC_API_KEY", model="claude-haiku-5-5", anthropic=True),
     # Self-hosted with vLLM:  vllm serve krutrim-ai-labs/Krutrim-2-instruct --port 8000
     "krutrim-2":   dict(base_url_env="VLLM_URL", base_url="http://localhost:8000/v1",
                         key_env=None, model="krutrim-ai-labs/Krutrim-2-instruct"),
@@ -86,6 +89,12 @@ def configure(backbone, **kw):
     _SPEC = BACKBONES[backbone]
     if _SPEC.get("mock"):
         _CLIENT = None
+        return
+    if _SPEC.get("anthropic"):
+        import anthropic
+        if not os.environ.get(_SPEC["key_env"]):
+            raise RuntimeError(f"Set the environment variable {_SPEC['key_env']}")
+        _CLIENT = anthropic.Anthropic(max_retries=0)   # retries are done in complete()
         return
     from openai import OpenAI
     base_url = os.getenv(_SPEC.get("base_url_env", ""), _SPEC.get("base_url"))
@@ -145,6 +154,25 @@ def _merge_roles(messages):
     return out
 
 
+def _complete_anthropic(messages):
+    """One Anthropic Messages API call (system prompt goes in the top-level `system` field)."""
+    msgs = _merge_roles(messages)
+    system = "\n\n".join(m["content"] for m in msgs if m["role"] == "system")
+    rest = [m for m in msgs if m["role"] != "system"]
+    if not rest or rest[0]["role"] != "user":
+        rest.insert(0, {"role": "user", "content": "(start)"})
+    kw = {"system": system} if system else {}
+    r = _CLIENT.messages.create(model=_SPEC["model"], max_tokens=CFG.max_tokens, messages=rest, **kw)
+    LEDGER.prompt_tokens += r.usage.input_tokens or 0
+    LEDGER.completion_tokens += r.usage.output_tokens or 0   # includes (hidden) thinking tokens
+    if r.stop_reason == "max_tokens":
+        LEDGER.length_cutoffs += 1
+    text = _clean("".join(b.text for b in r.content if b.type == "text"))
+    if not text:
+        LEDGER.empty_replies += 1
+    return text
+
+
 class BackboneUnavailable(RuntimeError):
     """A call failed after all retries (quota exhausted, rate limit, outage, bad key...)."""
 
@@ -154,7 +182,7 @@ _KEYLIKE = re.compile(r"sk[-_][A-Za-z0-9_\-*]{6,}")
 
 def _redact(msg):
     """Error messages end up in *.trace.log; never let (partial) API keys in."""
-    for env in ("SARVAM_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY"):
+    for env in ("SARVAM_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"):
         k = os.environ.get(env)
         if k:
             msg = msg.replace(k, "<redacted>")
@@ -180,6 +208,8 @@ def complete(messages, temperature):
         extra["extra_body"] = {"provider": {"order": [_SPEC["openrouter"]], "allow_fallbacks": False}}
     for attempt in range(6):
         try:
+            if _SPEC.get("anthropic"):
+                return _complete_anthropic(messages)
             r = _CLIENT.chat.completions.create(
                 model=_SPEC["model"], messages=_merge_roles(messages),
                 temperature=temperature, max_tokens=CFG.max_tokens, **extra)

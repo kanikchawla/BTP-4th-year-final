@@ -3,7 +3,7 @@
 #   bash run_grid.sh phase1 | xargs -P 4 -I{} sh -c "{}"
 # Every run is resumable: re-running a command continues where it stopped.
 R="python run_experiment.py"
-WEST="${WEST:-gpt-4o-mini}"   # Western backbone for week/reduced grids (paid, via OpenRouter); nemotron-3-ultra = free but capped
+WEST="${WEST:-claude-haiku-5-5}"   # Western backbone for week/reduced grids (Anthropic API); gpt-4o-mini / nemotron-3-ultra via OpenRouter
 IND="sarvam-105b krutrim-2"
 ALL="sarvam-105b krutrim-2 mistral-nemo-12b gpt-4o-mini"
 
