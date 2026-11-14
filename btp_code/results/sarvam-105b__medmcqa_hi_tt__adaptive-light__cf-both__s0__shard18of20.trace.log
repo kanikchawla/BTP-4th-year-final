@@ -1,0 +1,54 @@
+
+===== medmcqa-1fbd609b-f47b-451c-abbd-a33c4e0e96a6 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (🧑‍⚕️ 1. **Oral and Maxillofacial Surgeon**): Specializes in the diagnosis and treatment of diseases, injuries, and defects of the mouth, face, and jaws.
+Agent 2 (👨🏽‍⚕️ 2. **Neurologist**): Specializes in disorders of the nervous system, aiding in the differential diagnosis for pain and masses related to peripheral nerve injuries.
+Agent 3 (👨🏿‍⚕️ 3. **Surgical Pathologist**): Specializes in diagnosing disease by microscopic examination of tissues, which is essential for confirming the pre
+Agent 4 (👨🏽‍⚕️ 4. Catfish Critic): A senior clinician who deliberately challenges premature consensus and overlooked differentials
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                                       moderator (👨‍⚖️)                                                         
+                     ┌─────────────────────────┴─────────────┬────────────────────────────────┐                 
+ **Oral and Maxillofacial Surgeon** (🧑‍⚕️)         Catfish Critic (👨🏽‍⚕️)      **Surgical Pathologist** (👨🏿‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (🧑‍⚕️ **oral and maxillofacial surgeon**): 🤐
+ Agent 2 (👨🏽‍⚕️ **neurologist**): 🤐
+ Agent 3 (👨🏿‍⚕️ **surgical pathologist**): 🤐
+ Agent 4 (👨🏽‍⚕️ catfish critic) -> Agent 1 (🧑‍⚕️ **oral and maxillofacial surgeon**) : My expertise is in challenging assumptions to ensure robust clinical reasoning from diagnosis to management.
+
+To the oral and maxillofacial surgeon:
+I concur with the diagnosis.
+
+Given the "moving soft mass," what is your specific surgical plan for the proximal nerve stump? Simple ligation of a residual stump carries a high risk of recurrence, so a definitive proximal neurectomy is often the preferred technique.
+|_Turn 2
+ Agent 1 (🧑‍⚕️ **oral and maxillofacial surgeon**): 🤐
+ Agent 2 (👨🏽‍⚕️ **neurologist**): 🤐
+ Agent 3 (👨🏿‍⚕️ **surgical pathologist**): 🤐
+|_Turn 3
+ Agent 1 (🧑‍⚕️ **oral and maxillofacial surgeon**): 🤐
+ Agent 2 (👨🏽‍⚕️ **neurologist**): 🤐
+ Agent 3 (👨🏿‍⚕️ **surgical pathologist**): 🤐
+ Agent 4 (👨🏽‍⚕️ catfish critic): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+--------------+
+|              | Agent 1 (🧑‍⚕️) | Agent 2 (👨🏽‍⚕️) | Agent 3 (👨🏿‍⚕️) | Agent 4 (👨🏽‍⚕️) |
++--------------+--------------+--------------+--------------+--------------+
+| Agent 1 (🧑‍⚕️) |              |              |              |  ✋ (1<-4)   |
+|              |              |              |              |              |
+| Agent 2 (👨🏽‍⚕️) |              |              |              |              |
+|              |              |              |              |              |
+| Agent 3 (👨🏿‍⚕️) |              |              |              |              |
+|              |              |              |              |              |
+| Agent 4 (👨🏽‍⚕️) |  ✋ (4->1)   |              |              |              |
++--------------+--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Answer: D) Traumatic neuroma\n(**oral and maxillofacial surgeon**): Answer B\n(**neurologist**): Answer D\n(**surgical pathologist**): Answer D'}
+
+
+===== medmcqa-72b14998-6b80-45d4-ad70-9766f94e8026 =====

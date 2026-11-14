@@ -1,0 +1,4 @@
+[run] sarvam-105b__medqa_en__adaptive-light__cf-both__s0__shard18of20: 2 questions, 0 already done -> /Users/kaniklchawla/Desktop/BTP-4th year/btp_experiments/btp_code/results/sarvam-105b__medqa_en__adaptive-light__cf-both__s0__shard18of20.jsonl
+[medqa-test-155] intermediate pred=D gold=D calls=63 tok=427182 
+[medqa-test-415] intermediate pred=None gold=D calls=3 tok=8296 ERR IndexError: list index out of range
+[run_sharded] exit 0 after attempt 1

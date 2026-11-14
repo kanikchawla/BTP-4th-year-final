@@ -1,0 +1,36 @@
+
+===== medqa-test-1238 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏿‍⚕️ 1. Hematologist/Oncologist): Specializes in the diagnosis and treatment of blood disorders, including clotting disorders (thrombosis) and cancers like Waldenström macroglobulinemia which can cause a hypercoagulable state.
+Agent 2 (🧑🏿‍⚕️ 2. Pulmonologist/Intensivist): Diagnoses and treats conditions of the respiratory system and its acute failure (such as a massive pulmonary embolism), including critical care management in an intensive setting.
+Agent 3 (👩🏼‍⚕️ 3. Medical Geneticist): Investigates genetic conditions, hereditary diseases, and their impact on health, including assessing hereditary thrombophilias that may explain a patient's predisposition to clots.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                             moderator (👨‍⚖️)                                                             
+                ┌────────────────────┴───────────────┬──────────────────────────────────┐                 
+ Hematologist/Oncologist (👨🏿‍⚕️)         Medical Geneticist (👩🏼‍⚕️)     Pulmonologist/Intensivist (🧑🏿‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏿‍⚕️ hematologist/oncologist): 🤐
+ Agent 2 (🧑🏿‍⚕️ pulmonologist/intensivist): 🤐
+ Agent 3 (👩🏼‍⚕️ medical geneticist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏿‍⚕️) | Agent 2 (🧑🏿‍⚕️) | Agent 3 (👩🏼‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏿‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 2 (🧑🏿‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👩🏼‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Answer: C) Protein S deficiency\n(hematologist/oncologist): Answer C\n(pulmonologist/intensivist): Answer C\n(medical geneticist): Answer C'}
+
+
+===== medqa-test-7 =====

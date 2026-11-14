@@ -1,0 +1,36 @@
+
+===== medqa-test-781 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏻‍⚕️ 1. Medical Geneticist): Specializes in the mechanisms of gene expression, DNA repair, and diseases caused by genetic mutations.
+Agent 2 (🧑🏽‍⚕️ 2. Oncologist): Focuses on the study, diagnosis, and treatment of cancer, including the role of oncogenic pathways like HIF
+Agent 3 (👨🏽‍⚕️ 3. Clinical Pathologist): Specializes in the diagnosis of disease through the analysis of tissue, cells, and body fluids, including performing and interpreting blotting techniques.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                         moderator (👨‍⚖️)                                                 
+              ┌──────────────────┴────────────────┬────────────────────────────┐          
+  Medical Geneticist (👨🏻‍⚕️)         Clinical Pathologist (👨🏽‍⚕️)      Oncologist (🧑🏽‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏻‍⚕️ medical geneticist): 🤐
+ Agent 2 (🧑🏽‍⚕️ oncologist): 🤐
+ Agent 3 (👨🏽‍⚕️ clinical pathologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏻‍⚕️) | Agent 2 (🧑🏽‍⚕️) | Agent 3 (👨🏽‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏻‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 2 (🧑🏽‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👨🏽‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Answer: D\n(medical geneticist): Answer D\n(oncologist): Answer D\n(clinical pathologist): Answer D'}
+
+
+===== medqa-test-169 =====

@@ -1,0 +1,4 @@
+[run] sarvam-105b__medqa_en__adaptive-light__cf-none__s0__shard14of20: 2 questions, 0 already done -> /Users/kaniklchawla/Desktop/BTP-4th year/btp_experiments/btp_code/results/sarvam-105b__medqa_en__adaptive-light__cf-none__s0__shard14of20.jsonl
+[medqa-test-822] intermediate pred=C gold=C calls=41 tok=244170 
+[medqa-test-1042] basic        pred=D gold=D calls=6 tok=12497 
+[run_sharded] exit 0 after attempt 1

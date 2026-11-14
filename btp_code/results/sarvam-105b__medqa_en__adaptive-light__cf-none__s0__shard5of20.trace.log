@@ -1,0 +1,42 @@
+
+===== medqa-test-144 =====
+
+===== medqa-test-289 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏽‍⚕️ 1. Pediatric Neurologist): Specializes in the diagnosis and management of neurological disorders in children, including seizures, movement disorders, and paraneoplastic syndromes.
+Agent 2 (🧑‍⚕️ 2. Pediatric Oncologist): Focuses broadly on the cancer management of infants, children, and adolescents, including diagnosis and treatment planning for malignant tumors.
+Agent 3 (👩🏼‍⚕️ 3. Pediatric Pathologist): Specializes in the identification of diseases in children through the examination of tissue and cell samples, crucial for confirming tumor types.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                           moderator (👨‍⚖️)                                                         
+               ┌───────────────────┴────────────────┬────────────────────────────────┐              
+ Pediatric Neurologist (👨🏽‍⚕️)        Pediatric Pathologist (👩🏼‍⚕️)     Pediatric Oncologist (🧑‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏽‍⚕️ pediatric neurologist) -> Agent 2 (🧑‍⚕️ pediatric oncologist) : I am a pediatric neurologist specializing in the diagnosis and management of neurological disorders in children, including seizures, movement disorders, and paraneoplastic syndromes.
+
+My opinion to the pediatric oncologist is that the resected mass is unequivocally a **neuroblastoma**. The patient's presentation with Opsoclonus-Myoclonus Syndrome in a 2-year-old, combined with the right upper quadrant mass, is the classic, pathognomonic triad for a neuroblastoma driving a paraneoplastic state.
+ Agent 2 (🧑‍⚕️ pediatric oncologist): 🤐
+ Agent 3 (👩🏼‍⚕️ pediatric pathologist): 🤐
+|_Turn 2
+ Agent 1 (👨🏽‍⚕️ pediatric neurologist): 🤐
+ Agent 2 (🧑‍⚕️ pediatric oncologist): 🤐
+ Agent 3 (👩🏼‍⚕️ pediatric pathologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏽‍⚕️) | Agent 2 (🧑‍⚕️) | Agent 3 (👩🏼‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏽‍⚕️) |              |  ✋ (1->2)   |              |
+|              |              |              |              |
+| Agent 2 (🧑‍⚕️) |  ✋ (2<-1)   |              |              |
+|              |              |              |              |
+| Agent 3 (👩🏼‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: ''}
+
