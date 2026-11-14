@@ -1,0 +1,47 @@
+
+===== medqa-train-2305 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (🧑🏽‍⚕️ 1. Dermatologist): Specializes in the diagnosis and treatment of skin disorders, including heliotrope rash and Gottron papules.
+Agent 2 (🧑‍⚕️ 2. Rheumatologist): Specializes in autoimmune connective tissue diseases and inflammatory myopathies, particularly dermatomyositis and associated malignancies.
+Agent 3 (🧑🏿‍⚕️ 3. Oncologist (Gynecologic)): Specializes in the evaluation and management of cancer risks associated with paraneoplastic syndromes, including ovarian adenocarcinoma.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                    moderator (👨‍⚖️)                   
+           ┌───────────────┴───────────────┐           
+ Dermatologist (🧑🏽‍⚕️)           Rheumatologist (🧑‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (🧑🏽‍⚕️ dermatologist) -> Agent 3 (🧑🏿‍⚕️ oncologist (gynecologic)) : As the dermatologist on this team, my expertise lies in the clinical diagnosis of cutaneous manifestations of systemic disease. I recognize these skin signs not in isolation, but as critical diagnostic flags for internal pathology.
+
+I am formally stating my opinion to you, the gynecologic oncologist:
+
+I have a high degree of confidence that this patient's presentation is adult dermatomyositis, which renders her at her greatest risk for an occult ovarian adenocarcinoma.
+
+**Reason:**
+My clinical assessment identifies pathognomonic signs—heliotrope rash and Gottron's papules—alongside proximal myopathy. This is a classic paraneoplastic syndrome. In a post-menopausal woman, the strongest and most consistent malignancy association is with ovarian cancer, making it our highest-priority diagnosis to exclude.
+
+We must initiate the workup for a paraneoplastic source before considering any immunosuppression. I am requesting an immediate evaluation for this, and I'm confident your expertise is the most critical next step.
+ Agent 2 (🧑‍⚕️ rheumatologist): 🤐
+ Agent 3 (🧑🏿‍⚕️ oncologist (gynecologic)): 🤐
+|_Turn 2
+ Agent 1 (🧑🏽‍⚕️ dermatologist): 🤐
+ Agent 2 (🧑‍⚕️ rheumatologist): 🤐
+ Agent 3 (🧑🏿‍⚕️ oncologist (gynecologic)): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (🧑🏽‍⚕️) | Agent 2 (🧑‍⚕️) | Agent 3 (🧑🏿‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (🧑🏽‍⚕️) |              |              |  ✋ (1->3)   |
+|              |              |              |              |
+| Agent 2 (🧑‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (🧑🏿‍⚕️) |  ✋ (3<-1)   |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Answer: D) Ovarian adenocarcinoma'}
+

@@ -116,3 +116,13 @@ recorded with `error` set and no answer (scored wrong). Frozen-code main runs, S
 adaptive 1/40 crashed, adaptive+Catfish 6/40 crashed. A fix (branch `recruiter-fix`, keep only well-formed
 recruiter lines) passed a 6-question dev check (0 crashes) but was NOT applied: rerunning would exceed the
 budget. All crashes are counted as wrong and reported; the crash rate is reported as a finding.
+
+## Western backbone changed to Claude Haiku 5.5 (student decision 2026-11-14)
+- `claude-haiku-5-5` via the Anthropic API (official `anthropic` SDK, installed in `.venv`), replacing GPT-4o-mini
+  because the student had Anthropic credit. Code commit `b8d3d9536415b6e706fed4d42f2af128e7e03454` adds only this
+  backbone (+ table label, `WEST` default); the Sarvam code path is byte-identical to the freeze `8cd78f3e`.
+- Haiku 5.5 rejects non-default temperature, so no temperature is sent (MDAgents' 0.7 / final 0.0 are not applied);
+  thinking runs at the API default (adaptive, effort medium) and its tokens are counted in completion tokens.
+  So both backbones are reasoning models, unlike the GPT-4/GPT-4o backbones of MDAgents/Catfish.
+- Dev check (`results_dev_haiku/`, 30 questions): 1/30 unparsed (the same MDAgents recruiter `IndexError`),
+  0 API errors, 12 calls / 27k prompt / 6.5k completion tokens / 42 s per question.

@@ -1,0 +1,5 @@
+[run] claude-haiku-5-5__dev_medqa__adaptive-light__cf-none__s0__shard7of10: 3 questions, 0 already done -> results_dev_haiku/claude-haiku-5-5__dev_medqa__adaptive-light__cf-none__s0__shard7of10.jsonl
+[medqa-train-9285] intermediate pred=D gold=D calls=19 tok=39238 
+[medqa-train-1624] intermediate pred=None gold=A calls=3 tok=3588 ERR IndexError: list index out of range
+[medqa-train-3437] basic        pred=D gold=D calls=6 tok=8746 
+[run_sharded] exit 0 after attempt 1

@@ -1,0 +1,3 @@
+[run] sarvam-105b__dev_medqa__mdt-light__cf-none__s0__shard6of6: 1 questions, 0 already done -> /Users/kaniklchawla/Desktop/BTP-4th year/btp_experiments/btp_code/results_dev_v3_fix/sarvam-105b__dev_medqa__mdt-light__cf-none__s0__shard6of6.jsonl
+[medqa-train-2588] intermediate pred=A gold=A calls=18 tok=83985 
+[run_sharded] exit 0 after attempt 1

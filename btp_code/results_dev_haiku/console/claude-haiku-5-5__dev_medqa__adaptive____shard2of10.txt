@@ -1,0 +1,5 @@
+[run] claude-haiku-5-5__dev_medqa__adaptive-light__cf-none__s0__shard2of10: 3 questions, 0 already done -> results_dev_haiku/claude-haiku-5-5__dev_medqa__adaptive-light__cf-none__s0__shard2of10.jsonl
+[medqa-train-9240] intermediate pred=B gold=B calls=39 tok=189579 
+[medqa-train-3831] intermediate pred=C gold=C calls=19 tok=40192 
+[medqa-train-256] basic        pred=B gold=B calls=6 tok=9634 
+[run_sharded] exit 0 after attempt 1

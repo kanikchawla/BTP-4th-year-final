@@ -1,0 +1,34 @@
+
+===== medqa-train-2588 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨‍⚕️ 1.  Maternal): Fetal Medicine (MFM) Specialist
+Agent 2 (👩🏻‍⚕️ 2.  Endocrinologist): Specializes in diabetes mellitus, including diagnosis, pathophysiology, and management of metabolic disorders during pregnancy.
+Agent 3 (👨🏽‍⚕️ 3.  Neonatologist): Focuses on the care of newborn infants, especially preterm or those with complications.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+              moderator (👨‍⚖️)                   
+        ┌────────────┴───────────────┐           
+ Maternal (👨‍⚕️)           Neonatologist (👨🏽‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨‍⚕️ maternal): 🤐
+ Agent 2 (👩🏻‍⚕️ endocrinologist): 🤐
+ Agent 3 (👨🏽‍⚕️ neonatologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨‍⚕️) | Agent 2 (👩🏻‍⚕️) | Agent 3 (👨🏽‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 2 (👩🏻‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👨🏽‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Answer: A) Non-fasting oral glucose tolerance test with 50 g of glucose  \n(maternal): Answer A  \n(endocrinologist): Answer A  \n(neonatologist): Answer A'}
+
