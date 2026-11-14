@@ -1,0 +1,17 @@
+[run] claude-haiku-5-5__medqa_en__adaptive-light__cf-none__s0__shard4of10: 15 questions, 0 already done -> /Users/kaniklchawla/Desktop/BTP-4th year/btp_experiments/btp_code/results/claude-haiku-5-5__medqa_en__adaptive-light__cf-none__s0__shard4of10.jsonl
+[medqa-test-1241] basic        pred=D gold=D calls=6 tok=8207 
+[medqa-test-822] intermediate pred=C gold=C calls=19 tok=47457 
+[medqa-test-666] basic        pred=A gold=A calls=6 tok=9748 
+[medqa-test-1042] basic        pred=D gold=D calls=6 tok=9287 
+[medqa-test-396] intermediate pred=D gold=D calls=19 tok=47691 
+[medqa-test-499] basic        pred=C gold=C calls=6 tok=10609 
+[medqa-test-1075] basic        pred=D gold=D calls=6 tok=10903 
+[medqa-test-591] intermediate pred=C gold=C calls=19 tok=45730 
+[medqa-test-99] basic        pred=B gold=B calls=6 tok=10991 
+[medqa-test-618] basic        pred=C gold=C calls=6 tok=9605 
+[medqa-test-265] intermediate pred=A gold=D calls=30 tok=109327 
+[medqa-test-512] intermediate pred=B gold=B calls=19 tok=41722 
+[medqa-test-884] basic        pred=A gold=A calls=6 tok=7758 
+[medqa-test-788] basic        pred=C gold=C calls=6 tok=8338 
+[medqa-test-284] basic        pred=B gold=A calls=6 tok=10524 
+[run_sharded] exit 0 after attempt 1

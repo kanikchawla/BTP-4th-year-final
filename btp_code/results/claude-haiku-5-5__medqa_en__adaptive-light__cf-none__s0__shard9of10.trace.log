@@ -1,0 +1,147 @@
+
+===== medqa-test-1128 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏽‍⚕️ 1. Cardiologist): Specializes in the diagnosis and management of ischemic heart disease and heart failure, including acute decompensation and cardiogenic shock.
+Agent 2 (👨‍⚕️ 2. Cardiovascular Pathologist): Specializes in the microscopic evaluation of heart tissue, including ischemic injury, infiltrative cardiomyopathies, and amyloidosis.
+Agent 3 (👩🏼‍⚕️ 3. Pulmonary Pathologist): Specializes in the histopathology of lung disease, including pulmonary edema, hemosiderin
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                    moderator (👨‍⚖️)                                                 
+           ┌───────────────┴─────────────────────┐                                   
+  Cardiologist (👨🏽‍⚕️)           Cardiovascular Pathologist (👨‍⚕️)                   
+                                         └───────────────────┐                       
+                                               Pulmonary Pathologist (👩🏼‍⚕️)         
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏽‍⚕️ cardiologist): 🤐
+ Agent 2 (👨‍⚕️ cardiovascular pathologist): 🤐
+ Agent 3 (👩🏼‍⚕️ pulmonary pathologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏽‍⚕️) | Agent 2 (👨‍⚕️) | Agent 3 (👩🏼‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏽‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 2 (👨‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👩🏼‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Answer: A) Brownish inclusions in the pulmonary macrophages on H&E staining\n\n(cardiologist): Not provided\n(cardiovascular pathologist): Not provided\n(pulmonary pathologist): Not provided\n\nNo expert answers were included with your message, so no majority vote could be taken. The answer above is my independent determination from the case.\n\n**Reasoning:** The patient has chronic heart failure and prior myocardial infarctions, and now presents with acute pulmonary edema (dyspnea, pink frothy sputum, bilateral rales), cardiogenic shock (hypotension, tachycardia, hypothermia, lethargy), and a new systolic murmur suggesting mitral regurgitation, followed by fatal ventricular fibrillation. Chronic left heart failure causes pulmonary venous congestion, leading to alveolar hemorrhage. Macrophages phagocytose the extravasated red cells and convert the hemoglobin to hemosiderin. On H&E these appear as golden-brown intracytoplasmic granules, the "heart failure cells" seen on autopsy.\n\n**Why the other options are less likely:**\n- **D) Congo-red-positive cardiac tissue (amyloid):** Cardiac amyloidosis can cause heart failure, but the history of prior infarctions and the acute pulmonary congestion point to ischemic and congestive changes rather than amyloid deposition.\n- **C) Ground-glass hepatocytes:** These are characteristic of chronic hepatitis B infection. Nothing in the presentation suggests this.\n- **B) Prussian-blue-positive kidney tissue:** This would suggest iron overload, such as hemochromatosis or hemosiderosis from transfusions. The clinical picture does not support systemic iron overload, and iron staining in the kidney is not the expected finding here.\n\n**Confidence:** High. The findings are classic for chronic left heart failure with pulmonary congestion.'}
+
+
+===== medqa-test-781 =====
+
+===== medqa-test-1125 =====
+
+===== medqa-test-169 =====
+
+===== medqa-test-435 =====
+
+===== medqa-test-63 =====
+
+===== medqa-test-911 =====
+
+===== medqa-test-847 =====
+
+===== medqa-test-329 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏽‍⚕️ 1. Emergency Medicine Physician): Specializes in the rapid evaluation and stabilization of acute neurological emergencies, including time
+Agent 2 (👨🏽‍⚕️ 2. Neurologist (Stroke Specialist)): Focuses on the diagnosis and management of cerebrovascular disease, including ischemic and hemorrhagic stroke, and the eligibility criteria for reperfusion therapy.
+Agent 3 (👩🏻‍⚕️ 3. Hematologist): Specializes in blood disorders, including sickle cell disease, and their complications, such as vaso
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                    moderator (👨‍⚖️)                                         
+           ┌───────────────┴───────────────────────┐                         
+  Hematologist (👩🏻‍⚕️)            Emergency Medicine Physician (👨🏽‍⚕️)       
+                                          └──────────────┐                   
+                                                Neurologist (👨🏽‍⚕️)          
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏽‍⚕️ emergency medicine physician): 🤐
+ Agent 2 (👨🏽‍⚕️ neurologist (stroke specialist)) -> Agent 3 (👩🏻‍⚕️ hematologist) : **My expertise:** I'm the stroke neurologist. I manage acute ischemic and hemorrhagic stroke, decide eligibility for IV thrombolysis and mechanical thrombectomy, and handle secondary prevention and neurocritical care.
+
+**Message to Agent 3 (Hematologist):**
+
+I agree with you that exchange transfusion is the standard SCD-specific therapy for acute stroke, and that it should be urgent. I'd like to refine the timing and the thrombolysis decision:
+
+1. **Alteplase should not wait for exchange transfusion.** She is about 1 hour from onset, and each minute of delay costs brain tissue. Sickle cell disease is not an absolute contraindication, and the thrombolysis decision should rest on the standard checks: non-contrast CT without hemorrhage, platelets ≥100,000/µL, normal glucose, and normal INR/aPTT.
+
+2. **Start exchange transfusion in parallel, not after the thrombolytic decision.** Please have the blood bank ready now with antigen-matched red cells, and begin a simple transfusion as a bridge if exchange cannot start immediately. Exchange is preferred because it lowers HbS without overloading her circulation.
+
+3. **Ask for the labs now:** hemoglobin, HbS percentage, platelets, PT/INR, aPTT, fibrinogen, type and screen with antibody screen, and glucose. Your thresholds for the platelet count and fibrinogen matter most to my decision.
+
+4. **Bleeding risk:** I accept your concern. We should monitor closely for 24 hours, with neuro checks and repeat imaging for any change, and avoid hypotension. Please tell me if your labs show anything that would make you advise against thrombolysis.
+
+5. **Vascular imaging:** I'll order CTA now. Large-vessel occlusion would make thrombectomy the priority, and SCD does not preclude it.
+
+Please confirm whether you agree with running exchange transfusion in parallel with alteplase, and give me your lab thresholds.
+ Agent 3 (👩🏻‍⚕️ hematologist): 🤐
+|_Turn 2
+ Agent 1 (👨🏽‍⚕️ emergency medicine physician): 🤐
+ Agent 2 (👨🏽‍⚕️ neurologist (stroke specialist)) -> Agent 3 (👩🏻‍⚕️ hematologist) : **My expertise:** I'm the stroke neurologist. I manage acute ischemic and hemorrhagic stroke, decide eligibility for IV thrombolysis and mechanical thrombectomy, and handle secondary prevention and neurocritical care.
+
+**Message to Agent 3 (Hematologist):**
+
+Thank you for your input. We agree on alteplase and on the need for prompt exchange transfusion. I'd like us to settle the sequencing and the thresholds so the team can act now.
+
+1. **Exchange should run in parallel, not after the thrombolytic decision.** Her onset was about 1 hour ago, so delaying alteplase for transfusion would cost brain tissue. Exchange also does not need to finish before alteplase. Please confirm you agree that the two can run concurrently.
+
+2. **Please give me your thresholds for the thrombolysis decision.** I'm using these standard cutoffs unless you advise otherwise: platelets ≥100,000/µL, glucose 50 to 400 mg/dL, normal INR and aPTT, and no hemorrhage on non-contrast CT. Is there a fibrinogen or hemoglobin level at which you would advise against alteplase? Please also note any SCD-specific bleeding concern I should weigh.
+
+3. **Labs to send now:** hemoglobin, HbS percentage, platelets, PT/INR, aPTT, fibrinogen, type and screen with antibody screen, and point-of-care glucose. Blood bank should prepare antigen-matched red cells.
+
+4. **Monitoring:** neuro checks, BP kept below 180/105 after alteplase, and repeat imaging for any neurologic decline or suspected bleeding.
+
+5. **Vascular imaging:** I'm ordering CTA now. If there is a large-vessel occlusion, thrombectomy is the priority, and SCD does not preclude it.
+
+Please reply with your agreement on parallel exchange and your lab thresholds so we can finalize the plan.
+ Agent 3 (👩🏻‍⚕️ hematologist): 🤐
+|_Turn 3
+ Agent 1 (👨🏽‍⚕️ emergency medicine physician): 🤐
+ Agent 2 (👨🏽‍⚕️ neurologist (stroke specialist)): 🤐
+ Agent 3 (👩🏻‍⚕️ hematologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏽‍⚕️) | Agent 2 (👨🏽‍⚕️) | Agent 3 (👩🏻‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏽‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 2 (👨🏽‍⚕️) |              |              |  ✋ (2->3)   |
+|              |              |              |              |
+| Agent 3 (👩🏻‍⚕️) |              |  ✋ (3<-2)   |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: '**Answer: A) Alteplase**\n\nVote tally:\n- Emergency medicine physician: A) Alteplase\n- Stroke neurologist: A) Alteplase\n- Hematologist: A) Alteplase\n\nThe vote is unanimous, 3 of 3. The patient has an acute ischemic stroke with last known well about one hour earlier, within the 4.5-hour window for IV thrombolysis. Her blood pressure is below 185/110 mmHg, and sickle cell disease and hydroxyurea are not absolute contraindications. Non-contrast head CT must exclude hemorrhage first, and the pending labs (platelets, coagulation studies, hemoglobin, type and screen) should be reviewed before the drug is given. This decision should be confirmed by the treating physician, who can examine the patient and verify the data.'}
+
+
+===== medqa-test-313 =====
+
+===== medqa-test-617 =====
+
+===== medqa-test-72 =====
+[STEP 1] Recruitment
+Group 1 - 
+
+Group 2 -  Initial Assessment Team (IAT)**
+
+Group 3 -  Diagnostic and Therapeutic Evaluation Team (DTET)**
+
+Group 4 -  Final Review and Decision Team (FRDT)**
+
+
+===== medqa-test-685 =====
+
+===== medqa-test-969 =====
+
+===== medqa-test-909 =====

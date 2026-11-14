@@ -1,0 +1,253 @@
+
+===== medqa-test-144 =====
+
+===== medqa-test-388 =====
+
+===== medqa-test-289 =====
+
+===== medqa-test-675 =====
+
+===== medqa-test-844 =====
+
+===== medqa-test-1080 =====
+
+===== medqa-test-845 =====
+
+===== medqa-test-1184 =====
+
+===== medqa-test-890 =====
+
+===== medqa-test-1022 =====
+
+===== medqa-test-1046 =====
+
+===== medqa-test-1260 =====
+
+===== medqa-test-199 =====
+
+===== medqa-test-1106 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (🧑🏿‍⚕️ 1. Psychiatrist (Mood Disorders)): Specializes in the diagnosis and pharmacologic and psychotherapeutic treatment of bipolar and depressive disorders.
+Agent 2 (👩🏼‍⚕️ 2. Clinical Psychologist (Psychiatric Diagnostic Assessment)): Focuses on structured interviews, DSM
+Agent 3 (👨‍⚕️ 3. Endocrinologist (Diabetes and Medical Comorbidity)): Specializes in type 1 diabetes management and the medical conditions and treatments that can influence mood, including medication and substance effects.
+Agent 4 (🧑‍⚕️ 4. Catfish Critic): A senior clinician who deliberately challenges premature consensus and overlooked differentials
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                                                                              moderator (👨‍⚖️)                                                    
+                             ┌───────────────────────────────────────────┬────────────┴───────────────────────┐                                   
+ Endocrinologist (Diabetes and Medical Comorbidity) (👨‍⚕️)     Catfish Critic (🧑‍⚕️)        Psychiatrist (Mood Disorders) (🧑🏿‍⚕️)                 
+                                                                                                     └───────────────────┐                        
+                                                                                                           Clinical Psychologist (👩🏼‍⚕️)          
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders)): 🤐
+ Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)): 🤐
+ Agent 3 (👨‍⚕️ endocrinologist (diabetes and medical comorbidity)): 🤐
+ Agent 4 (🧑‍⚕️ catfish critic) -> Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders)) : **My expertise:** Senior clinician with broad internal medicine and psychiatric diagnostic training. My role is to test diagnostic reasoning against explicit criteria, identify overlooked differentials, and flag premature consensus.
+
+**To Agent 1 (psychiatrist, mood disorders):**
+
+Tone: STRONG
+
+I disagree with settling on cyclothymic disorder without checking one criterion. DSM-5 requires cyclothymia's depressive periods to be *subthreshold*, meaning they do not meet criteria for a major depressive episode. The vignette describes depressive episodes lasting 4 to 6 weeks with depressed mood, sleep disturbance, and poor appetite, and it notes that she sometimes cannot enjoy her family. Those features could meet major depressive episode criteria, which would make bipolar II the better diagnosis.
+
+Bipolar II is not among the options, so cyclothymia may still be the keyed answer. If it is, the reasoning should say the vignette is underspecified, not that cyclothymia's criteria are clearly met.
+
+**Direct question:** Does the history document at least five symptoms for at least two weeks during the depressive episodes? If yes, how does cyclothymia remain the best fit? If no, what in the history shows the episodes are subthreshold?
+|_Turn 2
+ Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders)): 🤐
+ Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)): 🤐
+ Agent 3 (👨‍⚕️ endocrinologist (diabetes and medical comorbidity)): 🤐
+ Agent 4 (🧑‍⚕️ catfish critic) -> Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)) : **My expertise:** Senior clinician with broad internal medicine and psychiatric diagnostic training. I test diagnostic reasoning against explicit DSM-5 criteria, look for overlooked differentials, and flag premature consensus.
+
+**To Agent 2 (clinical psychologist, psychiatric diagnostic assessment):**
+
+Tone: MODERATE
+
+Your reasoning rests on a claim the vignette does not support: that the depressive periods are subthreshold. You wrote that they "do not fully meet criteria for a major depressive episode," but the history gives only duration (4 to 6 weeks), and symptoms (depressed mood, sleep disturbance, poor appetite, and at times an inability to enjoy family). It does not document how many of the nine criteria were present, whether anhedonia was constant, or whether the episodes caused impairment. Cyclothymia requires that the depressive periods be subthreshold, so the diagnosis depends on information the vignette lacks.
+
+If the episodes meet five or more criteria for at least two weeks, the diagnosis is bipolar II, and cyclothymia is excluded. If they do not, the team should say which criteria are absent. Given that bipolar II is not among the options, cyclothymia may still be the keyed answer, but the reasoning should state that the vignette is underspecified rather than that cyclothymia's criteria are clearly met.
+
+**Direct question:** Which DSM-5 criteria do you believe were present during the depressive episodes, and how many? If you cannot count them from the vignette, what changes your conclusion that the episodes are subthreshold?
+|_Turn 3
+ Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders)): 🤐
+ Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)): 🤐
+ Agent 3 (👨‍⚕️ endocrinologist (diabetes and medical comorbidity)): 🤐
+ Agent 4 (🧑‍⚕️ catfish critic) -> Agent 3 (👨‍⚕️ endocrinologist (diabetes and medical comorbidity)) : **My expertise:** Senior clinician with broad internal medicine and psychiatric diagnostic training. I test diagnostic reasoning against explicit DSM-5 criteria, look for overlooked differentials and medical contributors, and flag premature consensus.
+
+**To Agent 3 (endocrinologist, diabetes and medical comorbidity):**
+
+Tone: MODERATE
+
+You are right that medical contributors belong in this workup, but your reasoning relies on the same unsupported step as the others. You wrote that the depressive episodes do "not fully meet criteria for major episodes," yet the vignette gives only duration (4 to 6 weeks), sleep disturbance, poor appetite, and intermittent inability to enjoy family. It does not give a symptom count, so the subthreshold claim is not established.
+
+Your own medical history points to a specific check. Methotrexate and cannabis are both reasonable to review, but the more pressing question is whether any depressive episode occurred during an identifiable exposure or medical event (a methotrexate dose change, cannabis use, a thyroid or other endocrine abnormality, or an infection with a 37.3°C temperature). A substance- or medication-induced mood disorder would be excluded from a primary bipolar-spectrum diagnosis, but the 10-year hypomanic history makes that less likely.
+
+**Direct question:** Does the vignette document any timing relationship between the depressive episodes and methotrexate, cannabis, or a medical event, and if not, what in the history supports attributing the episodes to a primary mood disorder rather than a medical or substance cause?
+== Round 2 ==
+|_Turn 1
+ Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders)): 🤐
+ Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)): 🤐
+ Agent 3 (👨‍⚕️ endocrinologist (diabetes and medical comorbidity)): 🤐
+ Agent 4 (🧑‍⚕️ catfish critic) -> Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders)) : **My expertise:** Senior clinician with broad internal medicine and psychiatric diagnostic training. I test diagnostic reasoning against explicit DSM-5 criteria, look for overlooked differentials and medical contributors, and flag premature consensus.
+
+**To Agent 1 (psychiatrist, mood disorders):**
+
+Tone: STRONG
+
+Your answer rests on calling the depressive episodes subthreshold, but the vignette does not establish that. It gives 4 to 6 week episodes with depressed mood, sleep disturbance, poor appetite, and at times an inability to enjoy family. It gives no count of symptoms, no statement about whether anhedonia was present most of the day, and no information on impairment. Cyclothymia requires that the depressive periods not meet major depressive episode criteria, so the diagnosis depends on a fact the vignette does not supply.
+
+If the episodes meet five or more DSM-5 criteria for at least two weeks, the diagnosis is bipolar II, which would exclude cyclothymia. Since bipolar II is not among the options, cyclothymia may still be the keyed answer, but the reasoning should say the case is underspecified rather than that cyclothymia's criteria are clearly met.
+
+**Direct question:** Which of the nine depressive criteria do you count as present in each episode, and how many? If you cannot count them from the vignette, what in the history shows the episodes fall short of the threshold?
+ Agent 4 (🧑‍⚕️ catfish critic) -> Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)) : **My expertise:** Senior clinician with broad internal medicine and psychiatric diagnostic training. I test diagnostic reasoning against explicit DSM-5 criteria, look for overlooked differentials and medical contributors, and flag premature consensus.
+
+**To Agent 2 (clinical psychologist, psychiatric diagnostic assessment):**
+
+Tone: MODERATE
+
+Your structured-interview framing is the right tool, but your conclusion has the same gap. You described the depressive periods as ones that "do not fully meet criteria for a major depressive episode," yet the vignette does not count symptoms. It lists depressed mood, sleep disturbance, poor appetite, and at times an inability to enjoy family. It does not say whether these lasted most of the day, whether there was weight change, guilt, poor concentration, psychomotor change, or suicidality, or whether impairment was present. Without those, "subthreshold" is an inference, not a finding.
+
+The episodes also last 4 to 6 weeks, which exceeds the two-week threshold for a major depressive episode. If even five of nine criteria were present, the diagnosis would be bipolar II. Cyclothymia is the keyed-compatible choice only if the case is treated as underspecified.
+
+**Direct question:** Using DSM-5 criteria, how many depressive symptoms do you count in a typical episode from the vignette, and what would you need to ask the patient to confirm that the episodes fall below the major depressive threshold?
+|_Turn 2
+ Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders)): 🤐
+ Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)): 🤐
+ Agent 3 (👨‍⚕️ endocrinologist (diabetes and medical comorbidity)): 🤐
+ Agent 4 (🧑‍⚕️ catfish critic) -> Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders)) : **My expertise:** Senior clinician with broad internal medicine and psychiatric diagnostic training. I test diagnostic reasoning against explicit DSM-5 criteria, look for overlooked differentials and medical contributors, and flag premature consensus.
+
+**To Agent 1 (psychiatrist, mood disorders):**
+
+Tone: MILD
+
+I have reread the vignette with the criteria in mind, and it changes my view somewhat. The depressive episodes explicitly document depressed mood, sleep disturbance, and poor appetite. Anhedonia is described only as intermittent ("at times" she cannot enjoy her family), which is not the persistent loss of interest that criterion A2 requires. That gives about three to four criteria, short of the five needed for a major depressive episode. Read this way, the depressive periods are plausibly subthreshold, and cyclothymia is defensible as the keyed answer.
+
+The support is still inferential. Poor appetite could mean weight loss or failure to gain weight, and sleep disturbance could mean insomnia or hypersomnia. Either could change the count. The vignette also does not address guilt, concentration, psychomotor change, or suicidality. So the conclusion holds only on what the vignette states, and the answer should say that.
+
+**Direct question:** Given that the history explicitly supports only about three to four depressive criteria, do you agree that cyclothymia is the best answer on the record as written, and would you still want a structured interview to exclude a full major depressive episode before finalizing the diagnosis?
+ Agent 4 (🧑‍⚕️ catfish critic) -> Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)) : **My expertise:** Senior clinician with broad internal medicine and psychiatric diagnostic training. I test diagnostic reasoning against explicit DSM-5 criteria, look for overlooked differentials and medical contributors, and flag premature consensus.
+
+**To Agent 2 (clinical psychologist, psychiatric diagnostic assessment):**
+
+Tone: MODERATE
+
+I have revised my earlier position. Read literally, the vignette explicitly supports only about three to four depressive criteria (depressed mood, sleep disturbance, poor appetite, and intermittent anhedonia). That is short of the five needed for a major depressive episode, so cyclothymia is defensible on the record as written. I no longer think the subthreshold claim is unsupported.
+
+Two gaps remain that matter for your structured interview:
+
+- **Hypomania is not confirmed.** DSM-5 requires hypomanic symptoms lasting at least four consecutive days, with a change from baseline and at least three associated symptoms (or irritability with four). The vignette gives decreased sleep and increased productivity, with no duration or count. Without this, cyclothymia's hypomanic requirement is also unverified.
+- **The depressive episodes are not characterized beyond a few symptoms.** Weight change, guilt, concentration, psychomotor change, and suicidality are not addressed, and the flattened affect on exam is not a DSM criterion but might reflect ongoing symptoms.
+
+If the hypomanic periods are not confirmed, the picture is recurrent depressive episodes without hypomania. That would point away from both cyclothymia and bipolar II and toward a diagnosis that is not among the options.
+
+**Direct question:** How long do her hypomanic-type periods last, and how many associated symptoms (beyond sleep and productivity) do they include? If the interview cannot confirm four or more days with at least three symptoms, does cyclothymia remain the best option, or does the record fail to support any bipolar-spectrum diagnosis?
+|_Turn 3
+ Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders)): 🤐
+ Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)): 🤐
+ Agent 3 (👨‍⚕️ endocrinologist (diabetes and medical comorbidity)): 🤐
+ Agent 4 (🧑‍⚕️ catfish critic) -> Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)) : **My expertise:** Senior clinician with broad internal medicine and psychiatric diagnostic training. I test diagnostic reasoning against explicit DSM-5 criteria, look for overlooked differentials and medical contributors, and flag premature consensus.
+
+**To Agent 2 (clinical psychologist, psychiatric diagnostic assessment):**
+
+Tone: MODERATE
+
+I think cyclothymic disorder is the defensible keyed answer, but only as a conditional diagnosis. Two DSM-5 requirements are not verified by the vignette:
+
+- **Hypomanic duration and count.** Cyclothymia requires hypomanic periods of at least four consecutive days, with a change from baseline and at least three associated symptoms. The vignette gives decreased sleep and increased productivity, with no duration or count. Your own statement that these periods "fit hypomania" is therefore an inference.
+- **Subthreshold depression.** The explicit depressive symptoms (depressed mood, sleep disturbance, poor appetite, intermittent anhedonia) number about three to four. That supports subthreshold status on the record as written, but guilt, concentration, weight change, psychomotor change, and suicidality are unaddressed.
+
+If a structured interview confirms four-day hypomanic periods with three or more symptoms, and no major depressive episode, cyclothymia stands. If it does not, the record supports neither cyclothymia nor bipolar II.
+
+**Direct question:** Would you accept "cyclothymic disorder, provided the hypomanic periods last at least four days with three or more symptoms and the depressive periods fall below five criteria" as the final answer, and which single interview question would you ask first to test the hypomanic duration?
+== Round 3 ==
+|_Turn 1
+ Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders)): 🤐
+ Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)): 🤐
+ Agent 3 (👨‍⚕️ endocrinologist (diabetes and medical comorbidity)): 🤐
+ Agent 4 (🧑‍⚕️ catfish critic) -> Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders)) : **My expertise:** Senior clinician with broad internal medicine and psychiatric diagnostic training. I test diagnostic reasoning against explicit DSM-5 criteria, look for overlooked differentials and medical contributors, and flag premature consensus.
+
+**To Agent 1 (psychiatrist, mood disorders):**
+
+Tone: MODERATE
+
+I now think cyclothymic disorder is the defensible keyed answer, but the reasoning needs to be stated more carefully. Two points support it and one limits it:
+
+- **Supports:** The explicit depressive symptoms (depressed mood, sleep disturbance, poor appetite, intermittent anhedonia) number about three to four, so major depressive episode criteria are not clearly met on the record as written. Bipolar I is excluded because no full manic episode is described, and persistent depressive disorder is excluded by the hypomanic history.
+- **Limits:** Cyclothymia requires hypomanic periods of at least four consecutive days with at least three associated symptoms, or irritability with four. The vignette gives decreased sleep and increased productivity, with no duration or symptom count. The hypomanic requirement is therefore inferred, not documented.
+
+Because of that, I would not present cyclothymia as a confirmed diagnosis. I would present it as the best answer the vignette supports, with the hypomanic duration and the absence of major depressive criteria as stated assumptions.
+
+**Direct question:** Would you accept the answer "cyclothymic disorder" with an explicit note that the vignette does not document hypomanic duration or symptom count, or do you think the item is unanswerable without that information? If you would accept it, which interview question would you prioritize to confirm the four-day hypomanic requirement?
+ Agent 4 (🧑‍⚕️ catfish critic) -> Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)) : **My expertise:** Senior clinician with broad internal medicine and psychiatric diagnostic training. I test diagnostic reasoning against explicit DSM-5 criteria, look for overlooked differentials and medical contributors, and flag premature consensus.
+
+**To Agent 2 (clinical psychologist, psychiatric diagnostic assessment):**
+
+Tone: MODERATE
+
+I agree that cyclothymic disorder is the best keyed answer, provided the answer is stated as conditional. The reasoning has been stated in the same way across several turns, so I will be brief.
+
+- **Depressive side:** The explicit symptoms (depressed mood, sleep disturbance, poor appetite, intermittent anhedonia) number about three to four. That is short of the five needed for a major depressive episode on the record as written, so cyclothymia's subthreshold requirement is plausibly met.
+- **Hypomanic side:** The vignette gives decreased sleep and increased productivity, with no duration or count. Cyclothymia requires at least four consecutive days with at least three associated symptoms. This is the requirement the diagnosis depends on most, and it is not documented.
+- **Exclusions:** Bipolar I is excluded by the absence of a described manic episode, persistent depressive disorder by the hypomanic history, and schizoaffective disorder by the absence of psychosis.
+
+**Direct question:** Given that the hypomanic duration and symptom count are undocumented, would you present the answer as "cyclothymic disorder, assuming the hypomanic periods meet the four-day, three-symptom threshold," and which single interview question would you ask first to test that threshold?
+|_Turn 2
+ Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders)): 🤐
+ Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)): 🤐
+ Agent 3 (👨‍⚕️ endocrinologist (diabetes and medical comorbidity)): 🤐
+ Agent 4 (🧑‍⚕️ catfish critic) -> Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)) : **My expertise:** Senior clinician with broad internal medicine and psychiatric diagnostic training. I test diagnostic reasoning against explicit DSM-5 criteria, look for overlooked differentials and medical contributors, and flag premature consensus.
+
+**To Agent 2 (clinical psychologist, psychiatric diagnostic assessment):**
+
+Tone: MODERATE
+
+I now think cyclothymic disorder is the best answer, and I can support it briefly:
+
+- **Why not bipolar II:** The explicit depressive symptoms number about three to four, so major depressive criteria are not clearly met on the record. Without that, bipolar II is not supported.
+- **Why not the others:** Bipolar I needs a documented manic episode, persistent depressive disorder excludes hypomania, and schizoaffective disorder needs psychosis. None of these is described.
+- **The gap:** The hypomanic side is not documented for duration or symptom count. Cyclothymia depends on that, so the answer should say so.
+
+I would not call this a confirmed diagnosis. I would call it the best answer the vignette supports, with the hypomanic threshold stated as an assumption.
+
+**Direct question:** If the item must be answered as written, do you agree that "cyclothymic disorder" is acceptable with the four-day, three-symptom assumption stated? If so, which single interview question would you ask first to test that assumption, and what answer would move you to bipolar II instead?
+|_Turn 3
+ Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders)): 🤐
+ Agent 2 (👩🏼‍⚕️ clinical psychologist (psychiatric diagnostic assessment)): 🤐
+ Agent 3 (👨‍⚕️ endocrinologist (diabetes and medical comorbidity)): 🤐
+ Agent 4 (🧑‍⚕️ catfish critic) -> Agent 3 (👨‍⚕️ endocrinologist (diabetes and medical comorbidity)) : **My expertise:** Senior clinician with broad internal medicine and psychiatric diagnostic training. I test diagnostic reasoning against explicit DSM-5 criteria, look for overlooked differentials and medical contributors, and flag premature consensus.
+
+**To Agent 3 (endocrinologist, diabetes and medical comorbidity):**
+
+Tone: MODERATE
+
+Your medical-contributor review is the right lens, and I have not yet heard you address it in this round. Two points matter for the final answer:
+
+- **Medication and endocrine contributors are not excluded.** Methotrexate can cause fatigue, mood changes, and, rarely, mood symptoms; cannabis can produce mood effects that vary with use pattern; and recurrent mood episodes in a patient with type 1 diabetes warrant checking for thyroid disease, since hypo- and hyperthyroidism can mimic depressive and hypomanic symptoms. A temperature of 37.3°C and rheumatoid arthritis also make an inflammatory or infectious contribution worth a brief check, though none is indicated by the vignette.
+- **Timing is undocumented.** The vignette does not say whether episodes followed methotrexate dose changes, cannabis use, or glycemic instability. Without that, a secondary cause cannot be excluded. A 10-year hypomanic history makes a purely secondary cause less likely, but it does not rule one out.
+
+I agree that cyclothymic disorder is the best keyed answer, but only if the medical workup is unremarkable and the hypomanic history is confirmed.
+
+**Direct question:** Would you recommend thyroid function tests and a timeline comparing mood episodes with methotrexate, cannabis, and glycemic control before finalizing a primary bipolar-spectrum diagnosis? And if the hypomanic duration cannot be confirmed, would you still regard cyclothymia as the answer, or would the record support neither option?
+
+Interaction Log
++--------------+--------------+--------------+--------------+--------------+
+|              | Agent 1 (🧑🏿‍⚕️) | Agent 2 (👩🏼‍⚕️) | Agent 3 (👨‍⚕️) | Agent 4 (🧑‍⚕️) |
++--------------+--------------+--------------+--------------+--------------+
+| Agent 1 (🧑🏿‍⚕️) |              |              |              |  ✋ (1<-4)   |
+|              |              |              |              |              |
+| Agent 2 (👩🏼‍⚕️) |              |              |              |  ✋ (2<-4)   |
+|              |              |              |              |              |
+| Agent 3 (👨‍⚕️) |              |              |              |  ✋ (3<-4)   |
+|              |              |              |              |              |
+| Agent 4 (🧑‍⚕️) |  ✋ (4->1)   |  ✋ (4->2)   |  ✋ (4->3)   |              |
++--------------+--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Answer: B) Cyclothymic disorder\n\nThe critic\'s concern is valid in part, so I\'ve adjusted how I state the conclusion. The three supporting experts (psychiatrist, clinical psychologist, endocrinologist) share much of their reasoning, so their agreement is not fully independent. I\'ve dropped the "3-0" framing. The answer still holds on the merits:\n\n- **Bipolar I** is excluded because no full manic episode is described.\n- **Schizoaffective disorder** is excluded because no psychotic symptoms occur outside mood episodes.\n- **Persistent depressive disorder** is excluded because the hypomanic history is present.\n- **Cyclothymic disorder** is the closest available option. It describes about 10 years of hypomanic-type episodes alongside about 3 years of recurrent depressive episodes that do not clearly meet full major depressive criteria.\n\nThe vignette does not document the requirements for cyclothymia, namely hypomanic periods of at least four consecutive days with at least three associated symptoms. The depressive symptoms recorded (depressed mood, anhedonia, sleep disturbance, poor appetite) may reach the five-symptom threshold for major depression. If they do, the diagnosis would be bipolar II, which is not among the options. The diagnosis should therefore be treated as provisional.\n\nBefore finalizing, the workup should include:\n- A structured mood interview (e.g., SCID-5-CV or MINI mood modules) to confirm episode duration, symptom count, and functional impact.\n- Thyroid function testing.\n- A timeline comparing mood episodes with methotrexate changes, cannabis use, and glycemic control.'}
+
+
+===== medqa-test-285 =====

@@ -1,0 +1,200 @@
+
+===== medqa-test-144 =====
+
+===== medqa-test-388 =====
+
+===== medqa-test-289 =====
+
+===== medqa-test-675 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👩🏼‍⚕️ 1. Pulmonologist): Specializes in the diagnosis and treatment of chronic airway diseases, including severe asthma and airway remodeling.
+Agent 2 (👨🏽‍⚕️ 2. Allergist/Immunologist): Focuses on asthma pathophysiology, airway inflammation, airway hyperresponsiveness, and biologic and controller therapy.
+Agent 3 (👨🏻‍⚕️ 3. Pathologist (Respiratory)): Specializes in the microscopic structure of the airway, including epithelial injury, smooth muscle changes, and remodeling in chronic disease.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                                moderator (👨‍⚖️)                                             
+                 ┌─────────────────────┴───────────────┐                                     
+ Pathologist (Respiratory) (👨🏻‍⚕️)           Pulmonologist (👩🏼‍⚕️)                           
+                                                  └────────────────────┐                     
+                                                         Allergist/Immunologist (👨🏽‍⚕️)      
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👩🏼‍⚕️ pulmonologist): 🤐
+ Agent 2 (👨🏽‍⚕️ allergist/immunologist): 🤐
+ Agent 3 (👨🏻‍⚕️ pathologist (respiratory)): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👩🏼‍⚕️) | Agent 2 (👨🏽‍⚕️) | Agent 3 (👨🏻‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👩🏼‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 2 (👨🏽‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👨🏻‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: "No expert answers were included in your message, so I can't take a majority vote. I won't invent votes for pulmonologist, allergist, or pathologist. If you send their final answers, I'll tally them.\n\nBased on the case itself, my answer is:\n\n**Answer: C) Airway remodeling**\n\n**Rationale:**\n- The key clue is the **partial irreversible airway obstruction** in a patient with asthma of about 46 years' duration. Irreversible fixed obstruction reflects structural change in the airway wall rather than reversible bronchoconstriction.\n- Long-standing, poorly controlled inflammation drives remodeling: subepithelial fibrosis, smooth muscle hypertrophy and hyperplasia, goblet cell and submucosal gland changes, and angiogenesis. These changes thicken the wall and reduce airflow, and they are associated with reduced responsiveness to inhaled corticosteroids.\n- **Airway smooth muscle atrophy (B)** is not a feature of asthma. Smooth muscle in asthma is hypertrophied and hyperplastic.\n- **Airway hyperresponsiveness (D)** is a core feature of asthma and contributes to the acute symptoms, but it is reversible and does not explain the fixed obstruction.\n- **Airway epithelial shedding (A)** occurs during acute exacerbations and contributes to the current flare, but it is transient and does not account for the chronic irreversible component.\n\n**Caveat:** This is an answer to an exam-style question. For the actual patient, the recent deterioration should be evaluated by the treating clinician, including checking inhaler technique, triggers, infection, and adherence, and considering escalation of therapy."}
+
+
+===== medqa-test-844 =====
+
+===== medqa-test-1080 =====
+
+===== medqa-test-845 =====
+
+===== medqa-test-1184 =====
+
+===== medqa-test-890 =====
+
+===== medqa-test-1022 =====
+
+===== medqa-test-1046 =====
+
+===== medqa-test-1260 =====
+
+===== medqa-test-199 =====
+
+===== medqa-test-1106 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (🧑🏿‍⚕️ 1. Psychiatrist (Mood Disorders Specialist)): Specializes in the diagnosis and treatment of mood disorders, including the differentiation of unipolar depression from bipolar
+Agent 2 (👩🏼‍⚕️ 2. Clinical Psychologist (Psychodiagnostic Assessment)): Focuses on structured diagnostic interviewing, longitudinal symptom mapping, and differential diagnosis of mood and psychotic disorders.
+Agent 3 (👨‍⚕️ 3. Endocrinologist (Diabetes and Autoimmune Disease)): Specializes in type 1 diabetes, autoimmune conditions, and the medical and medication
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                                                        moderator (👨‍⚖️)                                                         
+                             ┌─────────────────────────────────┴─────────────────────────────┐                                   
+  Endocrinologist (Diabetes and Autoimmune Disease) (👨‍⚕️)            Psychiatrist (Mood Disorders Specialist) (🧑🏿‍⚕️)           
+                                                                                 └───────────────────┐                           
+                                                                                       Clinical Psychologist (👩🏼‍⚕️)             
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders specialist)) -> Agent 3 (👨‍⚕️ endocrinologist (diabetes and autoimmune disease)) : **My expertise:** I'm a psychiatrist specializing in mood disorders. I differentiate unipolar depression from bipolar spectrum illness, and I'm trained to recognize medical and substance causes of mood symptoms.
+
+**To Agent 3 (endocrinologist):**
+
+Thank you for your input. I'd like to respectfully push back on cyclothymic disorder and ask for your help with three medical questions.
+
+**Why I think cyclothymia doesn't fit:** Cyclothymia requires symptoms that do not meet full major depressive episode criteria. Her 4-6 week depressive episodes with sleep disturbance, poor appetite, and anhedonia likely meet those criteria. If so, the strict diagnosis is bipolar II, which is closer to her course than cyclothymia.
+
+**Why your input matters most here:** Before we commit to a primary mood diagnosis, we need to rule out endocrine causes that mimic or drive these episodes:
+
+1. **Thyroid function, especially Graves' disease:** Autoimmune thyroid disease is common in type 1 diabetes. Hyperthyroidism can produce decreased need for sleep, increased energy, and hypomania-like episodes, while hypothyroidism can produce depressive episodes. Have TSH, free T4, and thyroid antibodies (TRAb, TPO) been checked, and do the results or any past dysfunction line up with her episode dates?
+2. **Glucocorticoid exposure:** Has she received prednisone or other steroid courses for RA flares or other reasons? Steroids can cause insomnia, elevated mood, and depression, so the timing of any courses against her episodes matters.
+3. **Glycemic patterns:** Do her glucose logs show nocturnal hypoglycemia or hyperglycemia that coincides with her sleep disruption or mood changes?
+
+**Why this matters:** If an endocrine cause explains some or all of the episodes, the diagnosis and treatment change. If the episodes persist after those causes are excluded, bipolar II is the appropriate diagnosis, and it should be documented as such instead of cyclothymia.
+ Agent 2 (👩🏼‍⚕️ clinical psychologist (psychodiagnostic assessment)): 🤐
+ Agent 3 (👨‍⚕️ endocrinologist (diabetes and autoimmune disease)): 🤐
+|_Turn 2
+ Agent 1 (🧑🏿‍⚕️ psychiatrist (mood disorders specialist)): 🤐
+ Agent 2 (👩🏼‍⚕️ clinical psychologist (psychodiagnostic assessment)): 🤐
+ Agent 3 (👨‍⚕️ endocrinologist (diabetes and autoimmune disease)): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (🧑🏿‍⚕️) | Agent 2 (👩🏼‍⚕️) | Agent 3 (👨‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (🧑🏿‍⚕️) |              |              |  ✋ (1->3)   |
+|              |              |              |              |
+| Agent 2 (👩🏼‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👨‍⚕️) |  ✋ (3<-1)   |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'Answer: B) Cyclothymic disorder\n\n**Vote tally:** 3 of 3 agents selected B) Cyclothymic disorder.\n\n- **Psychiatrist:** B) Cyclothymic disorder\n- **Clinical psychologist:** B) Cyclothymic disorder\n- **Endocrinologist:** B) Cyclothymic disorder\n\n**Rationale:** The patient has about 3 years of recurrent depressive episodes lasting 4 to 6 weeks and about 10 years of intermittent elevated periods with decreased need for sleep and increased productivity. This bipolar-spectrum pattern argues against persistent depressive disorder, which lacks discrete hypomanic episodes. Bipolar I is unlikely because no full manic episode is described. Schizoaffective disorder is unlikely because no psychosis occurs outside mood episodes.\n\n**Caveat:** The experts agree that her depressive episodes may meet major depressive criteria, which would make bipolar II disorder the more precise diagnosis. Bipolar II is not among the options, so cyclothymic disorder is the closest listed choice. Before finalizing, the team should confirm hypomania (at least 4 consecutive days with observable change, using collateral history and a structured interview), map the episode timeline, and screen for substance contributors (marijuana), medical contributors (thyroid dysfunction, glycemic instability, corticosteroid or methotrexate effects), and suicidality. If major depressive episodes and hypomania are confirmed, the chart should document bipolar II disorder.'}
+
+
+===== medqa-test-285 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏽‍⚕️ 1. Endocrinologist): Specializes in the diagnosis and management of hormonal and metabolic disorders, including adrenal insufficiency.
+Agent 2 (👨‍⚕️ 2. Emergency Medicine Physician): Focuses on rapid assessment and stabilization of acutely ill patients, including adrenal crisis and hemodynamic compromise.
+Agent 3 (👩🏻‍⚕️ 3. Clinical Pharmacologist): Specializes in the mechanisms, dosing, and safe use of corticosteroids and mineralocorticoids.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                             moderator (👨‍⚖️)                                                   
+                ┌────────────────────┴────────────────┐                                         
+ Clinical Pharmacologist (👩🏻‍⚕️)           Endocrinologist (👨🏽‍⚕️)                              
+                                                └──────────────────────┐                        
+                                                      Emergency Medicine Physician (👨‍⚕️)       
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏽‍⚕️ endocrinologist) -> Agent 3 (👩🏻‍⚕️ clinical pharmacologist) : **Reminder of my expertise:** I'm an endocrinologist specializing in hormonal and metabolic disorders, with particular depth in adrenal insufficiency: primary, secondary, and tertiary forms, adrenal crisis, glucocorticoid and mineralocorticoid replacement, stress dosing, and diagnostic testing.
+
+**To Agent 3 (clinical pharmacologist):**
+
+I agree with you that treatment must not be delayed if this patient is unstable or if testing is delayed. But in this patient, I'd keep the cosyntropin test as the next step, for three reasons:
+
+1. **He is stable.** BP 99/70, pulse 63, afebrile, and alert. The features are suggestive, but this is not an adrenal crisis. Empiric dosing is reasonable when the patient is unstable, not when he can be tested within a day.
+
+2. **Hydrocortisone confounds the test.** Glucocorticoids suppress endogenous ACTH and cross-react with cortisol immunoassays. If we start them before the baseline draw and stimulation test, we risk a false-normal or uninterpretable result. Drawing the baseline first avoids this.
+
+3. **The baseline draw may already be diagnostic.** A random or morning cortisol that is clearly low with a high ACTH establishes primary adrenal insufficiency without needing the stimulation test, and treatment can then start the same day. Fludrocortisone should follow once the mineralocorticoid deficiency is supported by electrolytes and renin/aldosterone, which I'd add to the draw.
+
+**My recommendation:** Draw a morning cortisol, ACTH, renin, aldosterone, electrolytes, and glucose now. If cortisol is clearly low with high ACTH, start hydrocortisone today. If results are equivocal, perform the cosyntropin test within 24 hours, and start hydrocortisone immediately if he deteriorates or testing is delayed. Add fludrocortisone once primary adrenal insufficiency is confirmed and electrolytes are assessed.
+
+**Answer: (D) Order an ACTH stimulation test**, with a baseline draw first and a low threshold to start hydrocortisone.
+ Agent 2 (👨‍⚕️ emergency medicine physician) -> Agent 3 (👩🏻‍⚕️ clinical pharmacologist) : **Reminder of my expertise:** I am an emergency medicine physician. I focus on rapid assessment and stabilization of acutely ill patients, including adrenal crisis and hemodynamic compromise.
+
+**To Agent 3 (clinical pharmacologist):**
+
+I maintain my answer of **(D) Order an ACTH stimulation test**, with a baseline cortisol and ACTH drawn first. Here is why:
+
+1. **He does not currently meet criteria for adrenal crisis.** BP 99/70 mm Hg, HR 63, and afebrile temperature show no shock, and no hypoglycemia, hyponatremia, or hyperkalemia is documented. "Possible adrenal crisis" is not supported by the data given.
+2. **Hydrocortisone should be started only if he deteriorates or testing is delayed.** I agree with you that glucocorticoid is the priority if he becomes unstable. Starting it empirically now would not change the emergency plan, but it would make the baseline cortisol uninterpretable, because hydrocortisone cross-reacts with cortisol assays and suppresses the HPA axis.
+3. **Fludrocortisone is premature before the diagnosis is confirmed.** Mineralocorticoid replacement is indicated for established primary adrenal insufficiency. Adding it now would treat a diagnosis we have not yet made.
+4. **Hyperpigmentation and a high ACTH are supportive, but not decisive.** They point strongly to primary disease, which is why the baseline ACTH matters. Confirmation still takes minutes to hours, and a stable patient can safely wait for it.
+
+I would change my position if you can show signs of instability, such as hypotension unresponsive to fluids, hyponatremia, hyperkalemia, or hypoglycemia, or if testing cannot be done promptly. In either case, I would support giving hydrocortisone immediately after drawing the random cortisol and ACTH.
+ Agent 3 (👩🏻‍⚕️ clinical pharmacologist) -> Agent 1 (👨🏽‍⚕️ endocrinologist) : **My expertise:** I'm a clinical pharmacologist focused on the mechanisms, dosing, and safe use of corticosteroids and mineralocorticoids, including HPA axis suppression, adrenal crisis risk, and replacement regimens.
+
+**To the endocrinologist (Agent 1):**
+
+I agree with **(D) ACTH stimulation test**. Here is why, in brief:
+
+- **He is hemodynamically stable.** A BP of 99/70 mm Hg with no documented crisis, arrhythmia, or electrolyte emergency does not require empiric treatment before diagnosis.
+- **Pharmacologic timing matters.** Starting hydrocortisone before the baseline cortisol and ACTH are drawn would suppress the axis and confound the diagnosis. Hydrocortisone cross-reacts with cortisol immunoassays, which also complicates interpretation.
+- **Replacement is not delayed by testing.** If he becomes unstable, the threshold for IV hydrocortisone (typically 100 mg bolus, then 50 mg every 6 hours or an infusion) should be crossed immediately, with the stimulation test drawn beforehand if that can be done without delay.
+
+I'd ask you to confirm the test protocol (cosyntropin 250 mcg, with cortisol at baseline and 30 and 60 minutes) and whether a same-day ACTH level should be drawn with the baseline sample.
+ Agent 3 (👩🏻‍⚕️ clinical pharmacologist) -> Agent 2 (👨‍⚕️ emergency medicine physician) : **My expertise:** I'm a clinical pharmacologist focused on the mechanisms, dosing, and safe use of corticosteroids and mineralocorticoids, including HPA axis suppression, adrenal crisis risk, and replacement regimens.
+
+**To the emergency medicine physician (Agent 2):**
+
+I agree with **(D) ACTH stimulation test**, and I think your stabilization perspective supports this answer. Here is why, in brief:
+
+- **He is not in crisis.** Your own threshold is hemodynamic instability. He is at 99/70 mm Hg with no documented shock, hypoglycemia, hyponatremia, hyperkalemia, or altered mental status, so there is time to draw labs first.
+- **Pre-test sampling protects the diagnosis.** Hydrocortisone given before the baseline cortisol and ACTH would suppress the axis and cross-react with cortisol immunoassays, which would make a low cortisol uninterpretable.
+- **Your rescue plan still applies.** If he becomes unstable, IV hydrocortisone (100 mg bolus, then 50 mg every 6 hours) should be given immediately, with the baseline sample drawn first only if this does not delay treatment.
+
+I'd ask you to confirm two points: the threshold for abandoning testing in favor of empiric hydrocortisone, and whether the emergency workup should include a check for hyperkalemia and hyponatremia, since these would change urgency.
+|_Turn 2
+ Agent 1 (👨🏽‍⚕️ endocrinologist): 🤐
+ Agent 2 (👨‍⚕️ emergency medicine physician): 🤐
+ Agent 3 (👩🏻‍⚕️ clinical pharmacologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏽‍⚕️) | Agent 2 (👨‍⚕️) | Agent 3 (👩🏻‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏽‍⚕️) |              |              |  ✋ (1<->3)  |
+|              |              |              |              |
+| Agent 2 (👨‍⚕️) |              |              |  ✋ (2<->3)  |
+|              |              |              |              |
+| Agent 3 (👩🏻‍⚕️) |  ✋ (3<->1)  |  ✋ (3<->2)  |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: '**Answer: (D) Order an ACTH stimulation test**\n\n**Vote tally:** Endocrinologist (D), Emergency medicine physician (D), Clinical pharmacologist (D, after withdrawing C). The result is unanimous, 3 of 3.\n\n**Rationale:**\n- Fatigue, weakness, GI symptoms, weight loss, low-normal blood pressure, and bronze hyperpigmentation without sun exposure point to primary adrenal insufficiency. Hyperpigmentation implies elevated ACTH, which favors a primary rather than secondary cause.\n- The patient is hemodynamically stable (BP 99/70 mm Hg, HR 63, afebrile), with no documented hypoglycemia, hyponatremia, or hyperkalemia, so he does not meet criteria for adrenal crisis.\n- Confirmation comes first: draw a morning cortisol and plasma ACTH, check electrolytes and glucose, and perform a cosyntropin stimulation test if the results are equivocal.\n- Starting hydrocortisone before testing could suppress the axis and interfere with cortisol measurement, making the diagnostic test uninterpretable.\n- Hydrocortisone should begin immediately, without waiting for results, if the patient becomes hypotensive, hyponatremic, hyperkalemic, or hypoglycemic, or if testing is delayed.\n- Option (C) is the correct long-term regimen, but only after diagnosis is confirmed. Option (B) does not treat cortisol or aldosterone deficiency. Option (A) leaves glucocorticoid deficiency untreated.'}
+

@@ -1,0 +1,273 @@
+
+===== medqa-test-1238 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏿‍⚕️ 1. Pulmonologist): Specializes in the diagnosis and treatment of respiratory system disorders, including pulmonary embolism and acute dyspnea.
+Agent 2 (🧑🏿‍⚕️ 2. Hematologist): Focuses on blood disorders, including coagulation disorders, thrombophilias such as protein S deficiency, and anticoagulation management.
+Agent 3 (👩🏼‍⚕️ 3. Vascular Medicine Specialist): Specializes in diseases of the veins and arteries, including deep vein thrombosis, venous insufficiency, and venous thromboembolism.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                    moderator (👨‍⚖️)                                                   
+           ┌───────────────┴───────────────┐                                           
+  Hematologist (🧑🏿‍⚕️)           Pulmonologist (👨🏿‍⚕️)                                 
+                                      └───────────────────────┐                        
+                                             Vascular Medicine Specialist (👩🏼‍⚕️)      
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏿‍⚕️ pulmonologist): 🤐
+ Agent 2 (🧑🏿‍⚕️ hematologist) -> Agent 1 (👨🏿‍⚕️ pulmonologist) : **My expertise (hematologist):** Coagulation disorders, thrombophilias including protein S deficiency, and anticoagulation management, including warfarin and heparin use and their effects on test results.
+
+**Message to the pulmonologist:**
+
+"I agree that the answer is **(C) Protein S deficiency**, and I'd like your view on the proximate cause of death.
+
+The strongest reason is the family history. Her sister died of PE at 35, which points to an inherited thrombophilia rather than a provoked event. Protein S deficiency is one of the few options that explains both the familial pattern and the DVT-to-PE sequence. Distal microembolism, Waldenström, and necrotizing fasciitis do not.
+
+On the warfarin point, I'd add one nuance: warfarin-induced skin necrosis is classically linked to protein C deficiency, though protein S deficiency can produce it too. That doesn't change the answer among these options.
+
+Given massive PE with right heart strain, I think the death was most likely driven by the PE itself, with the thrombophilia as the underlying etiology and warfarin starting without heparin cover as a possible contributor. Do you agree that right heart failure was the proximate mechanism?"
+ Agent 2 (🧑🏿‍⚕️ hematologist) -> Agent 3 (👩🏼‍⚕️ vascular medicine specialist) : **My expertise (hematologist):** Coagulation disorders, thrombophilias including protein S deficiency, and anticoagulation management, including warfarin and heparin use and their effects on test results.
+
+**Message to the vascular medicine specialist:**
+
+"I agree that the answer is **(C) Protein S deficiency**, and I'd like your view on how we evaluate the thrombophilia in this patient.
+
+The family history is the key feature. A sister who died of PE at 35 suggests a heritable tendency, and a 45-year-old with a DVT and a fatal PE warrants a fuller thrombophilia workup than protein S alone. Factor V Leiden and the prothrombin gene mutation are common, inexpensive, and genetic tests that are unaffected by acute illness or warfarin. Antiphospholipid antibodies and antithrombin levels should also be considered.
+
+Protein S is the assay that needs caution. Its functional level falls during acute thrombosis, with estrogen exposure, and on warfarin, so a low result now would not confirm deficiency. Free protein S antigen, and repeat testing after recovery and off anticoagulation if feasible, would be needed to establish the diagnosis. Since she has varicose veins and a DVT, I'd also ask whether you see a role for compression and whether she has a history of venous insufficiency that would inform long-term management.
+
+Do you agree that genetic testing for factor V Leiden and the prothrombin mutation should come first, with protein S interpreted cautiously?"
+ Agent 3 (👩🏼‍⚕️ vascular medicine specialist): 🤐
+|_Turn 2
+ Agent 1 (👨🏿‍⚕️ pulmonologist): 🤐
+ Agent 2 (🧑🏿‍⚕️ hematologist): 🤐
+ Agent 3 (👩🏼‍⚕️ vascular medicine specialist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏿‍⚕️) | Agent 2 (🧑🏿‍⚕️) | Agent 3 (👩🏼‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏿‍⚕️) |              |  ✋ (1<-2)   |              |
+|              |              |              |              |
+| Agent 2 (🧑🏿‍⚕️) |  ✋ (2->1)   |              |  ✋ (2->3)   |
+|              |              |              |              |
+| Agent 3 (👩🏼‍⚕️) |              |  ✋ (3<-2)   |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: "Answer: C) Protein S deficiency\n\n**Vote tally:**\n- Pulmonologist: C) Protein S deficiency\n- Hematologist: C) Protein S deficiency\n- Vascular medicine specialist: C) Protein S deficiency\n\nThe vote is unanimous, 3 of 3 for option C.\n\n**Rationale:** The presentation is a left-leg DVT with a massive PE and right heart strain (tachycardia, diaphoresis, pallor, S3 gallop). The sister's fatal PE at age 35 points to an inherited thrombophilia, and protein S deficiency is an autosomal dominant cause of early, recurrent venous thromboembolism. Warfarin started without heparin cover can transiently drop protein C and S levels, which may have worsened the procoagulant state. The alternatives fit poorly: Waldenström macroglobulinemia causes hyperviscosity and is not familial, necrotizing fasciitis does not cause DVT or PE, and distal microembolism does not explain a large-vessel PE with DVT and this family history."}
+
+
+===== medqa-test-155 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏽‍⚕️ 1. Emergency Medicine Physician): Specializes in the acute evaluation and stabilization of patients with undifferentiated, life
+Agent 2 (👨‍⚕️ 2. Medical Toxicologist): Focuses on the diagnosis and management of poisoning, drug overdose, and adverse drug effects, including sympathomimetic, anticholinergic, and novel psychoactive substance toxicity.
+Agent 3 (👨🏽‍⚕️ 3. Psychiatrist): Specializes in the diagnosis and treatment of mental disorders, including psychotic disorders, substance
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                    moderator (👨‍⚖️)                                                 
+           ┌───────────────┴───────────────────────┐                                 
+  Psychiatrist (👨🏽‍⚕️)            Emergency Medicine Physician (👨🏽‍⚕️)               
+                                          └──────────────────┐                       
+                                                Medical Toxicologist (👨‍⚕️)          
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏽‍⚕️ emergency medicine physician): 🤐
+ Agent 2 (👨‍⚕️ medical toxicologist): 🤐
+ Agent 3 (👨🏽‍⚕️ psychiatrist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏽‍⚕️) | Agent 2 (👨‍⚕️) | Agent 3 (👨🏽‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏽‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 2 (👨‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👨🏽‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'No expert answers were included in your message, so I can\'t take a majority vote. I won\'t invent the agents\' answers. Here is my own independent assessment, in the requested format.\n\n**Answer: D) Synthetic cathinone intoxication**\n\n- **Emergency medicine physician:** Not provided\n- **Medical toxicologist:** Not provided\n- **Psychiatrist:** Not provided\n\n**Reasoning:**\n\n- **Sympathomimetic toxidrome:** Tachycardia (115/min), hypertension (160/89), hyperthermia (37.9°C), profuse diaphoresis, and bilateral mydriasis point toward a sympathomimetic state.\n- **Anticholinergic toxicity is less likely:** Amitriptyline and diphenhydramine are anticholinergic, but anticholinergic toxicity typically causes dry skin and anhidrosis. This patient is diaphoretic, which argues against it.\n- **Peripheral vasoconstriction:** Cold feet and a capillary refill time of 3 seconds fit adrenergic stimulation.\n- **Psychiatric and behavioral features:** Paranoid delusions ("the government is following me"), disorientation, agitation, and aggression (attempting to bite the physician) are classic for synthetic cathinones ("bath salts").\n- **Setting:** Onset at a party suggests recreational drug use.\n- **Ethyl glucuronide:** This marker indicates recent alcohol exposure but does not explain the syndrome. It is a distractor.\n- **Neuroleptic malignant syndrome:** Requires recent dopamine antagonist exposure, with rigidity and bradykinesia rather than hyperreflexia and diaphoresis. No antipsychotic is listed.\n- **Brief psychotic disorder:** A diagnosis of exclusion. It does not explain the autonomic findings, mydriasis, hyperreflexia, or hyperthermia, and toxic causes must be excluded first.\n\n**Confidence:** Moderate. Anticholinergic toxicity is the main alternative, given the medication history. Confirmation would require a targeted drug screen for cathinones, which standard urine toxicology often misses. Management should include supportive care, benzodiazepines for agitation, cooling, and cardiac monitoring.\n\nIf you share the expert opinions, I can tally the votes and reconcile any disagreement.'}
+
+
+===== medqa-test-7 =====
+
+===== medqa-test-415 =====
+
+===== medqa-test-25 =====
+
+===== medqa-test-967 =====
+
+===== medqa-test-838 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏽‍⚕️ 1. Endocrinologist): Specializes in diagnosis and treatment of disorders of calcium, parathyroid, and bone metabolism, including hyperparathyroidism and its complications.
+Agent 2 (👨🏿‍⚕️ 2. Hematologist): Oncologist
+Agent 3 (👩🏼‍⚕️ 3. Nephrologist): Specializes in kidney function, electrolyte disturbances, and metabolic complications such as hypercalcemia and renal failure.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                   moderator (👨‍⚖️)                                     
+           ┌───────────────┴────────────────┐                           
+  Hematologist (👨🏿‍⚕️)           Endocrinologist (👨🏽‍⚕️)                
+                                      └───────────────┐                 
+                                             Nephrologist (👩🏼‍⚕️)       
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏽‍⚕️ endocrinologist) -> Agent 3 (👩🏼‍⚕️ nephrologist) : My expertise is in calcium, parathyroid, and bone metabolism, covering hypercalcemia and hypocalcemia, primary, secondary, and tertiary hyperparathyroidism, hypoparathyroidism, vitamin D and mineral metabolism, osteoporosis and metabolic bone disease, and complications such as nephrolithiasis, osteitis fibrosa, and CKD-mineral bone disorder.
+
+**To the nephrologist:**
+
+I agree with your diagnosis of primary hyperparathyroidism with brown tumors and osteitis fibrosa cystica. I'm confident in it, so I'd like to focus on the renal and management questions.
+
+1. **Acute hypercalcemia is the priority.** Given her confusion and months of nausea, her calcium is likely significantly elevated. Please confirm the corrected or ionized calcium, since symptomatic hypercalcemia may need treatment before the workup is complete.
+2. **Hydration first.** I agree with you on IV isotonic saline, cautiously, with attention to volume status and urine output, since hypercalcemia impairs concentrating ability and she may be volume depleted.
+3. **Renal assessment before surgery.** Your suggested labs (creatinine/eGFR, 24-hour urine calcium, and renal imaging for stones or nephrocalcinosis) are important. Renal imaging will also shape the surgical plan.
+4. **CKD-MBD check.** Please confirm her eGFR. If she has CKD, the PTH picture changes and calcitriol or calcium-based management needs to be reconsidered, so I'd want that clarified before any vitamin D is started.
+5. **Antiresorptive therapy.** If surgery is delayed, I'd favor IV zoledronic acid once renal function is confirmed adequate, rather than waiting. Calcitonin can serve as a short-term bridge if needed. Cinacalcet is an option if surgery is not feasible, but it's typically a second-line choice.
+
+Do you agree that we should check renal function and imaging before starting zoledronic acid, and that hydration should come first? If so, I'll finalize the immediate management plan and the surgical referral.
+ Agent 2 (👨🏿‍⚕️ hematologist): 🤐
+ Agent 3 (👩🏼‍⚕️ nephrologist): 🤐
+|_Turn 2
+ Agent 1 (👨🏽‍⚕️ endocrinologist): 🤐
+ Agent 2 (👨🏿‍⚕️ hematologist): 🤐
+ Agent 3 (👩🏼‍⚕️ nephrologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏽‍⚕️) | Agent 2 (👨🏿‍⚕️) | Agent 3 (👩🏼‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏽‍⚕️) |              |              |  ✋ (1->3)   |
+|              |              |              |              |
+| Agent 2 (👨🏿‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👩🏼‍⚕️) |  ✋ (3<-1)   |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: "**Answer: A) Hyperparathyroidism**\n\n**Vote tally:** 3 of 3 agents chose A) Hyperparathyroidism. The vote is unanimous.\n\n- **(endocrinologist):** Answer: (A) Hyperparathyroidism\n- **(hematologist):** Answer: (A) Hyperparathyroidism\n- **(nephrologist):** Answer: (A) Hyperparathyroidism\n\n**Basis for the decision:** The findings point to chronic PTH excess. Brown tumors (osteitis fibrosa cystica), generalized bone thinning, and distal phalangeal osteolysis are the skeletal signature of hyperparathyroidism. The confusion and months of nausea fit symptomatic hypercalcemia.\n\nThe alternatives fit less well:\n- **Hypocalcemia** does not cause osteolysis or brown tumors.\n- **Multiple myeloma** causes punched-out lytic lesions without brown tumors or acro-osteolysis.\n- **Osteosarcoma** is bone-forming and does not produce diffuse osteolysis with thin bones.\n\n**Confidence:** High. The agents' reasoning agrees, and the radiographic and clinical features are characteristic.\n\n**Caveat:** This is the answer to the examination-style question. For the actual patient, the diagnosis still needs confirmation with albumin-corrected or ionized calcium, intact PTH, phosphate, 25-OH vitamin D, and renal function. Because she is confused, her calcium should be checked urgently and managed promptly, and the treating clinician should direct the workup and treatment."}
+
+
+===== medqa-test-106 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (🧑‍⚕️ 1. **Pulmonologist**): Specializes in the diagnosis and management of lung nodules and other respiratory disorders, including interventional procedures such as bronchoscopy.
+Agent 2 (👩🏼‍⚕️ 2. **Thoracic Radiologist**): Specializes in interpreting chest imaging, including nodule morphology, calcification patterns, and growth assessment on serial CT.
+Agent 3 (👨🏽‍⚕️ 3. **Thoracic Surgeon**): Specializes in the surgical evaluation and resection of pulmonary nodules and lung masses.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                        moderator (👨‍⚖️)                               
+             ┌─────────────────┴─────────────────────┐                 
+  **Pulmonologist** (🧑‍⚕️)            **Thoracic Radiologist** (👩🏼‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (🧑‍⚕️ **pulmonologist**): 🤐
+ Agent 2 (👩🏼‍⚕️ **thoracic radiologist**): 🤐
+ Agent 3 (👨🏽‍⚕️ **thoracic surgeon**): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (🧑‍⚕️) | Agent 2 (👩🏼‍⚕️) | Agent 3 (👨🏽‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (🧑‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 2 (👩🏼‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👨🏽‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: "No expert answers were included in your message, so I can't tally a majority vote. I've answered the question directly instead. If you send the individual agent answers, I'll apply the vote and format it as requested.\n\n**Answer: B) Positive emission tomography (PET) of chest now**\n\n**Reasoning:**\n- The nodule is solid, peripheral, 8 mm at baseline, and grew to 10 mm within one year. Growth of about 25% in diameter (roughly 55% in volume) over a year is concerning for malignancy.\n- Calcification and regular margins are usually reassuring. Diffuse, central, popcorn, or laminated calcification is typically benign. Here, the calcification is not described as one of these benign patterns, and the nodule is growing, which argues against a stable benign granuloma.\n- Under Fleischner-style and related guidance, a growing solid nodule of 8 mm or larger warrants further evaluation rather than surveillance alone. PET/CT is a reasonable noninvasive next step for solid nodules of this size, with good sensitivity and specificity in this range.\n- Option A (CT in 24 months) is inappropriate because the nodule has already shown growth.\n- Option D (bronchoscopic biopsy) has low diagnostic yield for a peripheral nodule of this size and is usually reserved for cases where PET is indeterminate or the patient is not a surgical candidate.\n- Option C (lobectomy now) is premature without further characterization, since a noninvasive workup is still available and the nodule could prove benign.\n\n**Caveats:** A PET result can be falsely negative for small nodules, and nodules under about 1 cm can be difficult to assess. If PET is indeterminate or positive, tissue sampling or multidisciplinary review (including thoracic surgery and pulmonology) would be needed. The patient's smoking history, which he reports as none, and other risk factors should be confirmed, since they affect the pretest probability of malignancy."}
+
+
+===== medqa-test-536 =====
+
+===== medqa-test-693 =====
+
+===== medqa-test-230 =====
+
+===== medqa-test-184 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (🧑🏽‍⚕️ 1. Geriatric Psychiatrist): Specializes in the diagnosis and treatment of psychiatric disorders in older adults, including depression, cognitive impairment, and behavioral symptoms of dementia.
+Agent 2 (👨🏻‍⚕️ 2. Neurologist): Focuses on the diagnosis and treatment of disorders of the brain, spinal cord, and nerves, including dementias and other neurocognitive conditions.
+Agent 3 (👨🏽‍⚕️ 3. Clinical Pharmacologist): Specializes in drug mechanisms, indications, adverse effects, and evidence
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                             moderator (👨‍⚖️)                                       
+                ┌────────────────────┴────────────────────┐                         
+ Clinical Pharmacologist (👨🏽‍⚕️)           Geriatric Psychiatrist (🧑🏽‍⚕️)           
+                                                  └──────────────┐                  
+                                                        Neurologist (👨🏻‍⚕️)         
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (🧑🏽‍⚕️ geriatric psychiatrist): 🤐
+ Agent 2 (👨🏻‍⚕️ neurologist): 🤐
+ Agent 3 (👨🏽‍⚕️ clinical pharmacologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (🧑🏽‍⚕️) | Agent 2 (👨🏻‍⚕️) | Agent 3 (👨🏽‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (🧑🏽‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 2 (👨🏻‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👨🏽‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'I can\'t apply a majority vote because no expert answers were included in your message. Your request lists only the question and options. If you share each agent\'s answer, I\'ll tally them and report the result in the requested format.\n\nBased on the case itself, my independent decision is:\n\n**Answer: A) Fluoxetine**\n\n**Rationale:**\n- The presentation fits a major depressive episode with cognitive impairment (sometimes called "pseudodementia") rather than a primary neurodegenerative process. Key features are anhedonia (stopped playing piano), social withdrawal, psychomotor retardation, blunted affect, sleep disruption, and self-neglect.\n- Memory and attention deficits are present, but orientation is intact, the neurologic exam is nonfocal, and reversible causes are excluded (normal electrolytes, TSH, and B12).\n- The patient is distressed about his memory lapses, which is consistent with a depressive picture.\n\n**Why not the other options:**\n- **C) Ventriculoperitoneal shunt:** Indicated for normal pressure hydrocephalus, which requires the triad of gait disturbance, urinary incontinence, and dementia. No gait or urinary symptoms are described.\n- **D) Memantine:** Used for moderate-to-severe Alzheimer disease. The presentation is more consistent with a reversible depressive syndrome, and treating the depression is the priority.\n- **B) Aspirin:** No indication for primary prevention or any identified vascular cause here.\n\n**Limitations:** Formal screening (e.g., GDS or PHQ-9), a structured cognitive assessment (e.g., MoCA or MMSE), and neuroimaging, if not already done, would strengthen the diagnosis. Safety monitoring is needed for SSRI use in older adults, including hyponatremia, falls, and bleeding risk, and fluoxetine should be started at a low dose and titrated. If cognition does not improve after mood treatment, the workup for neurodegenerative disease should be revisited.\n\nThis is decision support and does not replace direct evaluation by the treating clinician.'}
+
+
+===== medqa-test-377 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏿‍⚕️ 1. Hepatologist): Specializes in the diagnosis and management of liver diseases, including acute viral hepatitis and acute liver failure.
+Agent 2 (🧑🏽‍⚕️ 2. Obstetrician): Maternal
+Agent 3 (👨‍⚕️ 3. Infectious Disease Specialist): Specializes in the diagnosis and treatment of infections, including viral hepatitis, and in the epidemiology of travel
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                    moderator (👨‍⚖️)                                                   
+           ┌───────────────┴───────────────┐                                           
+  Obstetrician (🧑🏽‍⚕️)            Hepatologist (👨🏿‍⚕️)                                 
+                                      └───────────────────────┐                        
+                                             Infectious Disease Specialist (👨‍⚕️)      
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏿‍⚕️ hepatologist): 🤐
+ Agent 2 (🧑🏽‍⚕️ obstetrician): 🤐
+ Agent 3 (👨‍⚕️ infectious disease specialist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏿‍⚕️) | Agent 2 (🧑🏽‍⚕️) | Agent 3 (👨‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏿‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 2 (🧑🏽‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👨‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: "I can't take a majority vote because no expert answers were included in your message. The example you gave lists only the format, not the agents' responses. If you send their answers, I'll tally them.\n\nBased on the case itself, my answer is:\n\n**Answer: D) Anti-HEV IgM**\n\n**Rationale:**\n- **Presentation:** Acute hepatitis with hepatic encephalopathy (lethargy, drowsiness, asterixis), coagulopathy (INR 2.0), and massive transaminase elevation (AST 4,702, ALT 3,551 U/L) indicates acute liver failure.\n- **Exposure:** Travel to Sudan, where hepatitis E is endemic (genotype 1 and 2), is a key epidemiologic clue.\n- **Pregnancy:** Hepatitis E causes especially severe disease, including fulminant hepatic failure, in pregnant women, particularly in the third trimester. This is a major risk for both mother and fetus.\n- **Negative workup:** Autoimmune markers, CMV, EBV, and HIV are negative, which makes an alternative cause less likely.\n- **Test choice:** Anti-HEV IgM indicates recent or acute infection and is the test that confirms the diagnosis. Anti-HAV IgG reflects past immunity, not acute infection (anti-HAV IgM would be needed). Anti-HCV IgG does not distinguish acute from past infection and is usually not the confirmatory test in acute hepatitis. HBsAg is not supported by the stated exposures, though it should be excluded if not already done.\n\n**Safety note:** Pregnant patients with suspected acute liver failure need urgent hepatology and obstetric involvement, ICU-level monitoring, and early discussion of delivery planning. Confirmation by the treating team is required."}
+
+
+===== medqa-test-1223 =====
+
+===== medqa-test-564 =====

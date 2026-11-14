@@ -1,0 +1,196 @@
+
+===== medqa-test-198 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏿‍⚕️ 1. Reproductive Endocrinologist): Specializes in diagnosing and treating infertility and hormonal disorders of the reproductive system, including ovulation induction.
+Agent 2 (🧑🏿‍⚕️ 2. Clinical Pharmacologist): Specializes in drug mechanisms, dosing schedules, and therapeutic uses across different conditions.
+Agent 3 (👨🏽‍⚕️ 3. Endocrinologist): Focuses on the diagnosis and treatment of metabolic and hormonal disorders, including diabetes and other endocrine conditions.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                      moderator (👨‍⚖️)                                                     
+            ┌────────────────┴───────────────────────┐                                     
+ Endocrinologist (👨🏽‍⚕️)            Reproductive Endocrinologist (👨🏿‍⚕️)                   
+                                            └────────────────────┐                         
+                                                  Clinical Pharmacologist (🧑🏿‍⚕️)          
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏿‍⚕️ reproductive endocrinologist): 🤐
+ Agent 2 (🧑🏿‍⚕️ clinical pharmacologist): 🤐
+ Agent 3 (👨🏽‍⚕️ endocrinologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏿‍⚕️) | Agent 2 (🧑🏿‍⚕️) | Agent 3 (👨🏽‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏿‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 2 (🧑🏿‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👨🏽‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: "No expert answers were included in your message, so I can't take a majority vote. I'll answer the question directly.\n\n**Answer: B) Parkinson disease**\n\n(reproductive endocrinologist): Not provided\n(clinical pharmacologist): Not provided\n(endocrinologist): Not provided\n\n**Reasoning:**\n\n- The history of 2 years of unsuccessful conception, a family history of endocrine disorders, and prior abdominal surgery points toward an endocrine cause of infertility, most likely hyperprolactinemia (for example, from a prolactinoma).\n- The drug is most plausibly a dopamine agonist such as bromocriptine or cabergoline, which lowers prolactin and restores ovulation. Intermittent dosing before the menstrual cycle fits this class.\n- If the same drug is given continuously, rather than intermittently, at the doses used for Parkinson disease, it treats the motor symptoms of Parkinson disease through central dopaminergic stimulation.\n- The other options do not fit well:\n  - **Diabetes:** Bromocriptine has a niche role in type 2 diabetes (Cycloset), but this is a weaker and less standard association than Parkinson disease.\n  - **Polycystic ovarian syndrome:** Dopamine agonists have only off-label, limited use here.\n  - **Prostate cancer:** This is not a dopamine agonist indication. It is treated with GnRH analogues or antiandrogens.\n\n**Confidence:** Moderate. The drug identity is inferred from the dosing schedule and clinical context, since the question does not name it. If you send the expert answers, I can apply the majority vote as you requested."}
+
+
+===== medqa-test-1171 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (🧑🏿‍⚕️ 1. Hematologist): Specializes in the diagnosis and treatment of blood disorders, including anemias, vitamin deficiency anemias, and bone marrow disorders.
+Agent 2 (👨🏻‍⚕️ 2. Neurologist): Focuses on the diagnosis and treatment of disorders of the brain, spinal cord, and peripheral nerves, including cognitive and sensory
+Agent 3 (👨🏿‍⚕️ 3. Gastroenterologist): Specializes in the diagnosis and treatment of disorders of the digestive tract, liver, and pancreas, including malabsorption and autoimmune gastric disorders.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                          moderator (👨‍⚖️)                                 
+              ┌──────────────────┴───────────────┐                         
+  Gastroenterologist (👨🏿‍⚕️)            Hematologist (🧑🏿‍⚕️)               
+                                            └──────────────┐               
+                                                  Neurologist (👨🏻‍⚕️)      
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (🧑🏿‍⚕️ hematologist): 🤐
+ Agent 2 (👨🏻‍⚕️ neurologist): 🤐
+ Agent 3 (👨🏿‍⚕️ gastroenterologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (🧑🏿‍⚕️) | Agent 2 (👨🏻‍⚕️) | Agent 3 (👨🏿‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (🧑🏿‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 2 (👨🏻‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👨🏿‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: "No expert opinions were included in your message, so I can't tally a majority vote. Instead, I've reasoned through the case directly.\n\n**Answer: C) Impaired methylation of myelin phospholipids**\n\n**Key findings supporting this:**\n- **Macrocytic anemia:** Hb 8.6 g/dL, MCV 142 fL, MCH 49.9 pg, and a low reticulocyte count (0.3%) point to a megaloblastic process with ineffective erythropoiesis.\n- **Leukopenia:** WBC 3,070/mm³, consistent with the same process.\n- **Glossitis:** Bright red tongue with atrophic papillae.\n- **Gastrointestinal symptoms:** Early satiety, postprandial discomfort, and bloating, suggesting autoimmune gastritis or atrophic gastric mucosa.\n- **Neurological findings:** Symmetrical distal sensory loss, weakness, and paresthesias in the legs, consistent with dorsal column and corticospinal involvement.\n- **Cognitive changes:** Somnolence and forgetfulness (MMSE 25).\n- **Weight loss:** BMI 18.6.\n\nTogether, these suggest vitamin B12 deficiency, most likely pernicious anemia from autoimmune gastritis. B12 is a cofactor for methionine synthase, so its deficiency reduces S-adenosylmethionine and impairs methylation reactions needed for myelin phospholipid synthesis. This produces subacute combined degeneration of the spinal cord, with peripheral neuropathy and cognitive changes.\n\n**Why the other options are less likely:**\n- **(A) Chronic bilirubin toxicity:** Total bilirubin is only 1.87 mg/dL and mostly unconjugated, reflecting hemolysis or ineffective erythropoiesis. Bilirubin encephalopathy (kernicterus) occurs in neonates, not in this setting.\n- **(B) Chronic acetaldehyde influence:** Alcohol use is occasional, and the anemia and neuropathy are better explained by B12 deficiency than by acetaldehyde toxicity.\n- **(D) Pseudo-neurotransmitters:** This mechanism underlies hepatic encephalopathy. However, AST, ALT, and amylase are normal, there is no documented ascites, varices, or asterixis, and the picture is better explained by a hematologic and neurologic cause.\n\n**Confidence:** High. The clinical picture is classic for B12 deficiency with neurological involvement. Confirmation would require serum B12 and methylmalonic acid or homocysteine levels, anti-intrinsic factor or anti-parietal cell antibodies, and gastroscopy if indicated. These results would also be needed before starting treatment with parenteral B12. Please have the treating clinicians confirm the diagnosis and management."}
+
+
+===== medqa-test-1244 =====
+
+===== medqa-test-765 =====
+
+===== medqa-test-1079 =====
+
+===== medqa-test-923 =====
+
+===== medqa-test-849 =====
+
+===== medqa-test-49 =====
+
+===== medqa-test-1218 =====
+
+===== medqa-test-841 =====
+
+===== medqa-test-448 =====
+[INFO] Step 1. Expert Recruitment
+
+===== medqa-test-290 =====
+
+===== medqa-test-947 =====
+
+===== medqa-test-993 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨‍⚕️ 1. Cardiologist): Specializes in the diagnosis and treatment of heart and blood vessel disorders, including acute coronary syndromes and myocardial infarction management.
+Agent 2 (👨🏿‍⚕️ 2. Interventional Cardiologist): Focuses on catheter
+Agent 3 (🧑🏿‍⚕️ 3. Emergency Medicine Physician): Specializes in the rapid assessment and stabilization of acutely ill patients, including acute chest pain, thrombolytic therapy decisions, and early recognition of complications.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                                   moderator (👨‍⚖️)                                                 
+                   ┌───────────────────────┴──────────────┐                                         
+  Emergency Medicine Physician (🧑🏿‍⚕️)           Cardiologist (👨‍⚕️)                                
+                                                     └──────────────────────┐                       
+                                                           Interventional Cardiologist (👨🏿‍⚕️)      
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨‍⚕️ cardiologist) -> Agent 2 (👨🏿‍⚕️ interventional cardiologist) : **My expertise:** I'm a cardiologist focused on heart and blood vessel disorders, especially acute coronary syndromes and MI management, including risk stratification, reperfusion decisions, and post-MI complications.
+
+**To the interventional cardiologist:**
+
+I agree with you: **(D) Shortness of breath** is the most concerning development.
+
+1. **The hemodynamic substrate is already unstable.** A large anteroseptal infarct with BP 90/56, JVP 2.5 cm above the sternal angle, an S4, and bibasilar crackles means the LV is poorly compensated. Worsening dyspnea is the earliest clinical sign that this will progress to pulmonary edema or cardiogenic shock, which remains the main cause of death after anterior MI.
+
+2. **Hemoptysis is not a typical feature here.** Streptokinase raises the risk of bleeding, but the major fatal bleeds are intracranial and GI. Hemoptysis would be an unusual and specific event, not the most likely serious development.
+
+3. **The other options are less threatening.** Fatigability is nonspecific. Persistent ST elevation matters because it signals failed reperfusion and calls for rescue PCI, but it is a marker of ongoing ischemia rather than the clinical event itself. Dyspnea is the symptom that tells us the hemodynamic reserve is failing.
+
+I'd add one point to your plan: since streptokinase has lower patency than primary PCI, the lytic result should be assessed early (ST resolution at about 60–90 minutes), and he should be transferred for rescue PCI if it fails or if dyspnea or hypotension worsens. The emergency physician's bleeding concern is valid, so the team should monitor for bleeding, but it doesn't change the ranking of the threats.
+
+**Final answer: (D) Shortness of breath.**
+ Agent 2 (👨🏿‍⚕️ interventional cardiologist) -> Agent 1 (👨‍⚕️ cardiologist) : **My expertise:** Interventional cardiology, focused on catheter-based care. That covers coronary intervention and PCI, mechanical circulatory support for cardiogenic shock, STEMI reperfusion pathways including fibrinolysis versus primary PCI, and periprocedural antithrombotic management.
+
+**To the cardiologist (Agent 1):**
+
+I agree with you: **(A) Hemoptysis** is the best answer. Bleeding is the dominant 24-hour threat after streptokinase plus aspirin, and hemoptysis is the only bleeding option offered. Dyspnea is already present on arrival, so worsening breathlessness is a continuation of his known congestion, not a new event. Hemoptysis is the clearer new signal of serious bleeding, whether pulmonary or systemic, and it calls for an immediate check of hemoglobin, coagulation status, and neurologic status.
+ Agent 2 (👨🏿‍⚕️ interventional cardiologist) -> Agent 3 (🧑🏿‍⚕️ emergency medicine physician) : **My expertise:** Interventional cardiology, focused on catheter-based care. That covers coronary intervention and PCI, mechanical circulatory support for cardiogenic shock, STEMI reperfusion pathways including fibrinolysis versus primary PCI, and periprocedural antithrombotic management.
+
+**To the emergency medicine physician (Agent 3):**
+
+I agree with your answer, **(A) Hemoptysis**. Your point about bleeding as the main acute threat after streptokinase and aspirin is the key reason. Hemoptysis is the only bleeding-related option, and it signals possible pulmonary hemorrhage or serious systemic bleeding that needs immediate evaluation.
+
+I would add one point from the catheter side. If he needs rescue PCI, the femoral or radial access decision, and the heparin and P2Y12 plan, will need to account for this bleeding risk, so a documented hemoglobin and coagulation baseline now will help the team make that call quickly.
+ Agent 3 (🧑🏿‍⚕️ emergency medicine physician) -> Agent 2 (👨🏿‍⚕️ interventional cardiologist) : **My expertise:** Emergency medicine physician. I specialize in rapid assessment and stabilization of acutely ill patients, including acute chest pain, thrombolytic decisions, and early recognition of complications.
+
+**To Agent 2 (Interventional Cardiologist):**
+
+I agree this patient is in Killip class III with a large anteroseptal infarct, and that pump failure needs urgent attention. But I still think hemoptysis is the more concerning new development, for three reasons:
+
+1. **The distinction is about what is new.** The elevated JVP, S4, and basilar crackles are already present. Worsening dyspnea is a continuum we are already treating with oxygen, diuresis, and afterload reduction. Hemoptysis is a new event that points to a specific, potentially catastrophic complication of streptokinase plus aspirin.
+
+2. **Pulmonary edema can mimic hemoptysis.** Frothy, blood-tinged sputum from pulmonary edema can look like bleeding. If we see blood in the sputum, we need hemoglobin, fibrinogen, PT/aPTT, and a type and crossmatch right away to separate the two. The result changes whether we pursue rescue PCI or hold anticoagulation.
+
+3. **Bleeding in a hypotensive patient is hard to tolerate.** His BP is already 90/56. Occult or pulmonary hemorrhage could tip him into shock faster than gradual pump failure, and intracranial hemorrhage would change the whole reperfusion plan.
+
+I agree with you on the reperfusion timeline. If ST elevation persists at 60 to 90 minutes, or he deteriorates, he needs transfer for rescue or emergent PCI. The first step in either scenario is to rule out a bleeding complication, because that determines whether catheterization is safe.
+
+I'm open to revising this if you think the hemodynamic picture makes pump failure the more immediate threat than bleeding.
+|_Turn 2
+ Agent 1 (👨‍⚕️ cardiologist): 🤐
+ Agent 2 (👨🏿‍⚕️ interventional cardiologist): 🤐
+ Agent 3 (🧑🏿‍⚕️ emergency medicine physician) -> Agent 2 (👨🏿‍⚕️ interventional cardiologist) : **My expertise:** Emergency medicine physician, focused on rapid assessment and stabilization of acutely ill patients, including acute chest pain, thrombolytic decisions, and early recognition of complications.
+
+**To Agent 2 (Interventional Cardiologist):**
+
+I've reviewed your reasoning, and I'm holding my ranking, with one clarification.
+
+Shortness of breath is clearly the most important *ongoing* problem, and I agree that a large anteroseptal infarct with JVP elevation, S4, bibasilar crackles, and BP 90/56 needs urgent pump support and a reperfusion plan. But the question asks for the most concerning *new* development. Worsening dyspnea in this patient is expected and is already being treated. Hemoptysis after streptokinase plus aspirin is a discrete, new event that can signal a serious bleed and changes what we can safely do next.
+
+Answers to your three points:
+
+1. **If BP were stable and bleeding were the only open question:** I would still rank hemoptysis first. Stable hemodynamics lower the immediate risk of pump failure, which makes a new bleed the more dangerous surprise.
+
+2. **Pulmonary edema versus hemorrhage at the bedside:** Frothy, pink sputum points toward edema. Bright red, non-frothy blood with a falling hemoglobin points toward hemorrhage. Either way, I want a hemoglobin, fibrinogen, PT/aPTT, and type and crossmatch before any further anticoagulation or catheterization decision. I agree with you that this is the right step.
+
+3. **Rescue PCI versus transfer:** If ST elevation persists at 60 to 90 minutes, I would transfer for rescue or emergent PCI, provided the bleeding screen is negative and there is no intracranial hemorrhage. If there is active bleeding, I would stabilize first and discuss the catheterization risk with cardiology before proceeding.
+
+I'm open to revising if you can show that his hemodynamics are deteriorating now, meaning falling BP, rising lactate, or new hypoxia, such that pump failure is the more immediate threat than an undetected bleed.
+|_Turn 3
+ Agent 1 (👨‍⚕️ cardiologist): 🤐
+ Agent 2 (👨🏿‍⚕️ interventional cardiologist): 🤐
+ Agent 3 (🧑🏿‍⚕️ emergency medicine physician): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨‍⚕️) | Agent 2 (👨🏿‍⚕️) | Agent 3 (🧑🏿‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨‍⚕️) |              |  ✋ (1<->2)  |              |
+|              |              |              |              |
+| Agent 2 (👨🏿‍⚕️) |  ✋ (2<->1)  |              |  ✋ (2<->3)  |
+|              |              |              |              |
+| Agent 3 (🧑🏿‍⚕️) |              |  ✋ (3<->2)  |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: "**Answer: (A) Hemoptysis**\n\n**Vote tally:**\n- Cardiologist: (D) Shortness of breath\n- Interventional cardiologist: (A) Hemoptysis\n- Emergency medicine physician: (A) Hemoptysis\n\nTwo of three agents chose (A), so it is the majority answer.\n\n**Rationale:** Streptokinase plus aspirin carries a major bleeding risk over the next 24 hours, and hemoptysis is the only option that signals a discrete, new serious bleed. It may indicate pulmonary hemorrhage or a systemic bleeding source, and it can also prompt concern for intracranial hemorrhage. Dyspnea is expected in this setting (large anteroseptal infarct, BP 90/56, elevated JVP, S4, basilar crackles) and is already being treated, so it is less of a new development. Persistent ST elevation signals failed reperfusion, which needs rescue PCI but is not an immediate threat in the same way.\n\n**Dissent:** The cardiologist's argument that worsening dyspnea reflects progression toward cardiogenic shock is clinically reasonable and deserves close monitoring alongside the bleeding screen. The majority answer reflects the question's focus on a new complication.\n\n**Immediate actions:**\n- Check hemoglobin, platelets, fibrinogen, PT/aPTT, and type and crossmatch.\n- Perform serial neurologic checks.\n- Distinguish frothy pink sputum (pulmonary edema) from bright red blood (hemorrhage), since both can coexist.\n- Reassess ST segments at 60–90 minutes and plan rescue PCI if needed, once the bleeding assessment is complete.\n\nThis decision is based only on the agents' answers and the case as presented. The treating team should confirm it against current guidelines and the patient's bedside findings."}
+
+
+===== medqa-test-1166 =====

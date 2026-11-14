@@ -1,0 +1,17 @@
+[run] claude-haiku-5-5__medqa_en__adaptive-light__cf-both__s0__shard4of10: 15 questions, 0 already done -> /Users/kaniklchawla/Desktop/BTP-4th year/btp_experiments/btp_code/results/claude-haiku-5-5__medqa_en__adaptive-light__cf-both__s0__shard4of10.jsonl
+[medqa-test-1241] basic        pred=D gold=D calls=7 tok=9616 
+[medqa-test-822] intermediate pred=A gold=C calls=108 tok=1565660 
+[medqa-test-666] basic        pred=B gold=A calls=8 tok=15226 
+[medqa-test-1042] basic        pred=D gold=D calls=8 tok=14565 
+[medqa-test-396] intermediate pred=D gold=D calls=117 tok=1696337 
+[medqa-test-499] basic        pred=C gold=C calls=7 tok=12529 
+[medqa-test-1075] basic        pred=D gold=D calls=7 tok=12518 
+[medqa-test-591] basic        pred=C gold=C calls=7 tok=13390 
+[medqa-test-99] basic        pred=B gold=B calls=7 tok=11928 
+[medqa-test-618] basic        pred=C gold=C calls=7 tok=11324 
+[medqa-test-265] intermediate pred=None gold=D calls=3 tok=3595 ERR IndexError: list index out of range
+[medqa-test-512] basic        pred=B gold=B calls=8 tok=16375 
+[medqa-test-884] basic        pred=A gold=A calls=7 tok=9787 
+[medqa-test-788] basic        pred=C gold=C calls=7 tok=11405 
+[medqa-test-284] basic        pred=B gold=A calls=8 tok=14567 
+[run_sharded] exit 0 after attempt 1

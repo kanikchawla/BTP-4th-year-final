@@ -1,0 +1,17 @@
+[run] claude-haiku-5-5__medmcqa_hi_tt__adaptive-light__cf-both__s0__shard10of10: 15 questions, 0 already done -> /Users/kaniklchawla/Desktop/BTP-4th year/btp_experiments/btp_code/results/claude-haiku-5-5__medmcqa_hi_tt__adaptive-light__cf-both__s0__shard10of10.jsonl
+[medmcqa-50aa2943-d234-4743-88e0-286d47774107] basic        pred=A gold=A calls=7 tok=5436 
+[medmcqa-1fc80d00-8929-4d18-9f07-25d005ceec59] intermediate pred=B gold=A calls=100 tok=824753 
+[medmcqa-3b2ef8ce-ddbe-4e5f-845f-f0085dc98bf7] basic        pred=B gold=C calls=7 tok=6196 
+[medmcqa-87a02021-923f-4cd0-b93d-bfb486c0aa29] basic        pred=A gold=B calls=7 tok=6802 
+[medmcqa-ae0f40e1-2d9f-4d1a-a431-3062793ef007] basic        pred=A gold=A calls=7 tok=6382 
+[medmcqa-376472be-1031-446f-abbd-f35a14669d7f] basic        pred=A gold=D calls=7 tok=7738 
+[medmcqa-08f757d6-1296-48c4-8307-d4e61d2979b9] intermediate pred=C gold=C calls=105 tok=1307476 
+[medmcqa-f4e1dbce-eb9d-441c-9e1a-6f81ae207faf] basic        pred=A gold=A calls=7 tok=6965 
+[medmcqa-163e1bfc-0b55-4bbe-9eb4-e18802ccfd24] basic        pred=D gold=A calls=7 tok=6736 
+[medmcqa-65981270-0578-4774-8c79-e11a22df3497] basic        pred=B gold=B calls=7 tok=5731 
+[medmcqa-d1bdce43-2f6d-47ee-9957-2bff4b27d2ce] basic        pred=B gold=D calls=8 tok=9844 
+[medmcqa-d17b270d-86c3-4b7d-ad1b-d1175e0b406a] basic        pred=B gold=A calls=8 tok=8347 
+[medmcqa-d2b006ba-21fa-4ec8-bcda-760d55e8b326] basic        pred=A gold=A calls=8 tok=9936 
+[medmcqa-bfe1f29e-4880-4b0b-bc9e-c9b96f580f47] basic        pred=C gold=C calls=7 tok=6266 
+[medmcqa-9f8d3d01-cb19-46e5-83d8-e8d33ae57020] basic        pred=C gold=A calls=7 tok=8168 
+[run_sharded] exit 0 after attempt 1

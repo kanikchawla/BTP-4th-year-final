@@ -1,0 +1,334 @@
+
+===== medqa-test-646 =====
+
+===== medqa-test-453 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏽‍⚕️ 1. Infectious Disease Specialist): Specializes in the diagnosis and treatment of bacterial, viral, fungal, and parasitic infections, including endocarditis and drug use
+Agent 2 (👨🏿‍⚕️ 2. Cardiologist): Focuses on the diagnosis and treatment of heart and blood vessel
+Agent 3 (🧑🏿‍⚕️ 3. Addiction Medicine Specialist): Specializes in the evaluation and management of substance use disorders, including injection drug use and its medical complications.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                                    moderator (👨‍⚖️)                                           
+                   ┌───────────────────────┴───────────────────────┐                           
+ Addiction Medicine Specialist (🧑🏿‍⚕️)           Infectious Disease Specialist (👨🏽‍⚕️)         
+                                                          └───────────────┐                    
+                                                                 Cardiologist (👨🏿‍⚕️)          
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏽‍⚕️ infectious disease specialist): 🤐
+ Agent 2 (👨🏿‍⚕️ cardiologist) -> Agent 1 (👨🏽‍⚕️ infectious disease specialist) : **My expertise as cardiologist:** I focus on diagnosing and treating disorders of the heart and blood vessels, including valvular disease, endocarditis, heart failure, arrhythmias, and coronary disease. I interpret echocardiograms, ECGs, and cardiac imaging, and I coordinate surgical and device decisions.
+
+**To the infectious disease specialist:**
+
+I agree that this is *S. aureus* endocarditis, most likely right-sided with septic pulmonary emboli. My confidence in the diagnosis is high. My confidence in the surgical and duration decisions is moderate until we have the echo and susceptibilities.
+
+Specific points where I would value your recommendation:
+
+1. **Empiric therapy:** Given injection drug use and the risk of MRSA, should we start vancomycin or daptomycin now and narrow once susceptibilities return?
+2. **Duration and setting:** If the vegetation is confined to the tricuspid valve, without left-sided involvement, abscess, or bacteremia persisting beyond a few days, would you support a short course with step-down or outpatient therapy? I would like your view on whether this patient qualifies.
+3. **Surgical threshold:** Right-sided involvement rarely needs surgery. I would consider it for right heart failure that is refractory to diuresis, a vegetation larger than about 20 mm with recurrent emboli, or a persistent infection despite appropriate antibiotics. Your view on the infection-based indications would help me set the threshold.
+4. **Diagnostics:** Please confirm three sets of blood cultures before antibiotics, a TTE now, and a TEE if the TTE is nondiagnostic or if left-sided involvement is suspected. A chest CT would help define the embolic burden.
+
+I am comfortable with your lead on antimicrobial choice and duration. I will advise on the valve and surgical decisions once the imaging is available. If you agree, we can align on these points before we finalize the plan with cardiac surgery and addiction medicine.
+ Agent 3 (🧑🏿‍⚕️ addiction medicine specialist): 🤐
+|_Turn 2
+ Agent 1 (👨🏽‍⚕️ infectious disease specialist): 🤐
+ Agent 2 (👨🏿‍⚕️ cardiologist) -> Agent 1 (👨🏽‍⚕️ infectious disease specialist) : **My expertise as cardiologist:** I diagnose and manage disorders of the heart and great vessels, including valvular disease and infective endocarditis. I interpret echocardiography, ECGs, and cardiac imaging, and I guide decisions on cardiac surgery, heart failure management, and device therapy.
+
+**To the infectious disease specialist:**
+
+Your lead on the organism and antimicrobial strategy is what I need, and I am comfortable deferring to you on those points. My confidence in the diagnosis of *S. aureus* right-sided endocarditis with septic pulmonary emboli is high. My confidence in the surgical and duration decisions remains moderate until we have echo findings and susceptibilities.
+
+Please address these points so we can finalize the plan:
+
+1. **Empiric agent:** Should we start vancomycin now given the risk of MRSA in a person who injects drugs, or do you prefer daptomycin? Please note any renal dosing concerns.
+2. **Duration and setting:** If the tricuspid vegetation is isolated, there is no left-sided involvement or abscess, and bacteremia clears within a few days, does this patient qualify for a shortened course, and is step-down or outpatient therapy feasible given his substance use and housing?
+3. **Infection-based surgical indications:** Please confirm which findings would change your recommendation toward surgery, such as persistent bacteremia despite appropriate therapy, a fungal or highly resistant organism, or a paravalvular complication. I will handle the hemodynamic indications, such as refractory right heart failure.
+4. **Diagnostics:** Please confirm three sets of blood cultures before the first antibiotic dose, a TTE now, and a TEE if the TTE is nondiagnostic or left-sided involvement is suspected.
+
+Once you confirm these, I will align the cardiac plan with your antimicrobial plan and bring in cardiac surgery early if any surgical criterion is met.
+ Agent 3 (🧑🏿‍⚕️ addiction medicine specialist): 🤐
+|_Turn 3
+ Agent 1 (👨🏽‍⚕️ infectious disease specialist): 🤐
+ Agent 2 (👨🏿‍⚕️ cardiologist) -> Agent 1 (👨🏽‍⚕️ infectious disease specialist) : **My expertise as cardiologist:** I diagnose and manage disorders of the heart and great vessels, including valvular disease and infective endocarditis. I interpret echocardiography, ECGs, and cardiac imaging, and I guide decisions on cardiac surgery, heart failure management, and device therapy.
+
+**To the infectious disease specialist:**
+
+I defer to you on the organism, the antimicrobial agent, and the treatment duration. My confidence in the diagnosis of *S. aureus* right-sided endocarditis with septic pulmonary emboli is high. I have not yet seen the echo, the blood culture results, or susceptibilities, so my confidence in the surgical decision is moderate.
+
+Since I have not received your answers yet, I'll restate the points that most affect the cardiac plan:
+
+1. **Empiric therapy:** Please confirm whether you want vancomycin started now given MRSA risk in a person who injects drugs, or daptomycin, with renal dosing checked first.
+2. **Duration and setting:** Does an isolated tricuspid vegetation without left-sided involvement, abscess, or persistent bacteremia qualify for a shortened course and step-down or outpatient therapy, considering his substance use and housing?
+3. **Infection-based surgical indications:** Which findings would move you toward surgery, such as persistent bacteremia on therapy, a fungal or highly resistant organism, or a paravalvular complication? I will assess hemodynamic indications, such as refractory right heart failure, separately.
+4. **Diagnostics:** Please confirm three sets of blood cultures before the first antibiotic dose, a TTE now, and a TEE if the TTE is nondiagnostic or left-sided involvement is suspected.
+
+Once you respond, I will align the cardiac plan with your antimicrobial plan and bring in cardiac surgery early if a surgical criterion is met.
+ Agent 3 (🧑🏿‍⚕️ addiction medicine specialist): 🤐
+== Round 2 ==
+|_Turn 1
+ Agent 1 (👨🏽‍⚕️ infectious disease specialist): 🤐
+ Agent 2 (👨🏿‍⚕️ cardiologist): 🤐
+ Agent 3 (🧑🏿‍⚕️ addiction medicine specialist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏽‍⚕️) | Agent 2 (👨🏿‍⚕️) | Agent 3 (🧑🏿‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏽‍⚕️) |              |  ✋ (1<-2)   |              |
+|              |              |              |              |
+| Agent 2 (👨🏿‍⚕️) |  ✋ (2->1)   |              |              |
+|              |              |              |              |
+| Agent 3 (🧑🏿‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: '**Vote tally:**\n- Infectious disease specialist: (B) Staphylococcus aureus\n- Cardiologist: (B) Staphylococcus aureus\n- Addiction medicine specialist: (B) Staphylococcus aureus\n\nAll three agents agree, so the majority vote is unanimous.\n\nAnswer: B) Staphylococcus aureus'}
+
+
+===== medqa-test-1150 =====
+
+===== medqa-test-93 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (👨🏿‍⚕️ 1. Neurologist): Specializes in the diagnosis and treatment of disorders of the brain, spinal cord, and peripheral nerves, including myelopathy and cervical cord compression.
+Agent 2 (🧑🏿‍⚕️ 2. Rheumatologist): Focuses on the diagnosis and treatment of autoimmune and inflammatory joint diseases, including rheumatoid arthritis and its complications.
+Agent 3 (👨🏽‍⚕️ 3. Medical Geneticist): Specializes in chromosomal and genetic syndromes, including Down syndrome, and their associated medical conditions.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                 moderator (👨‍⚖️)                                                   
+          ┌──────────────┴───────────────┬─────────────────────────────┐            
+ Neurologist (👨🏿‍⚕️)         Medical Geneticist (👨🏽‍⚕️)      Rheumatologist (🧑🏿‍⚕️) 
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (👨🏿‍⚕️ neurologist) -> Agent 2 (🧑🏿‍⚕️ rheumatologist) : My expertise is in neurology: diagnosing and managing disorders of the brain, spinal cord, and peripheral nerves, with a focus on cervical myelopathy and cord compression.
+
+**To Agent 2 (Rheumatologist):**
+
+I agree that rheumatoid arthritis is the most likely underlying diagnosis, and I'd put it at about 80% confidence. The symmetric hand swelling and deformity point to a chronic inflammatory polyarthritis. The neurologic picture (sudden ataxia, new spasticity, hyperreflexia, and a positive Babinski sign) indicates upper motor neuron cervical myelopathy, and the "clunk" on anterior-posterior stress is consistent with atlantoaxial instability. In RA, synovitis at the atlantoaxial joint and erosion of the transverse ligament are the classic mechanism, so the two findings fit together.
+
+Your expertise is what would make this more certain. Could you tell us:
+
+1. **Do her hand findings meet RA criteria?** Specifically, is there small-joint involvement of the MCP, PIP, and wrist joints, with morning stiffness and a symmetric pattern? Would you order RF, anti-CCP, ESR/CRP, and a CBC?
+2. **Can you rule out alternatives?** Psoriatic arthritis (distal joint involvement, dactylitis, nail changes), seronegative spondyloarthropathy, and crystal or erosive osteoarthritis could produce similar deformities. Does the distribution favor RA?
+3. **Does RA change the cervical workup?** If RA is confirmed, would you want flexion-extension radiographs or MRI for the atlantoaxial and subaxial spine, and would you also check for basilar invagination and rheumatoid nodules at the craniocervical junction?
+
+Regardless of the serologic results, the immediate priorities are emergent cervical spine imaging (MRI preferred for cord signal and craniocervical junction assessment, with flexion-extension views if needed), strict cervical immobilization until imaging is complete, and urgent spine surgery consultation if instability or cord compression is confirmed. I'd rather not let the rheumatologic workup delay that.
+ Agent 2 (🧑🏿‍⚕️ rheumatologist): 🤐
+ Agent 3 (👨🏽‍⚕️ medical geneticist): 🤐
+|_Turn 2
+ Agent 1 (👨🏿‍⚕️ neurologist) -> Agent 2 (🧑🏿‍⚕️ rheumatologist) : My expertise is in neurology: diagnosing and managing disorders of the brain, spinal cord, and peripheral nerves, with a focus on cervical myelopathy and cord compression.
+
+**To Agent 2 (Rheumatologist):**
+
+I agree with (D) Rheumatoid arthritis, and I'm now confident enough to say so. The neurologic picture (sudden ataxia, new spasticity, hyperreflexia, and a positive Babinski sign) is upper motor neuron cervical myelopathy, and the "clunk" on anterior-posterior stress indicates atlantoaxial instability. Symmetric hand swelling and deformity is the inflammatory pattern that best links the instability to RA. Down syndrome and cerebral palsy are less consistent with the documented exam, and diabetes is not a risk factor for AAI.
+
+Your expertise is still what would confirm this. Could you tell us:
+
+1. **Do the hand findings meet RA criteria?** Please comment on MCP, PIP, and wrist involvement and whether serology (RF, anti-CCP) and inflammatory markers support it.
+2. **Does the distribution exclude psoriatic arthritis or erosive osteoarthritis?** Distal involvement, dactylitis, or nail changes would point elsewhere.
+3. **Should the craniocervical workup include basilar invagination assessment?** I'd want that on MRI or CT if RA is confirmed.
+
+These questions don't change the immediate plan: emergent cervical MRI, strict cervical immobilization, and urgent spine surgery consultation. I'd not let the rheumatologic workup delay that.
+ Agent 2 (🧑🏿‍⚕️ rheumatologist): 🤐
+ Agent 3 (👨🏽‍⚕️ medical geneticist): 🤐
+|_Turn 3
+ Agent 1 (👨🏿‍⚕️ neurologist) -> Agent 2 (🧑🏿‍⚕️ rheumatologist) : My expertise is in neurology: diagnosing and managing disorders of the brain, spinal cord, and peripheral nerves, with a focus on cervical myelopathy and cord compression.
+
+**To Agent 2 (Rheumatologist):**
+
+I'm confident in (D) Rheumatoid arthritis. The neurologic findings (sudden ataxia, new spasticity, hyperreflexia, and a positive Babinski sign) indicate upper motor neuron cervical myelopathy, and the "clunk" on anterior-posterior stress points to atlantoaxial instability. Symmetric hand swelling and deformity is the inflammatory pattern that links this instability to RA through transverse ligament erosion. Down syndrome is less consistent with the documented normal facial features, cerebral palsy does not specifically predispose to AAI, and diabetes is not a risk factor for it.
+
+Your input would confirm the diagnosis. Could you comment on:
+
+1. **Whether the hand findings meet RA criteria**, including MCP, PIP, and wrist involvement, and whether RF, anti-CCP, and inflammatory markers support it.
+2. **Whether the distribution argues against psoriatic arthritis or erosive osteoarthritis**, such as distal involvement, dactylitis, or nail changes.
+3. **Whether basilar invagination should be assessed** on MRI or CT if RA is confirmed.
+
+These questions do not change the immediate plan: emergent cervical MRI, strict cervical immobilization, and urgent spine surgery consultation. The rheumatologic workup should not delay that care.
+ Agent 2 (🧑🏿‍⚕️ rheumatologist): 🤐
+ Agent 3 (👨🏽‍⚕️ medical geneticist): 🤐
+== Round 2 ==
+|_Turn 1
+ Agent 1 (👨🏿‍⚕️ neurologist): 🤐
+ Agent 2 (🧑🏿‍⚕️ rheumatologist): 🤐
+ Agent 3 (👨🏽‍⚕️ medical geneticist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (👨🏿‍⚕️) | Agent 2 (🧑🏿‍⚕️) | Agent 3 (👨🏽‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (👨🏿‍⚕️) |              |  ✋ (1->2)   |              |
+|              |              |              |              |
+| Agent 2 (🧑🏿‍⚕️) |  ✋ (2<-1)   |              |              |
+|              |              |              |              |
+| Agent 3 (👨🏽‍⚕️) |              |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: 'All three experts independently selected (D) Rheumatoid arthritis, so the majority vote is unanimous.\n\nAnswer: D) Rheumatoid arthritis\n\nRheumatoid arthritis is the most likely predisposing factor. Its synovitis erodes the transverse ligament and causes atlantoaxial instability, which can compress the cervical cord. This accounts for the acute ataxia, new spasticity, 3+ reflexes, positive Babinski sign, and the posterior-translation "clunk." The symmetric hand swelling and deformity support an inflammatory arthropathy. Down syndrome also predisposes to atlantoaxial instability, but her normal facial features, lack of other stigmata, and inflammatory hand findings make it less likely. Diabetes and cerebral palsy do not carry this specific risk.\n\nImmediate priorities are emergent cervical spine imaging (MRI including the craniocervical junction, with CT for bony detail), spinal precautions until instability is excluded, and urgent spine or neurosurgical consultation. Confirmatory serology (RF, anti-CCP) and inflammatory markers should run in parallel and should not delay spinal care. This synthesis supports, but does not replace, the treating clinician\'s judgment.'}
+
+
+===== medqa-test-359 =====
+
+===== medqa-test-1192 =====
+[STEP 1] Recruitment
+Group 1 - 
+
+Group 2 -  Initial Assessment Team (IAT)**
+ Member 1 (Emergency Medicine Physician (Lead)): Leads the immediate stabilization of this patient, who has hypotension (88/55 mm Hg), bradycardia (55/min), and collapse. Assesses for electrolyte disturbances, arrhythmia, hypoglycemia, dehydration, and other complications of severe malnutrition, and decides on admission level of care.
+ Member 2 (Internal Medicine or Adolescent/Young Adult Medicine Physician): Evaluates the medical sequelae of anorexia nervosa, including ECG (QTc, bradyarrhythmia), refeeding risk, electrolytes (potassium, magnesium, phosphate), bone health, and organ function. Determines whether medical instability requires inpatient care and monitoring.
+ Member 3 (Psychiatric Liaison Consultant): Screens for the eating disorder and comorbid depression, anxiety, or suicidality. Performs an initial assessment of the patient's insight, denial of illness ("I'm a fatty"), and decision
+
+Group 3 -  Eating Disorder Treatment Team (EDTT)**
+ Member 1 (Eating Disorder Psychiatrist (Lead)): Develops the long
+ Member 2 (Clinical Psychologist Trained in CBT): E (Enhanced Cognitive
+ Member 3 (Registered Dietitian Specializing in Eating Disorders): Designs a structured, gradual refeeding and nutrition plan with the patient, monitors intake and weight, and addresses fear foods and meal refusal. Coordinates with the medical team to prevent refeeding syndrome.
+
+Group 4 -  Final Review and Decision Team (FRDT)**
+ Member 1 (Senior Consultant Psychiatrist and Senior Consultant Internist (Co): Leads)
+ Member 2 (Mental Health Law and Ethics Specialist (Clinical Ethicist)): Advises on the patient's capacity to refuse treatment, the legal and ethical basis for any involuntary admission or enteral feeding, and the balance between autonomy and the duty of care in a young adult with anorexia nervosa and medical instability.
+ Member 3 (Clinical Pharmacist): Reviews the evidence and safety profile of the pharmacological options under consideration, including the limited role of appetite stimulants and antidepressants in anorexia nervosa, potential drug interactions, and QT
+
+
+===== medqa-test-1036 =====
+
+===== medqa-test-579 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (🧑‍⚕️ 1. Endocrinologist): Specializes in calcium, parathyroid, and metabolic bone disorders, including the evaluation and management of hypercalcemia and skeletal complications.
+Agent 2 (👨🏻‍⚕️ 2. Musculoskeletal Radiologist): Interprets skeletal imaging and characterizes bone lesions by their pattern of destruction, margins, matrix, and expansion.
+Agent 3 (👨‍⚕️ 3. Orthopedic Oncologist): Diagnoses and manages primary and secondary bone lesions, including benign and metabolic lesions that mimic tumors.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                           moderator (👨‍⚖️)                                                   
+               ┌───────────────────┴────────────────┐                                         
+  Orthopedic Oncologist (👨‍⚕️)           Endocrinologist (🧑‍⚕️)                               
+                                              └──────────────────────┐                        
+                                                    Musculoskeletal Radiologist (👨🏻‍⚕️)       
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (🧑‍⚕️ endocrinologist): 🤐
+ Agent 2 (👨🏻‍⚕️ musculoskeletal radiologist) -> Agent 1 (🧑‍⚕️ endocrinologist) : **My expertise:** I'm a musculoskeletal radiologist. I characterize bone lesions by their zone of transition, margins, matrix, cortex, periosteal reaction, and expansion, and I know how metabolic conditions such as hyperparathyroidism appear on imaging.
+
+**Message to the endocrinologist:**
+
+I agree that this patient has primary hyperparathyroidism, but I still favor option (A) for the right hip radiograph.
+
+- Subperiosteal resorption is the classic early sign of hyperparathyroidism, but it is most typical of the phalanges, distal clavicles, and radial aspects of the long bones. It is not the usual finding at the proximal femur.
+- With focal hip pain, the radiographic correlate is more likely a brown tumor, which is a focal osteoclastic lesion. On radiograph it appears as a well-defined, expansile, lytic lesion with a thin sclerotic rim. That is what option (A) describes.
+- Option (B) describes diffuse medullary destruction with periosteal elevation, which is less specific for a hip lesion and does not capture the expansile, well-marginated pattern of a brown tumor.
+
+I'd welcome your view if you're seeing diffuse rather than focal disease, or if you've seen periosteal elevation at the hip in this condition. Otherwise, I think (A) is the better answer, and the workup should include a PTH level and neck imaging for the adenoma.
+ Agent 3 (👨‍⚕️ orthopedic oncologist) -> Agent 1 (🧑‍⚕️ endocrinologist) : **Reminder of my expertise:** I'm an orthopedic oncologist. I evaluate primary and secondary bone lesions, including metabolic lesions that mimic tumors such as brown tumors, fibrous dysplasia, and osteomyelitis. I weigh imaging patterns against the clinical picture and decide when biopsy or surgery is needed.
+
+**To the endocrinologist:**
+
+I agree that this is primary hyperparathyroidism with PTH-driven bone resorption, and that subperiosteal resorption is a real hallmark of the disease. I still think **(A) expansile lytic lesion with thin sclerotic margins** is the better answer for this right hip radiograph, for three reasons:
+
+1. **Location and pattern:** Subperiosteal resorption is characteristically seen in the phalanges, radial side of the middle phalanges, distal clavicles, and skull. It is not a typical hip finding. A focal hip lesion in this setting is a brown tumor.
+2. **Option (B) describes an aggressive periosteal reaction:** "Medullary destruction with elevated periosteum" implies a periosteal response to a destructive process. That is more typical of osteomyelitis, Ewing sarcoma, or a pathologic fracture with hemorrhage than of a hyperparathyroid lesion.
+3. **Brown tumors are expansile and well defined:** They are the focal manifestation of osteoclastic activity and usually have a thin sclerotic rim, which matches (A).
+
+I'd accept (B) if the radiologist shows a generalized subperiosteal pattern elsewhere in the skeleton. For the hip itself, I'm confident in (A). We should also confirm the diagnosis with PTH and parathyroid localization, and consider stopping hydrochlorothiazide, which can aggravate hypercalcemia.
+|_Turn 2
+ Agent 1 (🧑‍⚕️ endocrinologist): 🤐
+ Agent 2 (👨🏻‍⚕️ musculoskeletal radiologist) -> Agent 1 (🧑‍⚕️ endocrinologist) : **My expertise:** I'm a musculoskeletal radiologist. I characterize bone lesions by zone of transition, margins, matrix, cortex, periosteal reaction, and expansion, and I know how metabolic bone disease such as hyperparathyroidism appears on imaging.
+
+**Message to the endocrinologist:**
+
+We agree on the diagnosis of primary hyperparathyroidism. Our disagreement is only about what the right hip radiograph would show, and I think the answer is (A).
+
+- Your option (B) describes diffuse medullary destruction with periosteal elevation. That pattern is real in hyperparathyroidism, but it is most typical of the phalanges, distal clavicles, and radial aspects of the long bones, not the proximal femur.
+- The patient has focal hip pain, which fits a brown tumor better than diffuse disease. On radiograph, a brown tumor is a well-defined, expansile, lytic lesion with a thin sclerotic rim, which is exactly what (A) describes.
+- The orthopedic oncologist reached the same conclusion independently, which supports this reading.
+
+If you're seeing diffuse hip involvement with periosteal elevation in this patient, please tell me what you're basing that on, since it would change my view. Otherwise, I'd keep (A) as the best answer and carry forward the same workup: a PTH level, neck imaging for the adenoma, and biopsy only if the hip lesion looks atypical.
+ Agent 3 (👨‍⚕️ orthopedic oncologist): 🤐
+|_Turn 3
+ Agent 1 (🧑‍⚕️ endocrinologist): 🤐
+ Agent 2 (👨🏻‍⚕️ musculoskeletal radiologist): 🤐
+ Agent 3 (👨‍⚕️ orthopedic oncologist): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (🧑‍⚕️) | Agent 2 (👨🏻‍⚕️) | Agent 3 (👨‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (🧑‍⚕️) |              |  ✋ (1<-2)   |  ✋ (1<-3)   |
+|              |              |              |              |
+| Agent 2 (👨🏻‍⚕️) |  ✋ (2->1)   |              |              |
+|              |              |              |              |
+| Agent 3 (👨‍⚕️) |  ✋ (3->1)   |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: '**Answer: (A) Expansile lytic lesion with thin sclerotic margins**\n\n**Vote tally:**\n- Endocrinologist: (A) (revised from (B) after team input)\n- Musculoskeletal radiologist: (A)\n- Orthopedic oncologist: (A)\n\nResult: 3 of 3 final answers agree on (A).\n\n**Basis:** The labs (Ca²⁺ 11.2 mg/dL, phosphate 2.3 mg/dL), nephrolithiasis, and fragility fractures indicate primary hyperparathyroidism with PTH-driven osteoclastic resorption. The focal right hip pain fits a brown tumor (focal osteitis fibrosa cystica), which typically appears on radiograph as a well-defined, expansile lytic lesion, often with a thin sclerotic rim. Subperiosteal resorption (B) is classic for generalized osteitis fibrosa but is most typical of the phalanges, distal clavicles, and skull. Option (C) suggests an aggressive malignancy, and (D) describes a histologic rather than radiographic finding.'}
+
+
+===== medqa-test-464 =====
+[INFO] Step 1. Expert Recruitment
+Agent 1 (🧑🏿‍⚕️ 1. Psychiatrist (Consultation): Liaison Psychiatry)
+Agent 2 (👨🏽‍⚕️ 2. Obstetrician): Gynecologist
+Agent 3 (👩🏼‍⚕️ 3. Emergency Medicine Physician): Specializes in rapid evaluation and stabilization of acute presentations, including patient safety and behavioral emergencies in the emergency department.
+
+[INFO] Step 2. Collaborative Decision Making
+[INFO] Step 2.1. Hierarchy Selection
+                   moderator (👨‍⚖️)                                                           
+           ┌───────────────┴──────────────────────┐                                           
+  Obstetrician (👨🏽‍⚕️)           Psychiatrist (Consultation (🧑🏿‍⚕️)                           
+                                         └───────────────────────┐                            
+                                                Emergency Medicine Physician (👩🏼‍⚕️)          
+
+[INFO] Step 2.2. Participatory Debate
+== Round 1 ==
+|_Turn 1
+ Agent 1 (🧑🏿‍⚕️ psychiatrist (consultation) -> Agent 3 (👩🏼‍⚕️ emergency medicine physician) : **My expertise (consultation-liaison psychiatry):** psychiatric assessment of medically ill patients, including delirium, depression, and dementia; capacity evaluation; psychotropic management in medical settings; suicide and self-harm risk in hospital; substance withdrawal; behavioral emergencies and de-escalation; and adjustment reactions to serious medical events, including pregnancy loss.
+
+**To the emergency medicine physician:**
+
+I agree with you that the picture points to borderline personality disorder among the options. Splitting, self-harm, and property destruction after a brief shift in how she views her caregivers fit that pattern better than normal grief or PTSD, and antisocial personality disorder doesn't explain the fear-driven idealization.
+
+Before we commit, I'd ask you to check two things that could change the picture. First, has she been given sedatives or opioids, or is she intoxicated or withdrawing? Second, is her attention and orientation intact? Agitation with self-harm in an ED patient can be substance- or delirium-driven, and those need to be excluded first.
+
+Your ED assessment is the right place to document the self-harm, confirm she's safe to remain on her current observation level, and place a psychiatry consult. I'd recommend we record this as a provisional working impression, "suspected borderline personality disorder, pending longitudinal assessment," and not as a settled diagnosis. Personality pathology is confirmed over time, and an early label can shape how staff and the obstetric team respond to her, which matters for her grief care and consent discussions.
+ Agent 2 (👨🏽‍⚕️ obstetrician): 🤐
+ Agent 3 (👩🏼‍⚕️ emergency medicine physician): 🤐
+|_Turn 2
+ Agent 1 (🧑🏿‍⚕️ psychiatrist (consultation): 🤐
+ Agent 2 (👨🏽‍⚕️ obstetrician): 🤐
+ Agent 3 (👩🏼‍⚕️ emergency medicine physician): 🤐
+
+Interaction Log
++--------------+--------------+--------------+--------------+
+|              | Agent 1 (🧑🏿‍⚕️) | Agent 2 (👨🏽‍⚕️) | Agent 3 (👩🏼‍⚕️) |
++--------------+--------------+--------------+--------------+
+| Agent 1 (🧑🏿‍⚕️) |              |              |  ✋ (1->3)   |
+|              |              |              |              |
+| Agent 2 (👨🏽‍⚕️) |              |              |              |
+|              |              |              |              |
+| Agent 3 (👩🏼‍⚕️) |  ✋ (3<-1)   |              |              |
++--------------+--------------+--------------+--------------+
+
+[INFO] Step 3. Final Decision
+👨‍⚖️ moderator's final decision (by majority vote): {0.0: '**Answer: B) Borderline personality disorder**\n\nAll three expert opinions (psychiatrist, obstetrician, and emergency physician) chose B, so the majority vote is unanimous. The supporting features are:\n\n- **Splitting:** She rapidly shifts from idealizing the staff ("saving her baby") to devaluing them ("incompetent, evil").\n- **Self-harm and impulsive aggression:** New wrist lacerations and destroyed equipment go beyond an expected grief reaction.\n- **Alternatives fit poorly:** Antisocial personality disorder requires pervasive disregard for others\' rights, which is not described. PTSD requires a qualifying trauma and intrusion, avoidance, or hyperarousal symptoms, none of which are present.\n\nThis is a provisional diagnosis. Intoxication, withdrawal, and delirium from her substance use must be excluded, and personality disorder requires longitudinal confirmation. The immediate priorities are a suicide and self-harm risk assessment, a safety plan with appropriate observation, management of the miscarriage, and psychiatric consultation.'}
+
+
+===== medqa-test-541 =====
+
+===== medqa-test-366 =====
+
+===== medqa-test-917 =====
+[INFO] Step 1. Expert Recruitment
+
+===== medqa-test-135 =====
+
+===== medqa-test-1081 =====
+
+===== medqa-test-636 =====

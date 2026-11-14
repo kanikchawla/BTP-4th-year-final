@@ -1,0 +1,17 @@
+[run] claude-haiku-5-5__medqa_en__zeroshot-light__cf-none__s0__shard10of10: 15 questions, 0 already done -> /Users/kaniklchawla/Desktop/BTP-4th year/btp_experiments/btp_code/results/claude-haiku-5-5__medqa_en__zeroshot-light__cf-none__s0__shard10of10.jsonl
+[medqa-test-278] none         pred=C gold=A calls=1 tok=1117 
+[medqa-test-26] none         pred=D gold=D calls=1 tok=681 
+[medqa-test-475] none         pred=D gold=D calls=1 tok=833 
+[medqa-test-694] none         pred=A gold=A calls=1 tok=904 
+[medqa-test-101] none         pred=A gold=A calls=1 tok=628 
+[medqa-test-756] none         pred=B gold=B calls=1 tok=800 
+[medqa-test-340] none         pred=D gold=D calls=1 tok=1765 
+[medqa-test-1159] none         pred=A gold=A calls=1 tok=665 
+[medqa-test-116] none         pred=C gold=C calls=1 tok=1047 
+[medqa-test-1054] none         pred=A gold=A calls=1 tok=1009 
+[medqa-test-117] none         pred=C gold=C calls=1 tok=1402 
+[medqa-test-449] none         pred=B gold=B calls=1 tok=657 
+[medqa-test-460] none         pred=A gold=A calls=1 tok=992 
+[medqa-test-1248] none         pred=D gold=D calls=1 tok=782 
+[medqa-test-928] none         pred=B gold=B calls=1 tok=888 
+[run_sharded] exit 0 after attempt 1
