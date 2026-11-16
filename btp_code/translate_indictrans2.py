@@ -48,6 +48,8 @@ p.add_argument("--en_indic", default="ai4bharat/indictrans2-en-indic-1B")
 p.add_argument("--indic_en", default="ai4bharat/indictrans2-indic-en-1B")
 p.add_argument("--tgt", default="hin_Deva")
 p.add_argument("--batch", type=int, default=16)
+p.add_argument("--name", default="medmcqa",
+               help="output prefix: <name>_hi_native, <name>_hi_tt, <name>_translation_quality.jsonl, <name>_spotcheck.csv")
 args = p.parse_args()
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 ip = IndicProcessor(inference=True)
@@ -109,17 +111,17 @@ for i, r in enumerate(rows):
                         chrf_all=chrf.sentence_score(bt_all, [src_all]).score,
                         bleu_all=bleu.sentence_score(bt_all, [src_all]).score))
 
-for name, data in [("medmcqa_hi_native", native), ("medmcqa_hi_tt", tt)]:
+for name, data in [(f"{args.name}_hi_native", native), (f"{args.name}_hi_tt", tt)]:
     d = os.path.join(args.out_root, name); os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "test.jsonl"), "w", encoding="utf-8") as f:
         for r in data:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     shutil.copy(os.path.join(args.src, "train.jsonl"), os.path.join(d, "train.jsonl"))
-with open(os.path.join(args.out_root, "medmcqa_translation_quality.jsonl"), "w") as f:
+with open(os.path.join(args.out_root, f"{args.name}_translation_quality.jsonl"), "w") as f:
     for q in quality:
         f.write(json.dumps(q) + "\n")
 
-with open(os.path.join(args.out_root, "medmcqa_spotcheck.csv"), "w", newline="", encoding="utf-8") as f:
+with open(os.path.join(args.out_root, f"{args.name}_spotcheck.csv"), "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["id", "english", "hindi", "back_translation", "adequacy_1to5", "clinically_meaningful_error_Y_N", "notes"])
     for i in random.Random(0).sample(range(n), min(50, n)):

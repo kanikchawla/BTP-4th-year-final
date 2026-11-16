@@ -137,3 +137,39 @@ budget. All crashes are counted as wrong and reported; the crash rate is reporte
 - Error analysis covers all 21 wrong answers of the Sarvam adaptive+Catfish Hindi translate-test run (40 questions),
   not 30: the run has only 21 wrong answers.
 - One parser miss in that run: '**Answer:** (D)' was read as an earlier '(A)' (counted wrong, as frozen).
+
+## Follow-up study: Bilingual Consensus (new method, student decision 2026-11-16)
+**STATUS: NOT RUN.** The student chose the zero-cost option (no new API calls), so the design below was
+never executed; `bilingual.py` / `bilingual_eval.py` were only tested with the free mock backend. It is kept here
+as future work. The zero-cost analysis that WAS done is described in the next section.
+
+Motivation, from the main Haiku Hindi runs (headroom check only, nothing tuned on them): Hindi-native and
+translate-test zero-shot disagree on 34/150 questions; a perfect tie-breaker would give 131/150 (87.3%) vs 79.3%.
+
+**Pre-registered design (written before any real API call of this study):**
+- Method (`bilingual.py --method consensus`): zero-shot on the Hindi question + zero-shot on its IndicTrans2
+  back-translation (same prompts as the main zero-shot runs); if the letters agree, done (2 calls); otherwise a
+  3rd call reads both versions and decides. Tie-breaker variants: `blind` (both texts only) and `hinted`
+  (also told the two earlier answers). Backbone: Claude Haiku 5.5 only (Sarvam excluded: budget, parser issue).
+- Control (`--method selfcons`): 3 zero-shot samples on the Hindi question, majority vote. It answers
+  "is any gain just from more calls?".
+- **New data** (`make_hindi_splits.py`, seed 2026+2, MedMCQA validation, excluding the 150 main test items):
+  `medmcqa_bdev_*` 100 DEV questions (design and choice of tie-breaker variant ONLY) and `medmcqa_fresh_*`
+  150 FRESH test questions, translated with the same IndicTrans2 dist-200M models
+  (`translate_indictrans2.py --name`, a backward-compatible output-prefix option; earlier data untouched).
+- Rule: choose the tie-breaker variant on dev (higher dev accuracy; ties -> `blind`, the simpler one), freeze
+  the code and record the commit, then run consensus + selfcons ONCE on the fresh set and report the result
+  whichever way it goes. Primary test: consensus vs Hindi zero-shot, exact McNemar, same questions.
+- Results go to new folders (`results_bdev/`, `results_fresh/`); `results/` is not touched.
+
+## Zero-cost post-hoc agreement analysis (2026-11-16)
+`agreement_analysis.py` -> `results_posthoc/agreement_analysis.txt`. No API calls; reads the existing Hindi
+zero-shot runs only. POST-HOC/EXPLORATORY: the 150 questions were already inspected, so this is reported as
+analysis, not as a new tuned method. Rules have no parameter fitted to correctness (chrF++ threshold = mean, 65.3).
+- A (agreement as a confidence signal): Haiku's Hindi and English readings agree on 116/150 questions and are then
+  86.2% correct (vs 79.3% overall; Hindi-reading accuracy agree vs disagree, Fisher p=0.00043). Sarvam: agree on
+  90/150, 84.4% correct (vs 59.3% / 66.0%). Here 'agree' requires a parsed letter, so Sarvam's count differs from
+  the earlier headroom check (95), which also counted two unparsed answers as agreeing.
+- B (translation-quality gate on disagreements) and C (4-reading cross-model vote) do NOT beat the best single
+  reading: Haiku 78.7% vs 79.3% (p=1.0), Sarvam 63.3% vs 66.0% translate-test (p=0.50), vote 78.7% (p=1.0).
+- New data folders `medmcqa_bdev_*` and `medmcqa_fresh_*` (made by `make_hindi_splits.py`) are unused.

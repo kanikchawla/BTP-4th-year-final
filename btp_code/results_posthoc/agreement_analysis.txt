@@ -1,0 +1,31 @@
+POST-HOC analysis, no API calls. n=150 questions; label-free chrF++ threshold = mean = 65.3
+
+== Haiku
+  Hindi zero-shot (all)          119/150 = 79.3% [95% CI 72.2-85.0]
+  English tt zero-shot (all)     112/150 = 74.7% [95% CI 67.2-81.0]
+  A  readings agree on           116/150 = 77.3% of questions
+     accuracy when they agree    100/116 = 86.2% [95% CI 78.8-91.3]
+     Hindi reading when they disagree   19/34 = 55.9% [95% CI 39.5-71.1]
+     English reading when they disagree 12/34 = 35.3% [95% CI 21.5-52.1]
+     Hindi-reading accuracy, agree vs disagree: Fisher exact p=0.00043
+  B  quality gate (English used on 12/34 disagreements)   118/150 = 78.7% [95% CI 71.4-84.5]
+     vs Hindi zero-shot: 78.7% vs 79.3%  exact McNemar p=1.0000
+     vs English zero-shot: 78.7% vs 74.7%  exact McNemar p=0.2632
+
+== Sarvam
+  Hindi zero-shot (all)          89/150 = 59.3% [95% CI 51.3-66.9]
+  English tt zero-shot (all)     99/150 = 66.0% [95% CI 58.1-73.1]
+  A  readings agree on           90/150 = 60.0% of questions
+     accuracy when they agree    76/90 = 84.4% [95% CI 75.6-90.5]
+     Hindi reading when they disagree   13/60 = 21.7% [95% CI 13.1-33.6]
+     English reading when they disagree 23/60 = 38.3% [95% CI 27.1-51.0]
+     Hindi-reading accuracy, agree vs disagree: Fisher exact p=7.5e-15
+  B  quality gate (English used on 27/60 disagreements)   95/150 = 63.3% [95% CI 55.4-70.6]
+     vs Hindi zero-shot: 63.3% vs 59.3%  exact McNemar p=0.2101
+     vs English zero-shot: 63.3% vs 66.0%  exact McNemar p=0.5034
+
+== C  cross-model 4-reading vote   118/150 = 78.7% [95% CI 71.4-84.5]
+     vs Haiku Hindi: 78.7% vs 79.3%  exact McNemar p=1.0000
+     vs Haiku English: 78.7% vs 74.7%  exact McNemar p=0.3269
+     vs Sarvam Hindi: 78.7% vs 59.3%  exact McNemar p=0.0000
+     vs Sarvam English: 78.7% vs 66.0%  exact McNemar p=0.0013
