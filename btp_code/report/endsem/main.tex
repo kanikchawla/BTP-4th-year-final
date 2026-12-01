@@ -1,0 +1,811 @@
+% =====================================================================================
+% B.Tech. Project End-Semester Report - Multi-Agent Clinical Decision-Making with Indian LLMs
+% Compile with pdfLaTeX (Overleaf default). Upload this folder (main.tex + figs/).
+% Every number in Chapter 5 is produced by scripts from btp_code/results/*.jsonl
+% (evaluate.py, make_tables.py, agreement_analysis.py, sensitivity_hindi_parser.py, make_report_figs.py).
+% =====================================================================================
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[nottoc]{tocbibind}
+\usepackage[hidelinks]{hyperref}
+
+\onehalfspacing
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small Multi-Agent Clinical Decision-Making with Indian LLMs}
+\fancyfoot[C]{\small Department of Computer Science and Engineering, NSUT}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\simple}[1]{\par\smallskip\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{In simple terms:} #1}}\par\smallskip}
+
+\begin{document}
+
+% ------------------------------------------------------------------ FRONT PAGE
+\begin{titlepage}
+\centering
+\vspace*{0.5cm}
+{\LARGE\bfseries Multi-Agent Clinical Decision-Making\\[4pt] with Indian LLMs\par}
+\vspace{0.8cm}
+{\large\bfseries B.Tech. Project (BTP) End Semester Report\par}
+\vspace{0.6cm}
+Submitted in partial fulfilment of the requirements for\\ the evaluation of the B.Tech. Major Project\par
+\vspace{0.8cm}
+By\par
+\vspace{0.4cm}
+\begin{tabular}{ll}
+\textbf{NAME OF THE STUDENT} & \textbf{ROLL NUMBER}\\
+Kanik Chawla & 2023UCM2303\\
+Shubham & 2023UCA1814\\
+Vaibhav Kumar Rajput & 2023UCA1801\\
+\end{tabular}\par
+\vspace{0.8cm}
+Under the Supervision of\par
+{\large\bfseries Prof M.P.S Bhatia\par}
+\vspace{0.8cm}
+\includegraphics[width=4cm]{figs/nsut_logo.png}\par
+\vspace{0.8cm}
+Department of Computer Science and Engineering\\
+Netaji Subhas University of Technology (NSUT)\\
+December, 2026
+\end{titlepage}
+
+% ------------------------------------------------------------------ CERTIFICATE
+\chapter*{Certificate}
+\thispagestyle{plain}
+\begin{center}\textbf{Department of Computer Science \& Engineering}\end{center}
+This is to certify that the project report entitled ``Multi-Agent Clinical Decision-Making with Indian
+Large Language Models'', submitted by Kanik Chawla (2023UCM2303), Shubham (2023UCA1814) and Vaibhav Kumar
+Rajput (2023UCA1801) to the Department of Computer Science and Engineering, Netaji Subhas University of
+Technology (NSUT), in partial fulfilment of the requirements for the evaluation of the B.Tech. Major Project,
+is a record of bona fide work carried out by them under my supervision and guidance. The matter embodied in
+this report has not been submitted elsewhere for the award of any other degree or diploma.
+
+\vspace{2cm}
+\noindent Prof MPS Bhatia\\
+Department of Computer Science \& Engineering\\
+Netaji Subhas University of Technology (NSUT)\\[1cm]
+Date:\\
+Place: New Delhi
+
+% ------------------------------------------------------------------ ACKNOWLEDGEMENT
+\chapter*{Acknowledgement}
+\thispagestyle{plain}
+We would like to express our sincere gratitude to our supervisor Prof MPS Bhatia, for continuous guidance,
+valuable suggestions and encouragement throughout the course of this project. We also thank the Department of
+Computer Science and Engineering, Netaji Subhas University of Technology (NSUT), for providing the academic
+environment necessary for carrying out this work. Finally, we acknowledge the authors of the Multi-Agent
+Conversation (MAC) framework, MDAgents, the Catfish Agent and TeamMedAgents, and the AI4Bharat team behind
+IndicTrans2, whose published work and open-source code form the foundation of this project.
+
+\vspace{1.5cm}
+\noindent\begin{tabular}{@{}l@{\hspace{2cm}}l@{\hspace{2cm}}l@{}}
+Kanik Chawla & Shubham & Vaibhav Kumar Rajput\\
+2023UCM2303 & 2023UCA1814 & 2023UCA1801\\
+\end{tabular}
+
+% ------------------------------------------------------------------ ABSTRACT
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\thispagestyle{plain}
+Multi-agent large language model (LLM) frameworks for clinical decision-making, such as the Multi-Agent
+Conversation (MAC) framework that is the base paper of this project, report that a team of LLM ``doctor
+agents'' moderated by a supervisor diagnoses better than a single LLM. These frameworks have been built and
+tested only with Western backbones (GPT-3.5, GPT-4) on English text. This project asks whether the idea
+transfers to an Indian setting: an Indian LLM as the reasoning backbone, and Hindi rather than English input.
+We built a translation-aware, complexity-adaptive multi-agent pipeline: an AI4Bharat IndicTrans2 translation
+layer, MDAgents-style routing to a single agent, a multidisciplinary team or an integrated care team, and a
+Catfish-style dissent agent that breaks premature agreement. We evaluated it with an Indian backbone
+(Sarvam-105B) and a Western backbone (Claude Haiku~5.5) on 150 MedQA questions and 150 MedMCQA questions
+machine-translated into Hindi, against a single zero-shot call, with paired exact McNemar tests.
+
+The multi-agent pipeline did \emph{not} beat a single zero-shot call on either backbone (Claude Haiku~5.5 on
+MedQA: 86.7\% zero-shot, 84.0\% MDAgents, 82.7\% with the dissent agent), while using 20--300 times more
+tokens. The dissent agent cut silent agreement from 59.5\% to 22.9\% of team discussions but did not improve
+accuracy. In English the Indian and Western backbones were equally strong (88.7\% vs 86.7\%), but in Hindi
+Sarvam-105B was much weaker (59.3\% vs 79.3\%, $p<0.001$), and translating Hindi to English first did not
+reliably help. Per-question translation quality (round-trip chrF++) predicted wrong answers ($r$ up to 0.43),
+and translation errors caused a third of the analysed failures. A zero-cost post-hoc analysis showed that when
+the model's answers to the Hindi question and to its English translation agree, accuracy rises to 86.2\%
+(Haiku) and 84.4\% (Sarvam), giving a free signal for which answers to trust and which to send to a doctor.
+We also report reproducibility problems found in the original MDAgents code. Overall, for Indian-language
+clinical AI, language and translation quality matter more than adding more agents.
+
+\medskip\noindent\textbf{Keywords:} Multi-Agent Systems, Large Language Models, Indian Language Models,
+Machine Translation, Clinical Decision Support, Dissent-Aware Aggregation.
+
+% ------------------------------------------------------------------ CONTENTS
+\tableofcontents
+\listoffigures
+\listoftables
+
+% =====================================================================================
+\chapter{Introduction}\label{ch:intro}
+% =====================================================================================
+\section{Overview}
+Clinical decision-making is a complex, high-stakes task that in real hospitals is rarely performed by one
+physician alone. A primary-care physician may resolve a routine complaint independently, escalate an uncertain
+case to a small multidisciplinary team (MDT), or route the hardest cases through several specialist teams.
+Large Language Models (LLMs) now score well on medical licensing-exam benchmarks, which has motivated a large
+body of work on LLM \emph{agents} that collaborate, argue and reach consensus in a way that mirrors this
+real-world process \cite{chen2025mac,kim2024mdagents,wang2025catfish,mishra2026teammedagents,tang2024medagents}.
+
+The base paper of this project, Chen et al.\ \cite{chen2025mac} (npj Digital Medicine, 2025), introduces the
+\textbf{Multi-Agent Conversation (MAC)} framework, inspired by clinical MDT meetings: several doctor agents
+discuss a case under a supervisor agent until they agree. On 302 rare-disease cases, MAC with GPT-4 diagnosed
+clearly better than GPT-4 alone, and better than Chain-of-Thought, Self-Refine and Self-Consistency prompting.
+Supplementary frameworks extend this idea: MDAgents \cite{kim2024mdagents} decides \emph{how much} teamwork a
+question needs, the Catfish Agent \cite{wang2025catfish} adds a dissenting agent to stop agents agreeing too
+quickly (``silent agreement''), and TeamMedAgents \cite{mishra2026teammedagents} applies teamwork theory.
+
+All of these frameworks were built and evaluated only with Western LLMs (GPT-3.5, GPT-4, GPT-4o, Gemini) on
+English text. India, with more than 1.4 billion people and 22 scheduled languages, now has Indian LLMs such as
+Sarvam and Krutrim \cite{sarvam1,krutrim2025} and translation infrastructure such as AI4Bharat's IndicTrans2
+\cite{gala2023indictrans2}. Whether multi-agent clinical reasoning transfers to this setting has not been
+studied. This project builds such a pipeline, runs it, and reports what works and what does not.
+
+\section{Motivation}
+\subsection{Why multi-agent clinical reasoning}
+A single LLM tends to commit to an answer early and does not represent the different viewpoints of a real
+consultation. The base paper shows that a moderated conversation between doctor agents improves diagnosis over
+single models \cite{chen2025mac}; MDAgents shows that adapting team size to question difficulty controls cost
+\cite{kim2024mdagents}; and the Catfish Agent shows that agent teams often fail through silent agreement
+\cite{wang2025catfish}. These findings motivate building on this family of methods.
+
+\subsection{Why Indian LLMs}
+Patients in Tier-2/3 cities and rural health centres often describe symptoms in Hindi or another regional
+language. Indian LLMs are trained on Indic-heavy data with tokenisers designed for Indian scripts, so a
+collaboration protocol tuned on GPT-4 may not transfer unchanged. Domestically hosted Indian models can also
+reduce cost and keep patient data within national infrastructure.
+
+\subsection{Why a translation layer}
+A Hindi query must either be handled by the backbone's own multilingual ability or be machine-translated into
+English first. Translation could help, by letting every agent reason in the model's strongest language, or hurt,
+by introducing errors. Which effect wins has to be measured.
+
+\subsection{Practical impact}
+A validated, translation-aware multi-agent pipeline could act as a low-cost triage and second-opinion layer for
+tele-health services in Indian languages, supporting, not replacing, clinicians. Equally valuable is knowing
+\emph{when it does not help}, so that resources go to what actually improves Indian-language medical AI.
+
+\section{Objective}
+\begin{enumerate}
+\item Build an MDT-style multi-agent clinical decision pipeline, following the base paper's doctor-team design
+with MDAgents complexity routing, that runs on an Indian LLM backbone.
+\item Add an IndicTrans2 translation layer for Hindi queries and compare it with giving Hindi directly to the
+backbone.
+\item Add a Catfish-style dissent agent and measure whether it reduces silent agreement and improves accuracy.
+\item Evaluate everything on MedQA and Hindi MedMCQA against a single zero-shot call, with an Indian and a
+Western backbone, using paired significance tests.
+\item Measure whether per-question translation quality predicts wrong answers.
+\end{enumerate}
+
+% =====================================================================================
+\chapter{Literature Survey}\label{ch:lit}
+% =====================================================================================
+This chapter reviews the base paper, the supplementary multi-agent frameworks, Indian LLMs and Indian-language
+translation and evaluation resources, and then states the problem addressed.
+
+\section{Change of base paper}
+In the mid-semester report the base paper was MDAgents \cite{kim2024mdagents}. For the final phase the base
+paper is \textbf{Chen et al., ``Enhancing diagnostic capability with multi-agents conversational large language
+models'', npj Digital Medicine 8:159 (2025)} \cite{chen2025mac}. The reason is that MAC is the clearest, peer-reviewed
+statement of the idea this project tests, that a moderated team of LLM doctors reasons better than one LLM, and
+it is the paper whose central claim our experiments check most directly. MDAgents, the Catfish Agent and
+TeamMedAgents are now treated as \textbf{supplementary papers}: they supply the specific mechanisms our pipeline
+implements (complexity routing, the dissent agent) and the open-source code we build on.
+
+\section{Base paper: Multi-Agent Conversation (MAC) framework}
+Chen et al.\ \cite{chen2025mac} build MAC on the AutoGen library \cite{wu2023autogen}. An \emph{admin agent}
+presents the patient's case, a \emph{supervisor agent} starts and moderates the discussion, and several
+\emph{doctor agents} discuss the case; the conversation stops when the supervisor judges that consensus is reached
+or after at most 13 rounds. The authors curated 302 rare-disease cases from 33 disease categories (Orphanet,
+case reports from Medline published after January 2022), each presented as a primary consultation (limited
+information) and a follow-up consultation (full test results).
+
+Key findings: (i) MAC significantly outperformed GPT-3.5 and GPT-4 alone; with GPT-4 and four doctor agents,
+most-likely-diagnosis accuracy in primary consultation rose from 19.65\% (GPT-4 alone) to 34.11\%, and in
+follow-up from 37.86\% to 53.86\%; (ii) four doctor agents were best, three almost as good, and five slightly
+worse; (iii) removing the supervisor lowered accuracy; (iv) assigning case-specific specialties to the doctors
+did not help; (v) MAC beat Chain-of-Thought, Self-Refine and Self-Consistency, but also produced the most output
+tokens, and adding more conversation rounds raised tokens without improving accuracy; (vi) cost was about
+US\$0.12--0.17 per case with GPT-4.
+
+\textbf{Limitations relevant to us:} only Western, non-reasoning backbones (GPT-3.5, GPT-4, GPT-4o-mini); English
+cases only; open-ended diagnosis graded by the authors rather than a public multiple-choice benchmark; and no test
+of whether the gain survives when the single-model baseline is a modern reasoning model.
+
+\section{Supplementary papers: multi-agent frameworks}
+\textbf{MDAgents} (Kim et al., NeurIPS 2024) \cite{kim2024mdagents}: a moderator classifies each query as low,
+moderate or high complexity and routes it to a single Primary Care Clinician (PCC) agent, a Multidisciplinary
+Team (MDT) that debates over rounds (the same idea as MAC's doctor team), or an Integrated Care Team (ICT) of
+specialist sub-teams. With GPT-4 it won on 7 of 10 benchmarks while using fewer calls than fixed-size teams.
+Its public code is the implementation base of our pipeline.
+
+\textbf{Catfish Agent} (Wang et al., 2025) \cite{wang2025catfish}: identifies \emph{silent agreement}, where agents
+converge on an answer without real debate (over 61\% of cases on MedQA/PubMedQA), and adds a dissenting
+``catfish'' agent whose involvement grows with case difficulty and whose tone (mild to strong) scales with how
+quickly the team converges.
+
+\textbf{TeamMedAgents} (Mishra et al., 2026) \cite{mishra2026teammedagents}: implements the ``Big Five''
+teamwork model (shared mental models, leadership, team orientation, mutual trust, mutual monitoring) in a
+four-phase pipeline with trust-weighted aggregation, and matches or beats MDAgents on small backbones at
+2.1--7.6$\times$ fewer tokens.
+
+\textbf{Others:} MedAgents \cite{tang2024medagents} (role-playing consultation with consensus voting), AutoGen
+\cite{wu2023autogen} (conversable-agent library used by MAC), DynamiCare \cite{shang2025dynamicare},
+ClinicalAgents \cite{ge2026clinicalagents} and AgentRx \cite{aljorf2026agentrx}.
+
+\section{Indian large language models}
+Sarvam-1 \cite{sarvam1} is a 2B-parameter model trained on about 2 trillion Indic tokens with a low-fertility
+tokenizer for ten Indian languages. Sarvam's current API serves the larger reasoning model Sarvam-105B
+\cite{sarvamapi}, which this project uses. Krutrim \cite{krutrim2025} is a multilingual foundation model trained on
+over 2 trillion tokens with Hinglish support. Neither had been evaluated as the backbone of a multi-agent clinical
+pipeline.
+
+\section{Machine translation and evaluation resources for Indian languages}
+IndicTrans2 \cite{gala2023indictrans2} is an open encoder--decoder model covering all 22 scheduled Indian
+languages in both directions; we use its distilled 200M-parameter versions. MILU \cite{verma2025milu} evaluates
+45 LLMs on more than 150,000 India-specific questions in 11 languages and finds a clear accuracy drop for
+lower-resource languages. Indic-QA \cite{singh2025indicqa} finds that translate-test (translating to English
+first) often beats native prompting. MedQA \cite{jin2021medqa} (USMLE questions) and MedMCQA \cite{pal2022medmcqa}
+(194k questions from Indian AIIMS/NEET-PG exams) are our benchmarks.
+
+\section{Literature survey summary}
+\small
+\begin{longtable}{@{}p{0.4cm}P{2.2cm}P{1.8cm}P{3.0cm}P{3.1cm}P{2.9cm}@{}}
+\caption{Literature survey summary. Paper 1 is the base paper; papers 2--4 are supplementary.}\label{tab:lit}\\
+\toprule
+No. & Author(s) / Year & Framework & Methodology & Key findings & Limitation / gap\\\midrule
+\endfirsthead
+\toprule
+No. & Author(s) / Year & Framework & Methodology & Key findings & Limitation / gap\\\midrule
+\endhead
+1 & Chen et al.\ (2025) \cite{chen2025mac} \textbf{[base]} & MAC & Supervisor + 2--5 doctor agents converse until consensus (AutoGen) & Beats GPT-3.5/GPT-4 alone and CoT, Self-Refine, Self-Consistency on 302 rare-disease cases & Western, non-reasoning models; English only; no adaptive routing or dissent agent\\
+2 & Kim et al.\ (2024) \cite{kim2024mdagents} & MDAgents & Complexity-adaptive routing to PCC / MDT / ICT & Wins 7/10 benchmarks with GPT-4; fewer calls & Western LLMs; English only; no dissent check\\
+3 & Wang et al.\ (2025) \cite{wang2025catfish} & Catfish Agent & Tone-calibrated dissent agent against silent agreement & Silent agreement $>$61\%; dissent improves accuracy & Western backbones; no Indic evaluation\\
+4 & Mishra et al.\ (2026) \cite{mishra2026teammedagents} & TeamMed\-Agents & Big-Five teamwork mechanisms; trust-weighted Borda & Matches/beats MDAgents on small models; 2.1--7.6$\times$ fewer tokens & No dissent check; no Indian LLM or language\\
+5 & Tang et al.\ (2024) \cite{tang2024medagents} & MedAgents & Role-playing consultation; consensus voting & Better zero-shot medical QA with GPT-3.5/4 & No routing; prone to premature agreement\\
+6 & Wu et al.\ (2023) \cite{wu2023autogen} & AutoGen & Generic conversable-agent framework & Basis of MAC and many others & Not clinical; no Indic support\\
+7 & Singhal et al.\ (2023) \cite{singhal2023medpalm} & Med-PaLM & Instruction-tuned prompting on medical exams & General LLMs encode clinical knowledge & Single agent; Western-centric\\
+8 & Jin et al.\ (2021) \cite{jin2021medqa} & MedQA & USMLE-style MCQ benchmark & Standard clinical-reasoning benchmark & English only\\
+9 & Pal et al.\ (2022) \cite{pal2022medmcqa} & MedMCQA & 194k MCQs from AIIMS/NEET-PG & India-grounded medical QA & English only\\
+10 & Gala et al.\ (2023) \cite{gala2023indictrans2} & IndicTrans2 & Encoder--decoder MT for 22 languages & First open MT for all scheduled languages & Never tested inside agent pipelines\\
+11 & Sarvam AI (2024) \cite{sarvam1} & Sarvam-1 & 2B Indic LLM, $\approx$2T tokens & Beats similar-size models on IndicGenBench & Not tested as agent backbone\\
+12 & Krutrim AI Labs (2025) \cite{krutrim2025} & Krutrim & Multilingual model, $>$2T tokens & Hinglish support & No clinical evaluation\\
+13 & Verma et al.\ (2025) \cite{verma2025milu} & MILU & 45 LLMs on 150k India-specific MCQs & Large drop for low-resource languages & Not clinical; no agents\\
+14 & Shang et al.\ (2025) \cite{shang2025dynamicare} & DynamiCare & Dynamic multi-agent loop on MIMIC-III simulations & Interactive multi-round diagnosis benchmark & English; Western backbones\\
+15 & Singh et al.\ (2025) \cite{singh2025indicqa} & Indic-QA & QA in 11 Indic languages; translate-test vs native & Translate-test often better & General QA; no agents\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\begin{table}[H]\centering\small
+\caption{Positioning of this project relative to the base paper and the supplementary frameworks.}\label{tab:position}
+\begin{tabular}{@{}P{2.7cm}P{2.6cm}P{1.8cm}P{1.8cm}P{3.4cm}@{}}\toprule
+Framework & Backbone(s) & Complexity routing & Dissent check & Indian-language support\\\midrule
+MAC \cite{chen2025mac} (base) & GPT-3.5, GPT-4, GPT-4o-mini & No & No (supervisor only) & No\\
+MDAgents \cite{kim2024mdagents} & GPT-4(V), Gemini-Pro & Yes & No & No\\
+Catfish \cite{wang2025catfish} & o3-mini, GPT-4o & Yes (inherited) & Yes & No\\
+TeamMedAgents \cite{mishra2026teammedagents} & Gemma-3-4B, GPT-4o & Implicit & Mutual monitoring & No\\
+\textbf{This project} & Sarvam-105B (Indian), Claude Haiku~5.5 (Western) & Yes & Yes & Yes (IndicTrans2 + Hindi MedMCQA)\\
+\bottomrule\end{tabular}\end{table}
+
+\section{Problem statement}\label{sec:problem}
+\subsection{Core problem}
+Multi-agent clinical LLM frameworks, from the base paper's MAC to MDAgents and the Catfish Agent, have been
+developed and validated almost only with Western backbones on English text. Two gaps follow:
+\begin{enumerate}
+\item \textbf{Backbone gap.} Collaboration and escalation have not been tested with an Indian LLM as the reasoning
+backbone, and it is not known whether the reported multi-agent gains survive with modern reasoning models.
+\item \textbf{Language gap.} The frameworks assume clean English input; it is unclear whether an explicit
+translation layer for Hindi queries helps or hurts compared with the backbone's own Hindi ability.
+\end{enumerate}
+
+\subsection{Research questions}
+\begin{itemize}
+\item \textbf{RQ1 -- Backbone transfer.} Does the adaptive multi-agent pipeline beat a single model when the
+backbone is an Indian LLM, and when it is a Western one?
+\item \textbf{RQ2 -- Translation vs native.} Does translating Hindi to English with IndicTrans2 before reasoning
+improve accuracy compared with giving the Hindi text directly to the backbone?
+\item \textbf{RQ3 -- Dissent check.} Does the Catfish dissent agent reduce silent agreement and improve accuracy?
+\item \textbf{RQ4 -- Translation quality.} Does per-question translation quality predict wrong answers?
+\end{itemize}
+
+\subsection{Input and output}
+\textbf{Input:} one multiple-choice clinical question (stem and four options) in English or Hindi.
+\textbf{Output:} the chosen option, the complexity level assigned by the moderator, a log of the discussion and
+any dissent interventions, and the cost (calls and tokens). In deployment the final answer is translated back
+into Hindi; for scoring we compare option letters, so the back-translation of answers is not evaluated.
+
+\subsection{Assumptions and constraints}
+Public datasets only (no ethics approval needed); Hindi questions are machine-translated from English MedMCQA,
+not native Hindi exam items; LLMs are accessed through paid APIs, so the experiment size is limited by a budget
+of about Rs.~600--700 and a two-day run window.
+
+% =====================================================================================
+\chapter{Objective and Methodology}\label{ch:method}
+% =====================================================================================
+\section{Primary objectives}
+The objectives of Section~1.3 are realised as one pipeline (Figure~\ref{fig:arch}) and a factorial evaluation:
+two backbones $\times$ three reasoning modes (zero-shot, MDAgents, MDAgents + Catfish) $\times$ three input
+conditions (English MedQA, Hindi native, Hindi translate-test).
+
+\section{System architecture}
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figs/architecture.jpg}
+\caption{System architecture. A patient query in Hindi either goes through IndicTrans2 (Hindi$\rightarrow$English,
+translate-then-reason) or directly to the backbone (native path). A moderator checks complexity and routes the
+question to a single PCC agent, a multidisciplinary team (MDT, the base paper's doctor-team idea) or an integrated
+care team (ICT), each with a Catfish dissent agent. A final decision step, with a moderator-level Catfish check,
+produces the answer, which is translated back to Hindi; an evaluation module logs accuracy, macro-F1, McNemar
+tests, silent agreement, calls/tokens and round-trip chrF++. In the experiments the Indian backbone is
+Sarvam-105B (Section~\ref{sec:deviations}).}\label{fig:arch}
+\end{figure}
+
+\section{Methodology}
+\subsection{Translation layer}
+English MedMCQA questions and each of their four options are translated to Hindi offline with IndicTrans2
+(English$\rightarrow$Hindi, distilled 200M model, beam size 5). This creates the \emph{Hindi native} condition. The
+Hindi text is then translated back to English with IndicTrans2 (Hindi$\rightarrow$English); this is the
+\emph{translate-test} condition, i.e.\ exactly what the agents read after the translation layer. Options are
+translated one by one so the A/B/C/D labels can never be mixed up. For every question we compute the round-trip
+chrF++ score \cite{popovic2017chrf} between the original English and the back-translation, as a per-question
+measure of translation quality (needed for RQ4).
+
+\subsection{Multi-agent reasoning framework}
+Following the base paper, the core of the pipeline is a moderated team of doctor agents. The MDT tier uses three
+expert agents (MAC found three to four doctors best) who give initial opinions, discuss for up to three rounds of
+three turns, and give final answers that a moderator combines. MDAgents adds two further tiers: a single PCC agent
+with few-shot chain-of-thought for easy questions, and an ICT of specialist sub-teams that write reports for hard
+ones. Our implementation runs the official MDAgents code unchanged on disk; a harness replaces its agent class so
+that every call goes to the chosen backbone, and fixes several bugs that affect all conditions equally
+(Section~\ref{sec:platform-fixes}).
+
+\subsection{Moderator / orchestration agent}
+The moderator classifies each question as basic, intermediate or advanced, recruits the matching team, and
+synthesises the final answer; this plays the role of MAC's supervisor agent.
+
+\subsection{Dissent-check (Catfish) layer}
+We re-implemented the Catfish Agent on top of MDAgents in two places: a critic agent inside the MDT debate that
+challenges the team when it converges too fast, and a moderator-level critic that reviews each tier's final
+decision. Its tone (mild, moderate, strong) follows how strongly the team agrees, as in \cite{wang2025catfish}.
+We call MDAgents + Catfish + translation layer \textbf{``Ours''}.
+
+\subsection{Baselines}
+\begin{itemize}
+\item \textbf{Zero-shot:} one call, ``Think briefly, then give the final answer as `Answer: X'.'' This is the
+single-model baseline that MAC compares against.
+\item \textbf{MDAgents:} the adaptive pipeline without the dissent agent.
+\end{itemize}
+
+\subsection{Evaluation methodology}
+\begin{itemize}
+\item \textbf{Accuracy} and macro-F1 with 95\% Wilson confidence intervals \cite{wilson1927}.
+\item \textbf{Paired exact McNemar tests} \cite{mcnemar1947} on identical questions for every comparison.
+\item \textbf{Silent agreement}: share of MDT questions in which no expert ever chose to speak, and the share of
+MDT errors that were silent (failure attribution), as in the Catfish paper.
+\item \textbf{Cost}: LLM calls and tokens per question, including hidden reasoning tokens.
+\item \textbf{RQ4}: point-biserial correlation between round-trip chrF++ and correctness.
+\item \textbf{Agreement check} (post-hoc, Section~\ref{sec:agreement}): accuracy when the model's answers to the
+Hindi question and to its English translation agree vs disagree.
+\end{itemize}
+
+% =====================================================================================
+\chapter{Simulation Platform and Requirements}\label{ch:platform}
+% =====================================================================================
+\section{Datasets}
+\begin{table}[H]\centering\small
+\caption{Datasets used for evaluation.}\label{tab:data}
+\begin{tabular}{@{}P{2.8cm}P{5.6cm}P{5.2cm}@{}}\toprule
+Dataset & Description & Use in this project\\\midrule
+MedQA (USMLE) \cite{jin2021medqa} & US licensing-exam questions, 4 options & 150-question seeded sample of the test split\\
+MedMCQA \cite{pal2022medmcqa} & Indian AIIMS / NEET-PG questions & 150 single-answer questions from the validation split (test answers are not public), translated to Hindi with IndicTrans2\\
+Dev set & 30 MedQA \emph{train} questions not in the few-shot pool & Prompt and parser checks only; never reported as results\\
+\bottomrule\end{tabular}\end{table}
+
+\section{Development environment}
+\begin{itemize}
+\item Python 3.12 on an Apple M1 laptop (8 GB RAM, no CUDA GPU); two virtual environments (harness and translation).
+\item Git for version control; the code was frozen at a recorded commit before the main runs.
+\item MDAgents official repository (commit \texttt{3adbd76}), unchanged on disk.
+\end{itemize}
+
+\section{LLM and translation infrastructure}
+\begin{itemize}
+\item \textbf{Indian backbone:} Sarvam-105B via the Sarvam API \cite{sarvamapi}, reasoning effort ``low'',
+max 8192 output tokens.
+\item \textbf{Western backbone:} Claude Haiku~5.5 via the Anthropic API \cite{anthropicdocs}, default settings
+(the API does not accept a custom temperature).
+\item \textbf{Translation:} IndicTrans2 distilled 200M models (en-indic and indic-en) via IndicTransToolkit and
+HuggingFace \texttt{transformers}, run locally on CPU.
+\end{itemize}
+
+\section{Evaluation and benchmarking tools}
+\begin{itemize}
+\item \texttt{scipy} for exact McNemar (binomial) tests, Fisher exact tests and point-biserial correlation;
+\texttt{scikit-learn} for macro-F1; \texttt{sacrebleu} for chrF++ and BLEU; \texttt{matplotlib} for figures.
+\item Every reported number is produced by a script from the per-question JSONL logs; nothing is typed in by hand.
+\end{itemize}
+
+\section{Simulation / evaluation protocol}
+\begin{enumerate}
+\item \textbf{Data:} seeded samples (seed 2026); Hindi made by IndicTrans2; a 50-item spot-check sheet prepared for
+a Hindi-speaking reviewer.
+\item \textbf{Dev phase:} prompts, parser and token limits were checked only on the dev set. Main finding: Sarvam's
+hidden reasoning used up the 2048-token limit and returned empty answers, so the limit was raised to 8192.
+\item \textbf{Code freeze} at a recorded commit; no harness changes after it (the Western backbone was later added
+without touching the Sarvam path).
+\item \textbf{Main runs:} one seed per run, questions sharded and run in parallel; a run stops instead of recording
+a fake answer if the API fails, and resumes later.
+\item \textbf{Analysis:} accuracy, McNemar tests, silent agreement, cost, RQ4 correlations, and an error analysis of
+21 wrong answers.
+\end{enumerate}
+
+\section{Fixes to the MDAgents code}\label{sec:platform-fixes}
+Applied identically to every condition: (1) every call goes to the chosen backbone (the original hard-codes
+gpt-3.5 and gpt-4o-mini for some roles); (2) the advanced tier had no \texttt{return}, so its answer is captured
+from the final decision call; (3) the final ICT decision maker sees every team's report; (4) when the debate stops
+early the moderator is shown each expert's answer instead of ``None''; (5) complexity is read from an explicit
+``Difficulty:'' line; (6) a per-question result logger for every dataset.
+
+\section{Deviations from the mid-semester plan}\label{sec:deviations}
+All deviations are logged in \texttt{DEVIATIONS.md} in the code repository.
+\begin{itemize}
+\item \textbf{Base paper} changed from MDAgents to MAC \cite{chen2025mac}; MDAgents, Catfish and TeamMedAgents are
+supplementary (Section~2.1).
+\item \textbf{Indian backbone:} Sarvam-105B instead of Sarvam-1/Sarvam-30B: Sarvam's API had deprecated
+Sarvam-30B and served only Sarvam-105B. Krutrim was not evaluated (budget and time).
+\item \textbf{Western backbone:} Claude Haiku~5.5 instead of GPT-4, because of available API credit. Both
+backbones are therefore \emph{reasoning} models, unlike the GPT-4 used by MAC and MDAgents.
+\item \textbf{Scale:} 150 questions per dataset, one seed, and a ``light'' debate (3 experts, 3 rounds $\times$ 3
+turns, 3 few-shot examples instead of 5, 5 $\times$ 5, 5), to fit the budget.
+\item \textbf{Reduced grid:} 6 runs per backbone. Not run: Hindi-native multi-agent runs and English MedMCQA. So
+RQ2 is compared at zero-shot level only.
+\item \textbf{Sarvam multi-agent runs use only the first 40 questions} of each set (cost: Rs.~4.5--6.6 per MDT
+question); all comparisons are paired on the same questions.
+\item \textbf{RQ4} uses per-question round-trip chrF++ instead of IndicTrans2's corpus-level IN22 scores, which
+cannot be correlated with individual questions.
+\item \textbf{Known MDAgents bug kept:} the MDT tier crashes when the recruiter writes a line in an unexpected
+format; crashed questions are scored wrong. A fix was built and tested on the dev set but not applied, to stay
+within budget.
+\end{itemize}
+
+% =====================================================================================
+\chapter{Results and Discussion}\label{ch:results}
+% =====================================================================================
+\section{What was run}
+Twelve main runs: for each backbone, zero-shot, MDAgents and Ours on 150 English MedQA questions, plus zero-shot
+on Hindi MedMCQA (native and translate-test) and Ours on Hindi translate-test. Sarvam's multi-agent runs cover the
+first 40 questions of each set. Every comparison is paired on identical questions and $p$ is an exact McNemar test.
+With $n=40$ only very large differences can be detected, so ``not significant'' means ``no evidence either way'',
+not ``no effect''. Total API cost was about Rs.~440 for Sarvam (Rs.~351 main runs + about Rs.~90 dev) and about
+US\$6.84 for Claude Haiku~5.5.
+
+\begin{table}[H]\centering\small
+\caption{Accuracy (\%) of all twelve main runs with 95\% Wilson confidence intervals, macro-F1 and cost per
+question.}\label{tab:all}
+\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Backbone & Run & $n$ & Accuracy [95\% CI] & Macro-F1 & Calls/q & Tokens/q\\\midrule
+Sarvam-105B & MedQA zero-shot & 150 & 88.7 [82.6, 92.8] & 88.7 & 1.0 & 1,278\\
+Sarvam-105B & MedQA MDAgents & 40 & 82.5 [68.0, 91.3] & 81.2 & 13.2 & 60,858\\
+Sarvam-105B & MedQA Ours & 40 & 65.0 [49.5, 77.9] & 71.0 & 23.9 & 139,420\\
+Sarvam-105B & Hindi native zero-shot & 150 & 59.3 [51.3, 66.9] & 63.4 & 1.0 & 1,752\\
+Sarvam-105B & Hindi translate-test zero-shot & 150 & 66.0 [58.1, 73.1] & 67.0 & 1.0 & 1,570\\
+Sarvam-105B & Hindi translate-test Ours & 40 & 47.5 [32.9, 62.5] & 45.2 & 10.7 & 36,784\\\midrule
+Claude Haiku~5.5 & MedQA zero-shot & 150 & 86.7 [80.3, 91.2] & 87.2 & 1.0 & 952\\
+Claude Haiku~5.5 & MedQA MDAgents & 150 & 84.0 [77.3, 89.0] & 85.6 & 10.6 & 28,088\\
+Claude Haiku~5.5 & MedQA Ours & 150 & 82.7 [75.8, 87.9] & 84.7 & 29.8 & 291,800\\
+Claude Haiku~5.5 & Hindi native zero-shot & 150 & 79.3 [72.2, 85.0] & 77.7 & 1.0 & 705\\
+Claude Haiku~5.5 & Hindi translate-test zero-shot & 150 & 74.7 [67.2, 81.0] & 73.1 & 1.0 & 603\\
+Claude Haiku~5.5 & Hindi translate-test Ours & 150 & 71.3 [63.6, 78.0] & 70.2 & 8.9 & 25,659\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{figs/main_accuracy.pdf}
+\caption{Accuracy of every main run. Sarvam multi-agent runs (marked $n=40$) use the first 40 questions; all
+others use 150.}\label{fig:main}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Head-to-head accuracy (\%) on identical questions. MDAgents = adaptive pipeline without dissent
+check; Ours = adaptive + Catfish (+ translate-test input for Hindi). $p$: exact McNemar, Ours vs MDAgents.}\label{tab:main}
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Backbone & Dataset & $n$ & Zero-shot & MDAgents & \textbf{Ours} & $\Delta$ & $p$\\\midrule
+Sarvam-105B & MedQA (En) & 40 & 95.0 & 82.5 & 65.0 & $-17.5$ & 0.092\\
+Sarvam-105B & MedMCQA (Hi, translate-test) & 40 & 60.0 & -- & 47.5 & -- & --\\
+Claude Haiku~5.5 & MedQA (En) & 150 & 86.7 & 84.0 & 82.7 & $-1.3$ & 0.804\\
+Claude Haiku~5.5 & MedMCQA (Hi, translate-test) & 150 & 74.7 & -- & 71.3 & -- & --\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\linewidth]{figs/acc_vs_cost.pdf}
+\caption{Accuracy against tokens per question (log scale). Circles: zero-shot; squares: adaptive pipeline; red:
+with Catfish. Sarvam adaptive points use 40 questions, all others 150.}\label{fig:acccost}
+\end{figure}
+
+\section{RQ1: Does the multi-agent pipeline transfer to an Indian backbone?}
+On English MedQA the two backbones are equally strong as single models: 88.7\% for Sarvam-105B and 86.7\% for
+Claude Haiku~5.5 ($n=150$, $p=0.63$). The multi-agent pipeline did \textbf{not} improve on zero-shot for either
+backbone. For Haiku, MDAgents scored 84.0\% against 86.7\% zero-shot ($p=0.42$). For Sarvam, on the same 40
+questions, MDAgents scored 82.5\% against 95.0\% zero-shot ($p=0.125$); Ours scored 65.0\%, significantly below
+zero-shot ($p<0.001$). Sarvam and Haiku did not differ significantly under MDAgents (82.5\% vs 85.0\%, $n=40$,
+$p=1.0$).
+
+The pipeline is also far more expensive (Figure~\ref{fig:acccost}): MDAgents used about 61k tokens per question
+with Sarvam and 28k with Haiku, against 1.0--1.3k for zero-shot, i.e.\ 20--60 times the cost for no gain; with
+Catfish, Haiku used about 292k tokens per question (about 300 times zero-shot).
+
+A pipeline-specific transfer problem is \textbf{output-format fragility}: MDAgents parses the recruiter's team
+list line by line without error handling, so one unexpected line crashes the question. This happened in 1 of 40
+(MDAgents) and 6 of 40 (Ours) Sarvam MedQA questions, and in 5 of 150 for Haiku in each MedQA adaptive run.
+
+\simple{Asking several AI ``doctors'' to discuss a question did not give better answers than asking one AI once,
+and it cost 20 to 300 times more. Both modern models already ``think'' step by step inside a single answer, so an
+outside discussion adds cost but little new reasoning.}
+
+\section{RQ2: Hindi input -- native vs translate-test}
+On Hindi MedMCQA (zero-shot, $n=150$), Claude Haiku~5.5 was clearly better than Sarvam-105B in both conditions:
+79.3\% vs 59.3\% native ($p<0.001$) and 74.7\% vs 66.0\% translate-test ($p=0.029$). Translating to English first
+did \textbf{not} significantly help either model. Haiku was 4.7 points better reading Hindi directly (79.3\% vs
+74.7\%, $p=0.28$). Sarvam's official scores favour translate-test (66.0\% vs 59.3\%, $p=0.13$), but this gap is
+largely a parsing artefact: in 15 of Sarvam's 22 unparsed native answers it wrote the answer label in Hindi script
+(``jawaab: B'', ``uttar: D'') despite the instruction to answer in English. Reading those formats post hoc gives
+68.0\% for native Hindi (McNemar vs translate-test $p=0.74$). The official number stays 59.3\%; the post-hoc
+figure only shows that the direction of this comparison is not reliable.
+
+\begin{table}[H]\centering\small
+\caption{MedMCQA zero-shot accuracy (\%) with Hindi given directly to the backbone (native) and Hindi translated
+back to English with IndicTrans2 (translate-test). $p$: McNemar, native vs translate-test.}\label{tab:lang}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Backbone & Hindi native & Hindi translate-test & $p$\\\midrule
+Sarvam-105B & 59.3 & 66.0 & 0.132\\
+Claude Haiku~5.5 & 79.3 & 74.7 & 0.281\\
+\bottomrule\end{tabular}\end{table}
+
+\simple{Both models are equally good in English. In Hindi, the Indian model falls 20 points behind the Western one.
+Translating the Hindi question into English first does not reliably fix this.}
+
+\section{RQ3: Does the Catfish dissent check help?}
+No. With Haiku on MedQA, adding Catfish changed accuracy from 84.0\% to 82.7\% ($n=150$, $p=0.80$). With Sarvam it
+fell from 82.5\% to 65.0\% ($n=40$, $p=0.092$, not significant); 5 of the 7 extra wrong answers were recruiter
+crashes, which the Catfish run hit more often (6 vs 1), so the drop is partly a pipeline artefact. On Hindi
+translate-test, Ours did not beat zero-shot either (Haiku 71.3\% vs 74.7\%, $p=0.36$; Sarvam 47.5\% vs 60.0\% on 40
+questions, $p=0.18$).
+
+Catfish did change the \emph{process}: with Haiku, the share of MDT questions in which no expert ever spoke fell from
+59.5\% to 22.9\% (Table~\ref{tab:catfish}). But breaking silent agreement did not translate into accuracy, and
+Catfish interventions produced about as many harmful flips (right$\rightarrow$wrong) as helpful ones. Most questions
+were routed to the single-agent tier (Haiku: 107--108 of 150 on MedQA, 147 of 150 on Hindi translate-test), where
+Catfish acts only as a moderator critique, which limits how much it can help.
+
+\begin{table}[H]\centering\small
+\caption{Catfish dissent check on MedQA. Silent: share of MDT questions in which no expert ever spoke; F.A.: share
+of MDT errors that were silent; flips: interventions that turned a wrong draft right / a right draft wrong.}\label{tab:catfish}
+\begin{tabular}{@{}lrrrrrrc@{}}\toprule
+Backbone & Acc.\ w/o & Acc.\ with & Silent w/o & Silent with & F.A.\ w/o & F.A.\ with & $+/-$\\\midrule
+Sarvam-105B ($n=40$) & 82.5 & 65.0 & 20.0 & 8.3 & 0.0 & 16.7 & 2 / 1\\
+Claude Haiku~5.5 ($n=150$) & 84.0 & 82.7 & 59.5 & 22.9 & 28.6 & 0.0 & 1 / 2\\
+\bottomrule\end{tabular}\end{table}
+
+\simple{The ``devil's advocate'' agent did its job of making the AI doctors actually discuss (silent agreement fell
+from 60\% to 23\%), but more discussion did not produce more correct answers.}
+
+\section{RQ4: Does per-question translation quality predict errors?}
+Yes, modestly. Round-trip chrF++ (mean 65.3 over the 150 items) is positively correlated with answering correctly
+on translate-test input: point-biserial $r=0.24$ ($p=0.003$) for Sarvam zero-shot, $r=0.28$ ($p<0.001$) for Haiku
+zero-shot, $r=0.31$ ($p<0.001$) for Haiku with Ours, and $r=0.43$ ($p=0.006$, $n=40$) for Sarvam with Ours. For
+Haiku reading native Hindi the correlation is not significant ($r=0.08$, $p=0.32$), which is expected: round-trip
+chrF++ measures the back-translation that translate-test agents read, not the Hindi text itself.
+
+\simple{When the translation of a question is worse, the AI is more likely to get it wrong. Measuring translation
+quality per question can therefore warn us about risky questions.}
+
+\section{Error analysis}
+We labelled all 21 wrong answers of Sarvam-105B with Ours on Hindi translate-test (40 questions):
+\begin{table}[H]\centering\small
+\caption{Error categories, Sarvam-105B, adaptive + Catfish, Hindi translate-test.}\label{tab:errors}
+\begin{tabular}{@{}lr@{}}\toprule
+Label & Count\\\midrule
+Translation error (meaning changed by IndicTrans2) & 7\\
+Missing medical knowledge & 7\\
+Parsing (harness or MDAgents format) & 3\\
+Reasoning error & 2\\
+Catfish made it worse (correct draft changed) & 2\\
+Silent agreement & 0\\\midrule
+Total & 21\\\bottomrule
+\end{tabular}\end{table}
+Translation errors are as frequent as knowledge gaps. Typical cases: ``anxiolysis'' became ``angiolysis'', a 3:1
+ratio became 1:1, ``caries status'' became ``state of atrophy'', and the option ``central incisor'' became
+``central artery''. Silent agreement caused no errors here because 36 of the 40 questions were routed to the
+single-agent tier.
+
+\section{Agreement between the Hindi and English readings (post-hoc analysis)}\label{sec:agreement}
+Motivated by RQ4, we asked whether the two zero-shot readings of the same question, one from the Hindi text and
+one from its English back-translation, can tell us when to trust an answer. This analysis needs no new API calls;
+it re-uses the logged answers. Because these 150 questions had already been examined, it is reported as
+\emph{exploratory}; no rule was tuned to the correct answers.
+
+\begin{table}[H]\centering\small
+\caption{Hindi zero-shot accuracy when the Hindi and English readings give the same option (agree) vs a different
+option (disagree). $p$: Fisher exact test, accuracy of the Hindi reading, agree vs disagree.}\label{tab:agree}
+\begin{tabular}{@{}lrrrP{3.2cm}r@{}}\toprule
+Backbone & All & Agree on & Acc.\ when agree & Acc.\ when disagree (Hindi / English reading) & $p$\\\midrule
+Sarvam-105B & 59.3 & 90 / 150 & 84.4 & 21.7 / 38.3 & $7.5\times10^{-15}$\\
+Claude Haiku~5.5 & 79.3 & 116 / 150 & 86.2 & 55.9 / 35.3 & 0.00043\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\linewidth]{figs/agreement.pdf}
+\caption{Hindi zero-shot accuracy on all questions, on questions where the Hindi and English readings agree, and on
+questions where they disagree.}\label{fig:agree}
+\end{figure}
+
+When the two readings agree, accuracy is 86.2\% for Haiku and 84.4\% for Sarvam, against 79.3\% and 59.3\% overall.
+When they disagree, both models are unreliable. Agreement is therefore a strong, free confidence signal: answer
+automatically when the readings agree (77\% of questions for Haiku), and refer the rest to a clinician. We also
+tested two simple rules for choosing an answer on disagreement, without any tuning: trusting the English reading
+when the item's round-trip chrF++ is above the mean (Haiku 78.7\%, $p=1.0$ vs native; Sarvam 63.3\%, $p=0.50$ vs
+translate-test) and a majority vote over the four readings of both models (78.7\%, $p=1.0$ vs Haiku native).
+Neither beat the best single reading. A properly pre-registered test of a ``bilingual consensus'' method on fresh
+questions has been prepared (code, a new 100-question dev set and a new 150-question test set) but not run.
+
+\simple{Ask the AI the same question twice, once in Hindi and once in English. If both answers match, the AI is
+right about 86\% of the time. If they do not match, the question should go to a doctor. This safety check costs
+nothing extra.}
+
+\section{Comparison with the base paper and supplementary papers}
+The base paper found that MAC beat a single GPT-4 by a wide margin (e.g.\ 19.65\% $\rightarrow$ 34.11\%
+most-likely-diagnosis accuracy) and also beat Self-Consistency and Self-Refine, at the price of many more output
+tokens. Our results do not reproduce such a gain on multiple-choice questions with modern reasoning backbones. There
+are three likely reasons, which are themselves findings: (i) both of our backbones reason internally before
+answering, so the single-model baseline is much stronger than GPT-4 without reasoning; (ii) multiple-choice exam
+questions leave less room for a team discussion to help than open-ended rare-disease diagnosis; (iii) MAC itself
+reports diminishing returns from more conversation, and our token counts are 20--300 times the zero-shot cost.
+Consistent with MAC, we observe that more output tokens alone do not guarantee better answers.
+Table~\ref{tab:published} lists the published numbers of the supplementary methods for context only; they use
+different questions and backbones, so the head-to-head comparison is Table~\ref{tab:main}.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Published accuracy (\%) of existing methods as reported by their authors (different question sets and
+backbones; context only).}\label{tab:published}
+\begin{tabular}{@{}llllrl@{}}\toprule
+Method & Backbone & Dataset & Eval.\ set & Acc. & Source\\\midrule
+Zero-shot & GPT-4 & MedQA & 50 Q $\times$ 3 seeds & 75.0 & MDAgents, Tab.~2\\
+CoT-SC & GPT-4 & MedQA & 50 Q $\times$ 3 seeds & 83.9 & MDAgents, Tab.~2\\
+MedAgents & GPT-4 & MedQA & 50 Q $\times$ 3 seeds & 79.1 & MDAgents, Tab.~2\\
+MDAgents & GPT-4 & MedQA & 50 Q $\times$ 3 seeds & 88.7 & MDAgents, Tab.~2\\
+MDAgents & Gemma-3-4B & MedQA & full test & 39.6 & TeamMedAgents, Tab.~1\\
+TeamMedAgents & Gemma-3-4B & MedQA & full test & 45.5 & TeamMedAgents, Tab.~1\\
+MDAgents & GPT-4o & MedMCQA & 1,000 Q & 80.8 & TeamMedAgents, Tab.~1\\
+TeamMedAgents & GPT-4o & MedMCQA & 1,000 Q & 85.4 & TeamMedAgents, Tab.~1\\
+MDAgents & GPT-4o & MedQA (hard) & MedAgentsBench hard & 36.0 & Catfish, Tab.~3\\
+Catfish Agent & GPT-4o & MedQA (hard) & MedAgentsBench hard & 50.0 & Catfish, Tab.~3\\
+\bottomrule\end{tabular}\end{table}
+
+\section{Threats to validity}
+\begin{itemize}
+\item Sarvam's multi-agent runs use 40 questions, so only large effects are detectable.
+\item One seed per run; run-to-run variation is not measured.
+\item Hindi questions are machine-translated, not written by Hindi-speaking doctors.
+\item The MDAgents recruiter crash was kept and counted as wrong answers.
+\item The agreement analysis is post-hoc on questions already studied and must be confirmed on fresh questions.
+\end{itemize}
+
+\section{Summary of findings}
+\begin{itemize}
+\item The adaptive multi-agent pipeline never beat a single zero-shot call, on either backbone, at 20--300 times
+the token cost. The base paper's multi-agent gain did not transfer to modern reasoning backbones on
+multiple-choice questions.
+\item The Catfish dissent check reduced silent agreement but did not improve accuracy.
+\item Sarvam-105B matches Claude Haiku~5.5 in English but is significantly weaker in Hindi; translate-test did not
+reliably help either model.
+\item Lower translation quality predicts more errors, and translation errors cause a third of the analysed failures.
+\item Agreement between the Hindi and English readings is a free, strong signal of answer reliability.
+\item The MDAgents code has format-fragility and Hindi-script parsing problems that silently change scores.
+\end{itemize}
+
+% =====================================================================================
+\chapter{Conclusion}\label{ch:conclusion}
+% =====================================================================================
+\section{Conclusion}
+This project tested whether multi-agent clinical reasoning, as proposed in the base paper's MAC framework and
+extended by MDAgents and the Catfish Agent, carries over to an Indian setting with an Indian LLM backbone and Hindi
+input. We built a complete pipeline with an IndicTrans2 translation layer, complexity-adaptive agent teams and a
+dissent agent, and evaluated it carefully with frozen code, a separate development set, paired significance tests
+and a full log of deviations.
+
+The answer is clear. With modern reasoning backbones, multi-agent discussion did not beat a single zero-shot answer
+in English or Hindi, while costing 20--300 times more; the dissent agent changed how the agents talked but not how
+often they were right. The real bottleneck for Indian-language medical AI is language: the Indian model equals the
+Western one in English but falls 20 points behind in Hindi, translation quality predicts errors, and translation
+mistakes cause as many failures as missing medical knowledge. A simple check, whether the Hindi and English readings
+agree, flags unreliable answers at no extra cost. For Indian-language clinical decision support, effort should go
+first into language ability and translation quality, and into knowing when to hand a case to a doctor, rather than
+into adding more agents.
+
+\section{Future work}
+\begin{itemize}
+\item Run the prepared bilingual-consensus study on the fresh 150-question Hindi test set (about US\$5).
+\item Apply the recruiter-format fix and rerun the Sarvam multi-agent conditions on all 150 questions.
+\item Evaluate native Hindi clinical questions and a human rating of translation quality (spot-check sheet ready).
+\item Extend to more Indian languages supported by IndicTrans2, and to Krutrim and smaller Indic models.
+\item Open-ended diagnosis tasks like the base paper's rare-disease cases, where team discussion may help more.
+\item Speech input (AI4Bharat ASR) for low-literacy patients, and clinician evaluation before any deployment.
+\end{itemize}
+
+% =====================================================================================
+\begin{thebibliography}{99}
+\bibitem{chen2025mac} X.~Chen, H.~Yi, M.~You, W.~Liu, L.~Wang, H.~Li, X.~Zhang, Y.~Guo, L.~Fan, G.~Chen, Q.~Lao,
+W.~Fu, K.~Li, and J.~Li, ``Enhancing diagnostic capability with multi-agents conversational large language
+models,'' \emph{npj Digital Medicine}, vol.~8, art.~159, 2025. doi:10.1038/s41746-025-01550-0. \textbf{(Base paper)}
+\bibitem{kim2024mdagents} Y.~Kim, C.~Park, H.~Jeong, Y.~S.~Chan, X.~Xu, D.~McDuff, H.~Lee, M.~Ghassemi,
+C.~Breazeal, and H.~W.~Park, ``MDAgents: An Adaptive Collaboration of LLMs for Medical Decision-Making,'' in
+\emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~37, 2024. arXiv:2404.15155.
+\bibitem{wang2025catfish} Y.~Wang, Q.~Yan, Z.~Xing, L.~Liu, J.~He, C.-W.~Fu, X.~Hu, and P.-A.~Heng, ``Silence is
+Not Consensus: Disrupting Agreement Bias in Multi-Agent LLMs via Catfish Agent for Clinical Decision Making,''
+arXiv:2505.21503, 2025.
+\bibitem{mishra2026teammedagents} P.~Mishra, M.~Arvan, and M.~Zalake, ``TeamMedAgents: Pareto-Efficient
+Multi-Agent Medical Reasoning Through Teamwork Theory,'' arXiv:2508.08115, 2026.
+\bibitem{tang2024medagents} X.~Tang, A.~Zou, Z.~Zhang, Z.~Li, Y.~Zhao, X.~Zhang, A.~Cohan, and M.~Gerstein,
+``MedAgents: Large Language Models as Collaborators for Zero-shot Medical Reasoning,'' in \emph{Findings of ACL
+2024}, pp.~599--621, 2024.
+\bibitem{wu2023autogen} Q.~Wu, G.~Bansal, J.~Zhang, Y.~Wu, B.~Li, E.~Zhu, L.~Jiang, X.~Zhang, S.~Zhang, J.~Liu,
+A.~H.~Awadallah, R.~W.~White, D.~Burger, and C.~Wang, ``AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent
+Conversation,'' arXiv:2308.08155, 2023.
+\bibitem{singhal2023medpalm} K.~Singhal, S.~Azizi, T.~Tu, \emph{et al.}, ``Large Language Models Encode Clinical
+Knowledge,'' \emph{Nature}, vol.~620, no.~7972, pp.~172--180, 2023.
+\bibitem{jin2021medqa} D.~Jin, E.~Pan, N.~Oufattole, W.-H.~Weng, H.~Fang, and P.~Szolovits, ``What Disease Does
+This Patient Have? A Large-Scale Open Domain Question Answering Dataset from Medical Exams,'' \emph{Applied
+Sciences}, vol.~11, no.~14, p.~6421, 2021.
+\bibitem{pal2022medmcqa} A.~Pal, L.~K.~Umapathi, and M.~Sankarasubbu, ``MedMCQA: A Large-Scale Multi-Subject
+Multi-Choice Dataset for Medical Domain Question Answering,'' in \emph{Proc.\ CHIL}, PMLR vol.~174, pp.~248--260, 2022.
+\bibitem{gala2023indictrans2} J.~Gala, P.~A.~Chitale, A.~K.~Raghavan, \emph{et al.}, ``IndicTrans2: Towards
+High-Quality and Accessible Machine Translation Models for all 22 Scheduled Indian Languages,'' arXiv:2305.16307, 2023.
+\bibitem{sarvam1} Sarvam AI, ``Sarvam-1: A 2B Parameter Language Model for 10 Indian Languages,'' Sarvam AI
+Technical Blog, Oct.\ 2024. \url{https://www.sarvam.ai/blogs/sarvam-1}.
+\bibitem{krutrim2025} Krutrim AI Labs, ``Krutrim LLM: Multilingual Foundational Model for over a Billion People,''
+arXiv:2502.09642, 2025.
+\bibitem{verma2025milu} S.~Verma, M.~S.~U.~R.~Khan, V.~Kumar, R.~Murthy, and J.~Sen, ``MILU: A Multi-task Indic
+Language Understanding Benchmark,'' in \emph{Proc.\ NAACL}, 2025.
+\bibitem{shang2025dynamicare} T.~Shang, W.~He, C.~Zheng, L.~Li, L.~Shen, and B.~Zhao, ``DynamiCare: A Dynamic
+Multi-Agent Framework for Interactive and Open-Ended Medical Decision-Making,'' arXiv:2507.02616, 2025.
+\bibitem{ge2026clinicalagents} Z.~Ge, H.~Li, Y.~Wang, N.~Hu, C.~J.~Zhang, and Q.~Li, ``ClinicalAgents: Multi-Agent
+Orchestration for Clinical Decision Making with Dual-Memory,'' in \emph{Proc.\ ACM SIGKDD}, 2026.
+\bibitem{aljorf2026agentrx} B.~Al Jorf and F.~E.~Shamout, ``AgentRx: A Benchmark Study of LLM Agents for Multimodal
+Clinical Prediction Tasks,'' in \emph{Proc.\ CHIL}, 2026.
+\bibitem{singh2025indicqa} A.~K.~Singh, V.~Kumar, R.~Murthy, J.~Sen, A.~Mittal, and G.~Ramakrishnan, ``Indic QA
+Benchmark: A Multilingual Benchmark to Evaluate Question Answering Capability of LLMs for Indic Languages,'' in
+\emph{Findings of NAACL}, 2025.
+\bibitem{sarvamapi} Sarvam AI, ``Sarvam API documentation: chat completions (sarvam-105b),'' \url{https://docs.sarvam.ai},
+accessed Nov.\ 2026.
+\bibitem{anthropicdocs} Anthropic, ``Claude API documentation: models overview (Claude Haiku 5.5),''
+\url{https://docs.anthropic.com}, accessed Nov.\ 2026.
+\bibitem{popovic2017chrf} M.~Popovi\'c, ``chrF++: words helping character n-grams,'' in \emph{Proc.\ Second
+Conference on Machine Translation (WMT)}, pp.~612--618, 2017.
+\bibitem{mcnemar1947} Q.~McNemar, ``Note on the sampling error of the difference between correlated proportions or
+percentages,'' \emph{Psychometrika}, vol.~12, no.~2, pp.~153--157, 1947.
+\bibitem{wilson1927} E.~B.~Wilson, ``Probable inference, the law of succession, and statistical inference,''
+\emph{Journal of the American Statistical Association}, vol.~22, no.~158, pp.~209--212, 1927.
+\end{thebibliography}
+
+\end{document}
